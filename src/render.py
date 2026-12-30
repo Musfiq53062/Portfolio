@@ -52,7 +52,7 @@ def nav_header(detail):
     linkshtml=''.join(f'<a href="{b}#{id}">{label}</a>' for id,label in nav)
     return f'''<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="container navbar">
-<a class="brand" href="{BASE}"><span class="brand-mark" aria-hidden="true">MR</span><span class="brand-name">Musfiqur</span></a>
+<a class="brand" href="{BASE}" aria-label="Md. Musfiqur Rahman, home"><span class="brand-mark" aria-hidden="true">MR</span><span class="brand-name">Musfiqur</span></a>
 <nav class="nav-links" data-menu aria-label="Primary navigation" id="primary-nav">{linkshtml}</nav>
 <div class="nav-actions"><button class="icon-button command-trigger" type="button" data-command-open aria-label="Search portfolio (Ctrl+K)" title="Search portfolio (Ctrl+K)">{icon_svg("search",16)}</button><button class="icon-button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-label aria-hidden="true">☾</span></button><a class="button primary small nav-contact" href="{b}#contact">Hire me</a><button class="icon-button menu-toggle" data-menu-toggle aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">{icon_svg("menu",19)}</button></div>
 </div></header>'''

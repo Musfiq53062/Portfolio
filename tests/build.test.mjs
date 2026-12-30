@@ -83,3 +83,6 @@ test('responsive cover thumbnails are local build assets and full project galler
  assert.doesNotMatch(home,/script src="\/Portfolio\/theme.js"/);
  assert.ok(readFileSync(join(output,'projects/lifeos/index.html'),'utf8').includes('/Portfolio/assets/lifeos-home.webp'));
 });
+
+
+test('mobile monogram home link has an accessible name',()=>{ assert.match(home,/class="brand"[^>]*aria-label="Md\. Musfiqur Rahman, home"/); });

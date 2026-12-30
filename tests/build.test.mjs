@@ -126,3 +126,12 @@ test('audit 5: production verification compares exact built bytes, not stale tit
  const workflow=readFileSync('.github/workflows/pages.yml','utf8').split('  verify-production:')[1];
  assert.match(workflow,/npm run build/);
 });
+
+test('public dataset card links to the co-published DOI and BPDB archive only',()=>{
+ const [dataset]=content.datasets;
+ assert.deepEqual(dataset.links.map(x=>x.url),[
+  'https://doi.org/10.17632/yp5y4thtfm.1',
+  'https://misc.bpdb.gov.bd/daily-generation-archive',
+ ]);
+ assert.match(dataset.summary,/Full source attribution and reproduction details/);
+});

@@ -660,7 +660,7 @@
     {
       "title": "Extended Bangladesh Electricity Dataset: Daily Demand, Generation, Load Shedding, and Supply Constraints (2019–2026)",
       "status": "Published · Mendeley Data, v1",
-      "summary": "Co-authored with Md Ramim Islam, extending the attributed historical 2019–2024 dataset through public Bangladesh Power Development Board daily reports. Extracted PDF records, adapted to reporting-format changes, standardized and validated date alignment and consistency.",
+      "summary": "Co-authored with Md Ramim Islam. Additional daily records were collected from the Bangladesh Power Development Board (BPDB) Daily Generation Archive through 3 August 2026. Extracted PDF records, adapted to reporting-format changes, standardized dates and validated consistency. Full source attribution and reproduction details are documented in the published Mendeley Data record.",
       "stats": "2,428 daily records × 45 variables · 21 Nov 2019–3 Aug 2026 · published 29 Sep 2026",
       "license": "CC BY 4.0",
       "links": [
@@ -669,12 +669,8 @@
           "url": "https://doi.org/10.17632/yp5y4thtfm.1"
         },
         {
-          "label": "Mendeley Data",
-          "url": "https://data.mendeley.com/datasets/yp5y4thtfm/1"
-        },
-        {
-          "label": "Original dataset",
-          "url": "https://doi.org/10.17632/x7r7wdb39k.1"
+          "label": "BPDB Daily Generation Archive",
+          "url": "https://misc.bpdb.gov.bd/daily-generation-archive"
         }
       ],
       "id": "extended-bangladesh-electricity",

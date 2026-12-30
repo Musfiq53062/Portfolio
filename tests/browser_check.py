@@ -157,10 +157,10 @@ with sync_playwright() as pw:
     p.locator('[data-github-retry]').click();expect(p.locator("[data-stat=public_repos]")).to_have_text("12",timeout=20000)
     expect(p.locator('[data-github-chart-status]')).to_contain_text('Latest chart',timeout=20000)
     plain=b.new_context(java_script_enabled=False,viewport={'width':940,'height':900})
-    nojs=plain.new_page();nojs.goto(url);assert nojs.locator('[data-menu]').is_visible();assert nojs.locator('[data-project]:visible').count()==16
+    nojs=plain.new_page();nojs.goto(url);assert nojs.locator('[data-menu]').is_visible();assert nojs.locator('[data-project]:visible').count()==len(data['projects'])
     nojs.locator('[data-menu] a[href=\"#research\"]').click();assert nojs.url.endswith('#research')
     plain.close()
     assert not errors,errors
     b.close()
 server.shutdown()
-print('Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; 20 direct project/research/dataset detail routes, search palette and GitHub fallback, no JS errors.')
+print(f"Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; {sum(len(data[group]) for group in ('projects','papers','datasets'))} direct project/research/dataset detail routes, search palette and GitHub fallback, no JS errors.")

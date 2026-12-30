@@ -15,12 +15,12 @@
         "label": "CGPA"
       },
       {
-        "value": "3",
-        "label": "Conference papers accepted & presented"
-      },
-      {
         "value": "1",
         "label": "Published research dataset"
+      },
+      {
+        "value": "3",
+        "label": "Conference papers accepted & presented"
       },
       {
         "value": "5",

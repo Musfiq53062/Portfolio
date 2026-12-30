@@ -148,3 +148,14 @@ test('GitHub showcase mirrors the six verified public pins and identifies ongoin
  assert.match(home,/AI\/ML Engineering · Research · Software Engineering/);
  assert.match(home,/img-src &#x27;self&#x27; data: https:\/\/raw\.githubusercontent\.com\/Musfiq53062\/Musfiq53062\/main\/assets\/telemetry\.svg;/);
 });
+
+test('published dataset precedes conference research and the Dean recognition stat matches the verified record',()=>{
+ const dean=content.profile.stats.find(s=>s.label==="Dean's List recognitions").value;
+ assert.equal(dean,'5');
+ assert.ok(home.includes('<strong>×'+dean+'</strong><span>Dean’s List</span>'));
+ assert.ok(home.indexOf('id="datasets"')<home.indexOf('id="research"'));
+ assert.ok(home.indexOf('href="#datasets"')<home.indexOf('href="#research"'));
+ assert.ok(home.indexOf('<span>Published dataset</span>')<home.indexOf('<span>Papers accepted &amp; presented</span>'));
+ const section=home.split('id="datasets"')[1].split('</section>')[0];
+ assert.ok(section.includes('10.17632/yp5y4thtfm.1'));
+});

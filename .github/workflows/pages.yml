@@ -61,7 +61,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify production homepage, direct detail routes and CV
+      - run: npm run build
+      - name: Verify exact deployed revision, homepage, direct detail routes and CV
         env:
           PORTFOLIO_LIVE_URL: ${{ needs.deploy.outputs.page_url }}
         run: python3 tests/verify_production.py

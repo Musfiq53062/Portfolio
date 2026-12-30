@@ -3,7 +3,7 @@ from pathlib import Path
 from threading import Thread
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import os, json, tempfile
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 errors=[]
 artifact_dir=Path(os.environ.get('PORTFOLIO_TEST_ARTIFACTS',tempfile.mkdtemp(prefix='portfolio-browser-')))
@@ -55,6 +55,8 @@ with sync_playwright() as pw:
     p.goto(url,wait_until='networkidle')
     assert p.locator('h1').inner_text().replace('\n',' ')=='Md. Musfiqur Rahman'
     assert not metric_requests, f'GitHub request started before section approach: {metric_requests}'
+    p.keyboard.press('Tab');assert p.locator('.skip').evaluate('(e)=>e===document.activeElement')
+    p.keyboard.press('Enter');assert p.evaluate('document.activeElement.id')=='main'
     p.keyboard.press('Control+k')
     assert p.locator('#command-dialog').is_visible()
     assert p.evaluate('document.activeElement.id')=='command-search'
@@ -66,17 +68,23 @@ with sync_playwright() as pw:
     p.keyboard.press('Escape')
     assert not p.locator('#command-dialog').is_visible()
     p.locator('[data-command-open]').click()
+    p.locator('#command-search').fill('supabase')
+    assert p.locator('#command-dialog [data-command-item]:visible').count()>=2
+    p.keyboard.press('ArrowDown');first=p.evaluate('document.activeElement.href')
+    p.keyboard.press('ArrowDown');assert p.evaluate('document.activeElement.href')!=first
+    p.keyboard.press('ArrowUp');assert p.evaluate('document.activeElement.href')==first
+    p.keyboard.press('ArrowUp');assert p.evaluate('document.activeElement.id')=='command-search'
     p.locator('#command-search').fill('definitely no result')
     assert p.locator('[data-command-empty]').is_visible()
     p.locator('[data-command-close]').click()
     assert not p.locator('#command-dialog').is_visible()
 
     p.locator('#github').scroll_into_view_if_needed()
-    p.wait_for_function('''document.querySelector('[data-stat="public_repos"]').textContent==="12"''')
+    expect(p.locator('[data-stat=public_repos]')).to_have_text('12',timeout=20000)
     p.goto(url+'#projects',wait_until='networkidle')
     assert p.locator('[data-project]:visible').count()==6
     p.locator('[data-filter="ml"]').click();assert p.locator('[data-project][data-category="ml"]:visible').count()==4
-    p.locator('#project-search').fill('pawsight');assert p.locator('[data-project]:visible').count()==1
+    p.locator('#project-search').fill('resnet pawsight');assert p.locator('[data-project]:visible').count()==1
     p.locator('#project-search').fill('xyz nonexistent');assert p.locator('[data-no-results]').is_visible()
     p.locator('#project-search').fill('');p.locator('[data-filter="all"]').click();p.locator('[data-more]').click();assert p.locator('[data-project]:visible').count()==12
     p.locator('[data-theme-toggle]').click();assert p.locator('html').get_attribute('data-theme')=='dark'
@@ -89,9 +97,14 @@ with sync_playwright() as pw:
     p.keyboard.press('Escape');assert not p.locator('#gallery-dialog').is_visible()
     p.goto(url)
     p.screenshot(path=str(artifact_dir/'desktop.png'),type='png')
-    for width in [320,360,375,390,430,768,1024,1280,1440,1920]:
+    for width in [320,360,375,390,430,768,925,950,1024,1280,1440,1920]:
         p.set_viewport_size({'width':width,'height':900});p.reload(wait_until='networkidle')
         assert_no_horizontal_overflow(p,f'Homepage at {width}px')
+        if width in (390,925,950):
+            p.locator('[data-menu-toggle]').click();assert p.locator('[data-menu]').is_visible()
+            p.locator('[data-menu] a').first.focus();p.keyboard.press('Escape');assert not p.locator('[data-menu]').is_visible()
+            assert p.locator('[data-menu-toggle]').evaluate('(e)=>e===document.activeElement')
+            assert_no_horizontal_overflow(p,f'Expanded navigation at {width}px')
         if width==390:
             p.locator('[data-menu-toggle]').click();assert p.locator('[data-menu]').is_visible()
             p.locator('[data-menu] a').first.click();assert not p.locator('[data-menu]').is_visible()
@@ -122,7 +135,16 @@ with sync_playwright() as pw:
     # Verify the failure fallback independently.
     context.unroute('https://api.github.com/users/Musfiq53062')
     context.route('https://api.github.com/users/Musfiq53062',lambda r:r.fulfill(status=403,content_type='application/json',body='{}'))
-    p.goto(url,wait_until='networkidle');p.locator('#github').scroll_into_view_if_needed();p.wait_for_function("document.querySelector('[data-github-status]').textContent.includes('unavailable')")
+    p.goto(url,wait_until='networkidle');p.locator('#github').scroll_into_view_if_needed();expect(p.locator("[data-github-status]")).to_contain_text("unavailable",timeout=20000)
+    assert p.locator('[data-github-retry]').is_visible()
+    context.unroute('https://api.github.com/users/Musfiq53062')
+    context.route('https://api.github.com/users/Musfiq53062',mock_metrics)
+    p.locator('[data-github-retry]').click();expect(p.locator("[data-stat=public_repos]")).to_have_text("12",timeout=20000)
+    plain=b.new_context(java_script_enabled=False,viewport={'width':940,'height':900})
+    nojs=plain.new_page();nojs.goto(url);assert nojs.locator('[data-menu]').is_visible();assert nojs.locator('[data-project]:visible').count()==16
+    nojs.locator('[data-menu] a[href=\"#research\"]').click();assert nojs.url.endswith('#research')
+    plain.close()
+    assert not errors,errors
     b.close()
 server.shutdown()
 print('Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; 20 direct project/research/dataset detail routes, search palette and GitHub fallback, no JS errors.')

@@ -12,7 +12,7 @@ test('all source project records are unique and link to real standalone detail p
     assert.ok(existsSync(path),p.id);assert.ok(home.includes('/Portfolio/projects/'+p.id+'/'));
     const html=readFileSync(path,'utf8');
     assert.ok(html.includes('https://musfiq53062.github.io/Portfolio/projects/'+p.id+'/'));
-    assert.match(html,/<main id="main">/);
+    assert.match(html,/<main id="main" tabindex="-1">/);
     assert.match(html,/<h1 class="detail-title">/);
   }
 });
@@ -86,3 +86,43 @@ test('responsive cover thumbnails are local build assets and full project galler
 
 
 test('mobile monogram home link has an accessible name',()=>{ assert.match(home,/class="brand"[^>]*aria-label="Md\. Musfiqur Rahman, home"/); });
+
+test('audit 1: skip destination is focusable and mobile menu has a no-script fallback',()=>{
+ assert.match(home,/<main id="main" tabindex="-1">/);
+ const css=readFileSync('public/site.css','utf8');
+ assert.match(css,/:root:not\(\[data-js\]\) .site-header .nav-links\{display:flex/);
+ assert.match(css,/\.site-header \.nav-links\.open\{position:absolute/);
+});
+
+test('audit 2: command index includes experience, GitHub and searchable project technology',()=>{
+ assert.match(home,/data-search="Experience Section"/);
+ assert.match(home,/data-search="GitHub Section"/);
+ assert.match(home,/data-search="[^"]*Supabase[^"]*"/);
+ assert.match(home,/data-command-empty hidden class="subtle" role="status"/);
+});
+
+test('audit 3: live metrics expose an accessible status and explicit retry',()=>{
+ assert.match(home,/data-github-status role="status"/);
+ assert.match(home,/data-github-retry hidden/);
+ const js=readFileSync('public/site.js','utf8');
+ assert.match(js,/setTimeout\(\(\)=>controller.abort\(\),8000\)/);
+ assert.match(js,/Number.isInteger\(d\[key\]\) && d\[key\]>=0/);
+});
+
+test('audit 4: every HTML page includes restrictive CSP and no-referrer policy',()=>{
+ for(const file of ['index.html','404.html',...content.projects.map(x=>'projects/'+x.id+'/index.html'),...content.papers.map(x=>'research/'+x.id+'/index.html'),...content.datasets.map(x=>'datasets/'+x.id+'/index.html')]){
+  const page=readFileSync(join(output,file),'utf8');
+  assert.match(page,/http-equiv="Content-Security-Policy"/);
+  assert.match(page,/connect-src https:\/\/api.github.com/);
+  assert.match(page,/form-action &#x27;none&#x27;/);
+  assert.match(page,/name="referrer" content="no-referrer"/);
+  assert.doesNotMatch(page,/href="javascript:/i);
+ }
+});
+
+test('audit 5: production verification compares exact built bytes, not stale titles',()=>{
+ const verifier=readFileSync('tests/verify_production.py','utf8');
+ assert.match(verifier,/hashlib.sha256\(remote\).digest\(\)==hashlib.sha256\(expected_file.read_bytes\(\)\).digest\(\)/);
+ const workflow=readFileSync('.github/workflows/pages.yml','utf8').split('  verify-production:')[1];
+ assert.match(workflow,/npm run build/);
+});

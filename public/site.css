@@ -449,3 +449,15 @@ body:before{position:fixed;inset:0;height:auto;mask-image:none;background:radial
  .site-header .nav-contact{padding-inline:9px}
  .site-header .icon-button{width:33px;height:33px}
 }
+
+/* Audit 1: navigation remains usable in the entire mobile breakpoint,
+   including when scripts cannot execute. */
+#main:focus{outline:none}
+@media(max-width:950px){
+ .site-header .nav-links.open{position:absolute;left:12px;right:12px;top:68px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+ :root:not([data-js]) .site-header{position:relative;padding-bottom:12px}
+ :root:not([data-js]) .site-header .navbar{background:var(--paper);border-color:var(--line);border-radius:20px;flex-wrap:wrap}
+ :root:not([data-js]) .site-header .nav-links{display:flex;flex-wrap:wrap;position:static;flex-basis:100%;justify-content:center;box-shadow:none;border:0;padding:4px;order:3}
+ :root:not([data-js]) .hero{padding-top:30px}
+ :root:not([data-js]) #main:has(>.detail){padding-top:0}
+}

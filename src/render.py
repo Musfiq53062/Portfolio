@@ -1,7 +1,7 @@
 from pathlib import Path
 from html import escape
 from urllib.parse import urlparse
-import json, re, shutil
+import json, re, shutil, hashlib, base64
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
@@ -21,7 +21,9 @@ e=lambda value: escape(str(value or ''),quote=True)
 def safe_url(url):
     try:
         p=urlparse(url)
-        if p.scheme=='https' and p.netloc: return e(url)
+        if (p.scheme=='https' and p.hostname and not p.username and not p.password
+                and not re.search(r'[\x00-\x20\x7f\\]',url) and p.port in (None,443)):
+            return e(url)
     except ValueError: pass
     return ''
 def a(url,label,cls='',extra=''):
@@ -59,12 +61,13 @@ def nav_header(detail):
 def socials():
     return '<div class="socials">'+a(profile['github'],'GitHub')+a(profile['linkedin'],'LinkedIn')+a(profile['orcid'],'ORCID')+'</div>'
 def command_palette():
-    items=[(BASE+'#'+id,label,'Section') for id,label in nav]+[(BASE+'#contact','Contact','Section')]
-    items += [(BASE+'projects/'+p['id']+'/',p['title'],'Project') for p in projects]
-    items += [(BASE+'research/'+p['id']+'/',p['title'],'Research') for p in papers]
-    items += [(BASE+'datasets/'+d['id']+'/',d['title'],'Dataset') for d in data['datasets']]
-    options=''.join(f'<li data-command-item data-search="{e(title+" "+kind)}"><a href="{e(url)}"><span>{e(title)}</span><small>{e(kind)}</small></a></li>' for url,title,kind in items)
-    return f'<dialog id="command-dialog" aria-labelledby="command-title"><div class="command-heading"><h2 id="command-title">Search portfolio</h2><button class="icon-button" type="button" data-command-close aria-label="Close search">×</button></div><label class="sr-only" for="command-search">Search projects, sections, research and datasets</label><input id="command-search" type="search" placeholder="Search pages, projects and research…"><p data-command-empty hidden class="subtle">No matching pages.</p><ul class="command-list">{options}</ul></dialog>'
+    sections=nav+[('github','GitHub'),('experience','Experience'),('contact','Contact')]
+    items=[(BASE+'#'+id,label,'Section',label) for id,label in sections]
+    items += [(BASE+'projects/'+p['id']+'/',p['title'],'Project',' '.join([p['title'],p['summary'],p['category'],*p.get('stack',[])])) for p in projects]
+    items += [(BASE+'research/'+p['id']+'/',p['title'],'Research',p['title']+' '+p['summary']+' '+p['venue']) for p in papers]
+    items += [(BASE+'datasets/'+d['id']+'/',d['title'],'Dataset',d['title']+' '+d['summary']+' '+d.get('stats','')) for d in data['datasets']]
+    options=''.join(f'<li data-command-item data-search="{e(keywords+" "+kind)}"><a href="{e(url)}"><span>{e(title)}</span><small>{e(kind)}</small></a></li>' for url,title,kind,keywords in items)
+    return f'<dialog id="command-dialog" aria-labelledby="command-title"><div class="command-heading"><h2 id="command-title">Search portfolio</h2><button class="icon-button" type="button" data-command-close aria-label="Close search">×</button></div><label class="sr-only" for="command-search">Search projects, sections, research and datasets</label><input id="command-search" type="search" placeholder="Search pages, projects and research…"><p data-command-empty hidden class="subtle" role="status">No matching pages.</p><ul class="command-list">{options}</ul></dialog>'
 def footer():
     return f'''<footer class="footer"><div class="container footer-row"><div><strong>Md. Musfiqur Rahman</strong><br>© 2026 · Research & engineering portfolio · Updated 30 Dec 2026</div><div>{a(profile['github'],'GitHub')}{a(profile['linkedin'],'LinkedIn')}<a href="{BASE}#contact">Contact</a></div></div></footer>'''
 def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfound=False):
@@ -74,13 +77,15 @@ def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfou
     if detail:schema={'@context':'https://schema.org','@type':'CreativeWork','name':title.split(' | ')[0],'description':desc,'url':canon,'author':{'@type':'Person','name':profile['name'],'url':LIVE}}
     script=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
     theme=(PUBLIC/'theme.js').read_text(encoding='utf-8')
+    def digest(value): return base64.b64encode(hashlib.sha256(value.encode('utf-8')).digest()).decode('ascii')
+    policy=f"default-src 'none'; script-src 'self' 'sha256-{digest(theme)}' 'sha256-{digest(script)}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     return f'''<!doctype html><html lang="en" data-theme="light"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{e(policy)}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">
 <link rel="canonical" href="{e(canon)}"><link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}"><meta property="og:image" content="{e(og)}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{script}</script><script>{theme}</script><link rel="preload" href="{BASE}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}assets/fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
-<body>{nav_header(detail)}<main id="main">{body}</main>{footer()}{command_palette()}</body></html>'''
+<body>{nav_header(detail)}<main id="main" tabindex="-1">{body}</main>{footer()}{command_palette()}</body></html>'''
 def hero():
     src=asset(asset_manifest.get('profile')) or asset('profile.webp')
     photo=f'<img src="{src}" width="420" height="420" alt="Professional portrait of Md. Musfiqur Rahman" fetchpriority="high">' if src else '<div class="portrait-fallback">MR</div>'
@@ -123,7 +128,7 @@ def selected():
     html=tools+'<div class="project-grid">'+''.join(card(p) for p in projects)+'</div><div data-no-results hidden class="empty">No matching projects. Try another search or category.</div><div class="more-row"><button type="button" class="button" data-more hidden>Show more projects ↓</button> '+a(profile['github'],'More on GitHub','button')+'</div>'
     return sec('projects','02','Selected work','Personal tools, research implementations, team projects and development-stage ideas. Each project links to its technical details and available evidence.',html)
 def github():
-    return sec('github','03','Live on GitHub','The public profile is the source of the current repository and community counts.',f'''<div class="github-columns"><article class="panel" data-github-summary><div class="github-stats"><div class="metric"><strong data-stat="public_repos">—</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status>GitHub public metrics load as you approach this section; live profile below.</p></article><article class="panel github-profile"><h3>@Musfiq53062</h3><p>Explore the current contribution history and code repositories directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button')}</article></div>''')
+    return sec('github','03','Live on GitHub','The public profile is the source of the current repository and community counts.',f'''<div class="github-columns"><article class="panel" data-github-summary><div class="github-stats"><div class="metric"><strong data-stat="public_repos">—</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status role="status">GitHub public metrics load as you approach this section; live profile below.</p><button type="button" class="button small" data-github-retry hidden>Retry GitHub metrics</button></article><article class="panel github-profile"><h3>@Musfiq53062</h3><p>Explore the current contribution history and code repositories directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button')}</article></div>''')
 def paper_card(p):
     venue_short='IEEE i-COSTE 2026' if 'i-COSTE' in p['venue'] else 'ICCIT 2026' if 'ICCIT' in p['venue'] else p['venue']
     url=BASE+'research/'+p['id']+'/'
@@ -188,6 +193,9 @@ def dataset_detail(d):
         cite=f'<article class="panel"><h2>Citation and attribution</h2><p>{e("; ".join(citation["authors"]))} ({citation["year"]}). {e(citation["title"])}. {e(citation["publisher"])}, Version {citation["version"]}.</p><p><a href="https://doi.org/{e(citation["doi"])}">DOI: {e(citation["doi"])}</a></p><div class="citation-block"><pre><code>{e(bib)}</code></pre></div><p><a class="button" href="{BASE}datasets/{e(d["id"])}/citation.bib" download>Download BibTeX ↓</a></p></article>'
     return f'''<article class="detail container"><a class="back-link" href="{BASE}#datasets">← Back to datasets</a><header class="detail-header"><p class="eyebrow">Dataset record</p><h1 class="detail-title">{e(d["title"])}</h1><div class="meta"><span class="status">{e(d["status"])}</span></div><p class="detail-lead">{e(d["summary"])}</p>{links(d.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Dataset overview and provenance</h2>{paras(d["summary"])}<h2 class="sub-heading">Dataset dimensions</h2><p>{e(d["stats"])}</p></article>{cite}</div><aside class="detail-aside"><article class="panel"><h2>Dataset record</h2><p>{e(d["status"])}</p><p>License: {e(d.get("license","Not established"))}</p>{links(d.get("links"))}</article>{related_project(d)}</aside></div></article>'''
 def validate_content():
+    for key in ("github","linkedin","orcid"):
+        assert safe_url(profile[key]), f"Invalid profile URL: {key}"
+    assert re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",profile["email"]), "Invalid contact email"
     for collection,required in [(projects,['id','title','category','status','year','summary','stack']),(papers,['id','title','status','venue','year','role','summary','citationNote']),(data['datasets'],['id','title','status','summary','stats','license'])]:
         assert isinstance(collection,list)
         ids=[r['id'] for r in collection]
@@ -197,6 +205,10 @@ def validate_content():
                 assert key in record and isinstance(record[key],(str,int,list)) and record[key] not in ('',None),f'Missing or invalid {key}: {record.get("id")}'
             for link in record.get('links',[]):
                 assert safe_url(link.get('url','')),f'Unsafe URL: {record["id"]}'
+    for record in [*papers,*data['datasets']]:
+        assert not record.get('relatedProject') or record['relatedProject'] in {p['id'] for p in projects}, 'Unknown related project'
+    for record in data['awards']:
+        for link in record.get('links',[]):assert safe_url(link.get('url','')), 'Unsafe award link'
     for d in data['datasets']:
         c=d.get('citation')
         if c:

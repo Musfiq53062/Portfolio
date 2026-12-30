@@ -2,6 +2,8 @@
   const q = (s, p = document) => p.querySelector(s);
   const all = (s, p = document) => [...p.querySelectorAll(s)];
   const root = document.documentElement;
+  const normalize = value => value.normalize('NFKC').toLowerCase().trim();
+  const matches = (term, value) => normalize(term).split(/\s+/).every(word=>normalize(value).includes(word));
   const theme = q('[data-theme-toggle]');
   function renderTheme() {
     if (!theme) return;
@@ -18,13 +20,17 @@
   });
   renderTheme();
   const toggle = q('[data-menu-toggle]'), menu = q('[data-menu]');
-  function closeMenu() { if (menu && toggle) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); } }
+  function closeMenu(restoreFocus=false) { if (menu && toggle) { const wasOpen=menu.classList.contains('open'); menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open navigation'); if(restoreFocus && wasOpen) toggle.focus(); } }
   toggle?.addEventListener('click', () => {
     const expanded = menu.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
   });
-  all('a', menu || document.createElement('div')).forEach(a=>a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenu(); });
+  all('a', menu || document.createElement('div')).forEach(a=>a.addEventListener('click', () => closeMenu()));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !document.querySelector('dialog[open]')) closeMenu(true); });
+  const desktop=window.matchMedia('(min-width:951px)');
+  desktop.addEventListener?.('change',()=>{if(desktop.matches)closeMenu();});
+  document.addEventListener('pointerdown',e=>{if(menu?.classList.contains('open') && !e.target.closest('.site-header'))closeMenu();});
   const header=q('.site-header');
   const refreshHeader=()=>header?.classList.toggle('scrolled',window.scrollY>24);
   if(header){refreshHeader();addEventListener('scroll',refreshHeader,{passive:true});}
@@ -42,28 +48,41 @@
   const command=q('#command-dialog'),commandInput=q('#command-search');
   if(command && commandInput && typeof command.showModal==='function'){
     const items=all('[data-command-item]',command),commandEmpty=q('[data-command-empty]',command);
-    let trigger=null;
+    let trigger=null, destination=null;
     function applyCommand(){
       const term=commandInput.value.trim().toLocaleLowerCase();let count=0;
       items.forEach(item=>{
-        item.hidden=!item.dataset.search.toLocaleLowerCase().includes(term);
+        item.hidden=!matches(term,item.dataset.search);
         if(!item.hidden)count++;
       });
       commandEmpty.hidden=count!==0;
     }
     function openCommand(){
       if(command.open)return;
-      trigger=document.activeElement;commandInput.value='';applyCommand();command.showModal();commandInput.focus();
+      trigger=document.activeElement;destination=null;commandInput.value='';applyCommand();command.showModal();commandInput.focus();
     }
     q('[data-command-open]')?.addEventListener('click',openCommand);
     q('[data-command-close]',command)?.addEventListener('click',()=>command.close());
     commandInput.addEventListener('input',applyCommand);
-    commandInput.addEventListener('keydown',event=>{
-      if(event.key==='ArrowDown'){const first=items.find(item=>!item.hidden);if(first){event.preventDefault();q('a',first).focus();}}
-      if(event.key==='Enter'){const first=items.find(item=>!item.hidden);if(first){event.preventDefault();q('a',first).click();}}
+    command.addEventListener('keydown',event=>{
+      const available=items.filter(item=>!item.hidden).map(item=>q('a',item));
+      const index=available.indexOf(document.activeElement);
+      if(event.key==='ArrowDown' && available.length){event.preventDefault();available[Math.min(index+1,available.length-1)].focus();}
+      if(event.key==='ArrowUp' && index>=0){event.preventDefault();(available[index-1]||commandInput).focus();}
+      if(event.key==='Enter' && document.activeElement===commandInput && available.length){event.preventDefault();available[0].click();}
     });
-    command.addEventListener('close',()=>trigger?.focus());
-    command.addEventListener('click',event=>{if(event.target===command)command.close();else if(event.target.closest('a'))command.close();});
+    command.addEventListener('close',()=>{
+      if(destination){
+        const target=document.getElementById(destination);
+        if(target){target.tabIndex=-1;target.focus({preventScroll:true});return;}
+      }
+      if(trigger?.isConnected)trigger.focus({preventScroll:true});
+    });
+    command.addEventListener('click',event=>{
+      if(event.target===command){command.close();return;}
+      const link=event.target.closest('a');
+      if(link){if(link.pathname===location.pathname && link.hash)destination=link.hash.slice(1);command.close();}
+    });
     addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openCommand();}});
   }
   const filters=all('[data-filter]'), cards=all('[data-project]'), search=q('#project-search'), more=q('[data-more]'), count=q('[data-project-count]'), empty=q('[data-no-results]');
@@ -72,7 +91,7 @@
     const term=(search?.value||'').trim().toLocaleLowerCase();
     let n=0, matched=0;
     for(const c of cards) {
-      const hit=(category==='all'||c.dataset.category===category) && (!term||c.dataset.project.toLocaleLowerCase().includes(term));
+      const hit=(category==='all'||c.dataset.category===category) && (!term||matches(term,c.dataset.project));
       if(hit) matched++;
       c.hidden = !hit || n>=limit;
       if(hit) n++;
@@ -85,7 +104,7 @@
   if(cards.length){
     filters.forEach(f=>f.addEventListener('click',()=>{category=f.dataset.filter;limit=6;applyFilters();}));
     search?.addEventListener('input',()=>{limit=6;applyFilters();});
-    more?.addEventListener('click',()=>{limit+=6;applyFilters();});
+    more?.addEventListener('click',()=>{const before=cards.filter(c=>!c.hidden).length;limit+=6;applyFilters();const revealed=cards.filter(c=>!c.hidden)[before];if(revealed)q('h3 a',revealed)?.focus({preventScroll:true});});
     applyFilters();
   }
   const gallery=all('[data-gallery-item]');
@@ -104,19 +123,27 @@
   const stats=q('[data-github-summary]');
   if(stats){
     const status=q('[data-github-status]', stats);
+    const retry=q('[data-github-retry]',stats);
     let requested=false, observer;
-    function requestMetrics(){
+    async function requestMetrics(){
       if(requested)return;
-      requested=true;observer?.disconnect();
+      requested=true;observer?.disconnect();if(retry)retry.hidden=true;
       if(status)status.textContent='Loading GitHub public metrics…';
-      fetch('https://api.github.com/users/Musfiq53062',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok) throw Error('GitHub unavailable'); return r.json();}).then(d=>{
-        for(const key of ['public_repos','followers','following']){
-          const field=q(`[data-stat="${key}"]`,stats);
-          if(field && Number.isFinite(d[key])) field.textContent=String(d[key]);
-        }
-        if(status) status.textContent='Source: GitHub public API · fetched just now';
-      }).catch(()=>{ if(status) status.textContent='GitHub metrics currently unavailable. Visit the live profile for current numbers.'; });
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),8000);
+      try{
+        const response=await fetch('https://api.github.com/users/Musfiq53062',{headers:{Accept:'application/vnd.github+json'},signal:controller.signal,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+        if(!response.ok)throw Error('GitHub unavailable');
+        const d=await response.json(), keys=['public_repos','followers','following'];
+        if(!keys.every(key=>Number.isInteger(d[key]) && d[key]>=0))throw Error('Invalid metrics');
+        for(const key of keys){const field=q(`[data-stat="${key}"]`,stats);if(field)field.textContent=String(d[key]);}
+        if(status)status.textContent='Source: GitHub public API · fetched just now';
+      }catch{
+        if(status)status.textContent='GitHub metrics currently unavailable. Visit the live profile for current numbers.';
+        requested=false;if(retry)retry.hidden=false;
+      }finally{clearTimeout(timeout);}
     }
+    retry?.addEventListener('click',requestMetrics);
     if('IntersectionObserver' in window){
       observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))requestMetrics();},{rootMargin:'320px'});
       observer.observe(stats);

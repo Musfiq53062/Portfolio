@@ -55,3 +55,38 @@ Lighthouse is a lab snapshot of the homepage, not a field Core Web Vitals guaran
 4. Consider richer verified content for remaining coursework where additional source evidence is available. Three planning projects must remain clearly marked as planned until implementation exists.
 
 **Baseline verdict:** Production portfolio is live, navigable and verified. No blocking content/privacy finding. The requested performance target and exhaustive authentic image coverage have not yet been met, so the overall quality target is not presented as achieved.
+
+## Final optimized production release
+
+After tightening image delivery and browser main-thread work, the next release was independently measured rather than assigning a projected performance score:
+
+- [Final GitHub Actions run 52723994062](https://github.com/Musfiq53062/Portfolio/actions/runs/52723994062): build, deploy and production verification all completed successfully.
+- Seven static tests, full Chromium regression and production endpoint checks passed. The newly added responsive image check supplements the previous six tests.
+- One additional original MATLAB signal-processing laboratory plot is now included, bringing authentic project visual coverage to **14 visuals across six projects**, in addition to the supplied portrait. Responsive thumbnail copies are not counted as additional original visual evidence.
+- [Final Lighthouse JSON and HTML reports](https://github.com/Musfiq53062/Portfolio/actions/runs/52723994062/artifacts/18229123156).
+
+| Actual production measurement | Baseline | Optimized release |
+|---|---:|---:|
+| Lighthouse Performance | 71 | **90** |
+| Accessibility | 100 | **100** |
+| Best practices | 100 | **100** |
+| SEO | 100 | **100** |
+| First Contentful Paint | 1.785 s | **0.969 s** |
+| Largest Contentful Paint | 1.785 s | **0.969 s** |
+| Speed Index | 3.095 s | **1.317 s** |
+| Total Blocking Time | 1,738 ms | **422 ms** |
+| Cumulative Layout Shift | 0 | **0** |
+| Total transferred bytes (optimized homepage) | — | **101 KiB** |
+
+The 19-point measured performance improvement is substantive, while the user's 95 Lighthouse performance target is still unmet. The 90 result is the actual production homepage lab measurement, not a claim of 95+ or universal device/network performance.
+
+### Final quality rubric
+
+All baseline criteria remain unchanged except:
+
+- **Authentic visual evidence: 7.5/10** (+0.5). Added genuine MATLAB laboratory output; six projects now illustrated, remaining projects explicitly lack verified public images.
+- **Performance: 4/5** (+1). Verified 90 Lighthouse performance, sub-second FCP/LCP and substantial reduction in blocking time; 95 target and further main-thread reduction remain open.
+
+**Final independent evidence-weighted quality score: 88.5/100** (baseline 87/100).
+
+No blocking content/privacy or functional issue was found in this release. The key residual limitations are incomplete authentic screenshot coverage, unavailable independently verified ICCIT proceedings citations, and performance below the requested 95 target. The overall quality target is not represented as achieved. Current production is nevertheless live, functional, responsive and tested.

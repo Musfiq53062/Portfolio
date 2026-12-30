@@ -141,8 +141,8 @@ test('GitHub showcase mirrors the six verified public pins and identifies ongoin
  const section=home.split('id="github"')[1].split('</section>')[0];
  assert.deepEqual([...section.matchAll(/data-pinned-project="([^"]+)"/g)].map(x=>x[1]),content.githubShowcase.pinnedProjectIds);
  assert.equal((section.match(/Ongoing · planning/g)||[]).length,3);
- assert.match(section,/data-stat="public_repos">16</);
- assert.match(section,/Repository count verified on 2026-12-30/);
+ assert.ok(section.includes('data-stat="public_repos">'+content.githubShowcase.snapshot.public_repos+'<'));
+ assert.ok(section.includes('Repository count verified on '+content.githubShowcase.snapshot.checked));
  assert.match(section,/data-github-telemetry/);
  assert.ok(existsSync('dist/assets/github-telemetry.svg'));
  assert.match(home,/AI\/ML Engineering · Research · Software Engineering/);

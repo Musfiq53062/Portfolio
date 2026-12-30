@@ -338,6 +338,45 @@
       ]
     },
     {
+      "id": "dsa-cpp",
+      "title": "Data Structures and Algorithms in C++",
+      "category": "coursework",
+      "status": "Implemented and tested coursework portfolio",
+      "year": 2026,
+      "summary": "A curated C++17 algorithm library with 25 topics covering data structures, sorting, graph traversals, dynamic programming and greedy methods.",
+      "stack": [
+        "C++17",
+        "STL",
+        "RAII",
+        "OOP",
+        "GitHub Actions",
+        "AddressSanitizer",
+        "UndefinedBehaviorSanitizer"
+      ],
+      "features": [
+        "Reusable search and sorting algorithms with optional search results and bounded counting sort",
+        "Bounded stacks, circular queues, linked lists and binary search trees with RAII ownership",
+        "BFS, DFS, Dijkstra, topological sorting and Floyd-Warshall with explicit error handling",
+        "Dynamic programming and greedy algorithms for knapsack, LCS, matrix-chain ordering, scheduling and Huffman coding",
+        "Regression cases, standard-library comparisons, independent shortest-path checks and brute-force comparisons"
+      ],
+      "overview": "A refactored educational repository based on original data structures and algorithms laboratory topics, organized as six C++17 header modules, tests and a runnable console example.",
+      "problem": "Standalone coursework programs often have fixed arrays, ambiguous error return values and incomplete edge-case coverage.",
+      "objectives": "Demonstrate algorithmic foundations, portable C++17, memory ownership, reproducible tests and complexity analysis.",
+      "solution": "Reusable, modular functions and classes with explicit contracts, checked input, overflow protection and synthetic examples.",
+      "architecture": "Six header-only C++17 modules, a CLI example, regression tests and GCC/Clang continuous integration.",
+      "implementation": "Uses standard containers, smart pointers, checked graph endpoints, iterative graph traversal, three-way partitioning, optional return values and memory caps for table-based algorithms.",
+      "contribution": "Curated and independently refactored coursework concepts into a testable portfolio edition.",
+      "evaluation": "1,069 regression and property-style checks passed with GCC; CI includes GCC, Clang and sanitizers. Results establish educational correctness within tested cases, not a performance benchmark.",
+      "future": "Extend performance benchmarks, additional randomized data-structure checks and iterative BST traversals.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Data-Structures-and-Algorithms-Cpp"
+        }
+      ]
+    },
+    {
       "id": "aspnet-ums",
       "title": "ASP.NET Core MVC — University Management",
       "category": "coursework",
@@ -762,6 +801,7 @@
       "title": "Programming",
       "items": [
         "Python",
+        "C++17",
         "C#",
         "Java",
         "PHP",
@@ -906,7 +946,7 @@
       "cognify"
     ],
     "snapshot": {
-      "public_repos": 16,
+      "public_repos": 17,
       "checked": "2026-12-30"
     },
     "telemetryUrl": "https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg"

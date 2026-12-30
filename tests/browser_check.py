@@ -148,7 +148,7 @@ with sync_playwright() as pw:
     p.goto(url,wait_until='networkidle');p.locator('#github').scroll_into_view_if_needed();expect(p.locator("[data-github-status]")).to_contain_text("unavailable",timeout=20000)
     assert p.locator('[data-github-retry]').is_visible()
     expect(p.locator('[data-github-chart-status]')).to_contain_text('Live chart unavailable',timeout=20000)
-    assert p.locator('[data-stat=public_repos]').inner_text()=='16'
+    assert p.locator('[data-stat=public_repos]').inner_text()==str(data['githubShowcase']['snapshot']['public_repos'])
     assert p.locator('[data-github-telemetry]').evaluate('(i)=>i.complete && i.naturalWidth>0')
     context.unroute(chart_uri)
     context.route(chart_uri,lambda r:r.fulfill(status=200,content_type='image/svg+xml',body=chart_body))

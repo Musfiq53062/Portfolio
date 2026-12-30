@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import os, json, tempfile
 from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
+data=json.loads((root/'content.json').read_text())
 errors=[]
 artifact_dir=Path(os.environ.get('PORTFOLIO_TEST_ARTIFACTS',tempfile.mkdtemp(prefix='portfolio-browser-')))
 artifact_dir.mkdir(parents=True,exist_ok=True)

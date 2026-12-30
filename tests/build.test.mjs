@@ -66,3 +66,16 @@ test('paper and dataset records have standalone detail pages and verified datase
  }
  assert.match(home,/View research/);
 });
+
+test('responsive cover thumbnails are local build assets and full project gallery evidence remains linked',()=>{
+ for(const set of home.matchAll(/srcset="([^"]+)"/g)){
+   for(const item of set[1].split(', ')){
+     const url=item.split(' ')[0];assert.ok(url.startsWith('/Portfolio/'));
+     assert.ok(existsSync(join(output,url.replace('/Portfolio/',''))),url);
+   }
+ }
+ assert.match(home,/srcset="\/Portfolio\/assets\//);
+ assert.match(home,/rel="preload"[^>]+as="font"/);
+ assert.doesNotMatch(home,/script src="\/Portfolio\/theme.js"/);
+ assert.ok(readFileSync(join(output,'projects/lifeos/index.html'),'utf8').includes('/Portfolio/assets/lifeos-home.webp'));
+});

@@ -156,3 +156,44 @@ dialog figure{margin:12px 0 0}dialog figure img{max-height:72vh;margin:auto;obje
  .timeline-item .panel{padding-inline:16px}
  .paper,.panel{padding-inline:16px}
 }
+
+/* Only paint sections approaching the viewport. Semantic HTML remains present,
+   find-in-page/fragment links still work, and measured sizes are retained. */
+@supports(content-visibility:auto){
+  main > .section{content-visibility:auto;contain-intrinsic-block-size:auto 720px}
+  #projects{contain-intrinsic-block-size:auto 1460px}
+  #research{contain-intrinsic-block-size:auto 1500px}
+  #datasets{contain-intrinsic-block-size:auto 520px}
+  #github{contain-intrinsic-block-size:auto 430px}
+  #education{contain-intrinsic-block-size:auto 760px}
+  #skills{contain-intrinsic-block-size:auto 570px}
+  #experience{contain-intrinsic-block-size:auto 490px}
+  #awards{contain-intrinsic-block-size:auto 530px}
+  #contact{contain-intrinsic-block-size:auto 540px}
+  /* Fragment destinations should be immediately rendered, including direct
+     navigation from a project detail route and native keyboard focus. */
+  main > .section:target,main > .section:focus-within{content-visibility:visible}
+  @media(max-width:900px){
+    #projects{contain-intrinsic-block-size:auto 2280px}
+    #about{contain-intrinsic-block-size:auto 1100px}
+    #research{contain-intrinsic-block-size:auto 1750px}
+  }
+  @media(max-width:600px){
+    #projects{contain-intrinsic-block-size:auto 3740px}
+    #about{contain-intrinsic-block-size:auto 1160px}
+    #research{contain-intrinsic-block-size:auto 2100px}
+    #datasets{contain-intrinsic-block-size:auto 900px}
+    #github{contain-intrinsic-block-size:auto 510px}
+    #education{contain-intrinsic-block-size:auto 920px}
+    #skills{contain-intrinsic-block-size:auto 1080px}
+    #experience{contain-intrinsic-block-size:auto 690px}
+    #awards{contain-intrinsic-block-size:auto 760px}
+  }
+}
+/* On mobile, expensive backdrop sampling and repeated large soft shadows
+   provide little added benefit. Keep the same pill/card shapes and palette. */
+@media(max-width:900px){
+ .navbar{backdrop-filter:none;background:var(--paper);box-shadow:0 5px 18px #10234c12}
+ .panel,.paper,.card,.contact-panel,.detail-gallery figure,.hero-badge{box-shadow:0 5px 18px #163c700b}
+ .portrait-wrap{box-shadow:0 10px 30px #035fc816}
+}

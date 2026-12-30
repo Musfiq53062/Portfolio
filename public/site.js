@@ -63,12 +63,23 @@
   const stats=q('[data-github-summary]');
   if(stats){
     const status=q('[data-github-status]', stats);
-    fetch('https://api.github.com/users/Musfiq53062',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok) throw Error('GitHub unavailable'); return r.json();}).then(d=>{
-      for(const key of ['public_repos','followers','following']){
-        const field=q(`[data-stat="${key}"]`,stats);
-        if(field && Number.isFinite(d[key])) field.textContent=String(d[key]);
-      }
-      if(status) status.textContent='Source: GitHub public API · fetched just now';
-    }).catch(()=>{ if(status) status.textContent='GitHub metrics currently unavailable. Visit the live profile for current numbers.'; });
+    let requested=false, observer;
+    function requestMetrics(){
+      if(requested)return;
+      requested=true;observer?.disconnect();
+      if(status)status.textContent='Loading GitHub public metrics…';
+      fetch('https://api.github.com/users/Musfiq53062',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok) throw Error('GitHub unavailable'); return r.json();}).then(d=>{
+        for(const key of ['public_repos','followers','following']){
+          const field=q(`[data-stat="${key}"]`,stats);
+          if(field && Number.isFinite(d[key])) field.textContent=String(d[key]);
+        }
+        if(status) status.textContent='Source: GitHub public API · fetched just now';
+      }).catch(()=>{ if(status) status.textContent='GitHub metrics currently unavailable. Visit the live profile for current numbers.'; });
+    }
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))requestMetrics();},{rootMargin:'320px'});
+      observer.observe(stats);
+      q('#github')?.addEventListener('focusin',requestMetrics,{once:true});
+    }else requestMetrics();
   }
 })();

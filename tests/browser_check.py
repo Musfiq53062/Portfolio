@@ -46,12 +46,19 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(**kwargs,args=['--no-sandbox','--disable-dev-shm-usage'])
     context=b.new_context(viewport={'width':1440,'height':1000})
     # Isolate third-party availability from browser behavior; do not claim external data is verified.
-    context.route('https://api.github.com/users/Musfiq53062',lambda r:r.fulfill(status=200,content_type='application/json',body='{"public_repos":12,"followers":4,"following":5}'))
+    metric_requests=[]
+    def mock_metrics(r):
+        metric_requests.append(r.request.url)
+        r.fulfill(status=200,content_type='application/json',body='{"public_repos":12,"followers":4,"following":5}')
+    context.route('https://api.github.com/users/Musfiq53062',mock_metrics)
     p=context.new_page();p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto(url,wait_until='networkidle')
     assert p.locator('h1').inner_text().replace('\n',' ')=='Md. Musfiqur Rahman'
+    assert not metric_requests, f'GitHub request started before section approach: {metric_requests}'
+    p.locator('#github').scroll_into_view_if_needed()
+    p.wait_for_function('''document.querySelector('[data-stat="public_repos"]').textContent==="12"''')
+    p.goto(url+'#projects',wait_until='networkidle')
     assert p.locator('[data-project]:visible').count()==6
-    assert p.locator('[data-stat="public_repos"]').inner_text()=='12'
     p.locator('[data-filter="ml"]').click();assert p.locator('[data-project][data-category="ml"]:visible').count()==4
     p.locator('#project-search').fill('pawsight');assert p.locator('[data-project]:visible').count()==1
     p.locator('#project-search').fill('xyz nonexistent');assert p.locator('[data-no-results]').is_visible()
@@ -59,6 +66,7 @@ with sync_playwright() as pw:
     p.locator('[data-theme-toggle]').click();assert p.locator('html').get_attribute('data-theme')=='dark'
     p.reload(wait_until='networkidle');assert p.locator('html').get_attribute('data-theme')=='dark'
     p.locator('[data-theme-toggle]').click()
+    p.goto(url+'#projects',wait_until='networkidle')
     p.locator('[data-project]:visible').first.locator('h3 a').click();assert '/projects/lifeos/' in p.url
     p.reload(wait_until='networkidle');assert 'LifeOS' in p.locator('h1').inner_text()
     p.locator('[data-gallery-item]').first.click();assert p.locator('#gallery-dialog').is_visible()
@@ -98,7 +106,7 @@ with sync_playwright() as pw:
     # Verify the failure fallback independently.
     context.unroute('https://api.github.com/users/Musfiq53062')
     context.route('https://api.github.com/users/Musfiq53062',lambda r:r.fulfill(status=403,content_type='application/json',body='{}'))
-    p.goto(url,wait_until='networkidle');assert 'unavailable' in p.locator('[data-github-status]').inner_text()
+    p.goto(url,wait_until='networkidle');p.locator('#github').scroll_into_view_if_needed();p.wait_for_function("document.querySelector('[data-github-status]').textContent.includes('unavailable')")
     b.close()
 server.shutdown()
 print('Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; 21 direct project/research/dataset detail routes and GitHub fallback, no JS errors.')

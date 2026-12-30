@@ -62,12 +62,13 @@ def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfou
     schema={'@context':'https://schema.org','@type':'Person','name':profile['name'],'url':LIVE,'sameAs':[profile['github'],profile['linkedin'],profile['orcid']], 'jobTitle':'Computer Science and Engineering undergraduate','alumniOf':{'@type':'EducationalOrganization','name':'Dhaka Residential Model College'}, 'image':LIVE+'assets/profile.webp'}
     if detail:schema={'@context':'https://schema.org','@type':'CreativeWork','name':title.split(' | ')[0],'description':desc,'url':canon,'author':{'@type':'Person','name':profile['name'],'url':LIVE}}
     script=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
+    theme=(PUBLIC/'theme.js').read_text(encoding='utf-8')
     return f'''<!doctype html><html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">
 <link rel="canonical" href="{e(canon)}"><link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}"><meta property="og:image" content="{e(og)}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{script}</script><script src="{BASE}theme.js"></script><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
+<script type="application/ld+json">{script}</script><script>{theme}</script><link rel="preload" href="{BASE}assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}assets/fonts/instrument-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
 <body>{nav_header(detail)}<main id="main">{body}</main>{footer()}</body></html>'''
 def hero():
     src=asset(asset_manifest.get('profile')) or asset('profile.webp')
@@ -87,7 +88,13 @@ def card(p):
     items=project_assets(p['id']); gallery=len(items)
     if items:
         s=items[0]
-        cover=f'<img loading="lazy" decoding="async" src="{asset(s["src"])}" alt="{e(s["alt"])}" width="800" height="450"><span class="gallery-count">{gallery} visual{"s" if gallery>1 else ""}</span>'
+        thumb_list=[t for t in s.get('thumbnails',[]) if asset(t.get('src'))]
+        thumb_src=asset(thumb_list[0]['src']) if thumb_list else asset(s["src"])
+        srcset=''
+        if thumb_list:
+            variants=[f'{asset(t["src"])} {int(t["width"])}w' for t in thumb_list]+[f'{asset(s["src"])} {int(s["originalWidth"])}w']
+            srcset=' srcset="'+', '.join(variants)+'" sizes="(max-width:600px) calc(100vw - 28px), (max-width:900px) calc((100vw - 60px)/2), 400px"'
+        cover=f'<img loading="lazy" decoding="async" fetchpriority="low" src="{thumb_src}"{srcset} alt="{e(s["alt"])}" width="800" height="450"><span class="gallery-count">{gallery} visual{"s" if gallery>1 else ""}</span>' 
     else:
         symbol={'software':'&lt;/&gt;','ml':'∑','coursework':'[ ]','planned':'···'}.get(p['category'],'MR')
         msg='Concept / planning only' if p['category']=='planned' else 'No public screenshot available'
@@ -106,7 +113,7 @@ def selected():
     html=tools+'<div class="project-grid">'+''.join(card(p) for p in projects)+'</div><div data-no-results hidden class="empty">No matching projects. Try another search or category.</div><div class="more-row"><button type="button" class="button" data-more hidden>Show more projects ↓</button> '+a(profile['github'],'More on GitHub','button')+'</div>'
     return sec('projects','02','Selected work','Personal tools, research implementations, team projects and development-stage ideas. Each project links to its technical details and available evidence.',html)
 def github():
-    return sec('github','03','Live on GitHub','The public profile is the source of the current repository and community counts.',f'''<div class="github-columns"><article class="panel" data-github-summary><div class="github-stats"><div class="metric"><strong data-stat="public_repos">—</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status>Loading GitHub public metrics; live profile below.</p></article><article class="panel github-profile"><h3>@Musfiq53062</h3><p>Explore the current contribution history and code repositories directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button')}</article></div>''')
+    return sec('github','03','Live on GitHub','The public profile is the source of the current repository and community counts.',f'''<div class="github-columns"><article class="panel" data-github-summary><div class="github-stats"><div class="metric"><strong data-stat="public_repos">—</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status>GitHub public metrics load as you approach this section; live profile below.</p></article><article class="panel github-profile"><h3>@Musfiq53062</h3><p>Explore the current contribution history and code repositories directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button')}</article></div>''')
 def paper_card(p):
     venue_short='IEEE i-COSTE 2026' if 'i-COSTE' in p['venue'] else 'ICCIT 2026' if 'ICCIT' in p['venue'] else p['venue']
     url=BASE+'research/'+p['id']+'/'

@@ -5,7 +5,18 @@
       {
         "src": "lifeos-home.webp",
         "alt": "LifeOS public overview and read-only demo landing",
-        "caption": "Actual LifeOS public product overview; private records are not shown."
+        "caption": "Actual LifeOS public product overview; private records are not shown.",
+        "thumbnails": [
+          {
+            "src": "lifeos-home-480.webp",
+            "width": 480
+          },
+          {
+            "src": "lifeos-home-768.webp",
+            "width": 768
+          }
+        ],
+        "originalWidth": 1200
       },
       {
         "src": "lifeos-tour.webp",
@@ -17,7 +28,18 @@
       {
         "src": "cms-home.webp",
         "alt": "Current public Portfolio CMS landing screen",
-        "caption": "Actual current public Portfolio CMS website."
+        "caption": "Actual current public Portfolio CMS website.",
+        "thumbnails": [
+          {
+            "src": "cms-home-480.webp",
+            "width": 480
+          },
+          {
+            "src": "cms-home-768.webp",
+            "width": 768
+          }
+        ],
+        "originalWidth": 1200
       },
       {
         "src": "cms-data.webp",
@@ -51,7 +73,18 @@
       {
         "src": "pawsight-methodology.webp",
         "alt": "Original PawSight workflow diagram for few-shot canine eye disease classification",
-        "caption": "Genuine methodology diagram from the project materials."
+        "caption": "Genuine methodology diagram from the project materials.",
+        "thumbnails": [
+          {
+            "src": "pawsight-methodology-480.webp",
+            "width": 480
+          },
+          {
+            "src": "pawsight-methodology-768.webp",
+            "width": 768
+          }
+        ],
+        "originalWidth": 1000
       },
       {
         "src": "pawsight-results.webp",
@@ -68,12 +101,41 @@
       {
         "src": "door-lock-hardware.webp",
         "alt": "Physical breadboard prototype with digital logic components from course project report",
-        "caption": "Genuine hardware prototype photograph from the public course report."
+        "caption": "Genuine hardware prototype photograph from the public course report.",
+        "thumbnails": [
+          {
+            "src": "door-lock-hardware-480.webp",
+            "width": 480
+          },
+          {
+            "src": "door-lock-hardware-768.webp",
+            "width": 768
+          }
+        ],
+        "originalWidth": 1080
       },
       {
         "src": "door-lock-simulation.webp",
         "alt": "Multisim digital logic circuit in course report",
         "caption": "Genuine software simulation screenshot from the public course report."
+      }
+    ],
+    "data-communication-lab": [
+      {
+        "src": "datacom-signal-lab.webp",
+        "alt": "Actual MATLAB signal sampling, quantization, decoding, error and reconstruction plots from public coursework report (saved, not rerun)",
+        "caption": "Actual MATLAB signal sampling, quantization, decoding, error and reconstruction plots from public coursework report (saved, not rerun)",
+        "thumbnails": [
+          {
+            "src": "datacom-signal-lab-480.webp",
+            "width": 480
+          },
+          {
+            "src": "datacom-signal-lab-768.webp",
+            "width": 768
+          }
+        ],
+        "originalWidth": 1100
       }
     ]
   }

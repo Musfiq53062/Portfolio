@@ -78,7 +78,7 @@ def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfou
     script=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
     theme=(PUBLIC/'theme.js').read_text(encoding='utf-8')
     def digest(value): return base64.b64encode(hashlib.sha256(value.encode('utf-8')).digest()).decode('ascii')
-    policy=f"default-src 'none'; script-src 'self' 'sha256-{digest(theme)}' 'sha256-{digest(script)}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    policy=f"default-src 'none'; script-src 'self' 'sha256-{digest(theme)}' 'sha256-{digest(script)}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     return f'''<!doctype html><html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{e(policy)}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">

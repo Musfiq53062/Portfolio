@@ -113,7 +113,7 @@ test('audit 4: every HTML page includes restrictive CSP and no-referrer policy',
  for(const file of ['index.html','404.html',...content.projects.map(x=>'projects/'+x.id+'/index.html'),...content.papers.map(x=>'research/'+x.id+'/index.html'),...content.datasets.map(x=>'datasets/'+x.id+'/index.html')]){
   const page=readFileSync(join(output,file),'utf8');
   assert.match(page,/http-equiv="Content-Security-Policy"/);
-  assert.match(page,/connect-src https:\/\/api.github.com/);
+  assert.match(page,/connect-src &#x27;self&#x27; https:\/\/api.github.com/);
   assert.match(page,/form-action &#x27;none&#x27;/);
   assert.match(page,/name="referrer" content="no-referrer"/);
   assert.doesNotMatch(page,/href="javascript:/i);

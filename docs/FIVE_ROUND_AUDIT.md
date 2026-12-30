@@ -13,3 +13,9 @@ Scope: this portfolio only. The existing visual design, individual research reco
 Each round rebuilt the generated site and reran the cumulative static suite. The final browser suite additionally exercises mobile breakpoints at 925 and 950px, keyboard navigation and focus, technology search, GitHub failure and successful retry, and navigation with JavaScript disabled. CI gates the deployment on browser tests, then checks the actual public bytes. Lighthouse is measured separately after deployment.
 
 Remaining recommendations: measure fresh Lighthouse lab performance (prior release scored 91), test actual Safari/Firefox devices, obtain additional authentic screenshots if available, and update paper publication status only when proceedings evidence exists. Security controls reduce risk but do not constitute a penetration test. No unsupported claims of real-world performance or universal browser compatibility.
+
+
+## Release regression correction
+The first audited release passed all static and Chromium checks and exact production byte verification. Lighthouse reported performance 93, accessibility 100 and best practices 100, but SEO decreased to 92 and agentic browsing to 50. The diagnostic identified CSP rejecting same-origin crawler-resource requests, not invalid robots.txt syntax. Allowing same-origin connections alongside the explicitly permitted GitHub API preserves the restrictive script policy and enables crawler-resource discovery. The tests were updated accordingly and the corrected release must be measured again.
+
+The public outbound link check returned HTTP 200 for 24 of 26 unique HTTP destinations after retry. LinkedIn and Roboflow rejected automated requests; no broken destination was established for those two.

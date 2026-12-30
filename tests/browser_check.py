@@ -90,7 +90,7 @@ with sync_playwright() as pw:
     assert p.locator('[data-github-telemetry]').evaluate('(i)=>i.complete && i.naturalWidth>0')
     p.goto(url+'#projects',wait_until='networkidle')
     assert p.locator('[data-project]:visible').count()==6
-    p.locator('[data-filter="ml"]').click();assert p.locator('[data-project][data-category="ml"]:visible').count()==4
+    p.locator('[data-filter="ml"]').click();assert p.locator('[data-project][data-category="ml"]:visible').count()==min(6, sum(record["category"]=="ml" for record in data["projects"]))
     p.locator('#project-search').fill('resnet pawsight');assert p.locator('[data-project]:visible').count()==1
     p.locator('#project-search').fill('xyz nonexistent');assert p.locator('[data-no-results]').is_visible()
     p.locator('#project-search').fill('');p.locator('[data-filter="all"]').click();p.locator('[data-more]').click();assert p.locator('[data-project]:visible').count()==12

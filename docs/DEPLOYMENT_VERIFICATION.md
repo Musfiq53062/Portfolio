@@ -35,3 +35,17 @@ LCP 1.8 s, CLS 0, TBT 1,740 ms, total transferred 191 KiB; performance remains b
 Remaining limits: obtain additional real screenshots on compatible safe environments, verify missing ICCIT proceedings DOIs and certificate artifacts, expand testing in Firefox/WebKit and actual devices, and further tune TBT toward the 95 Lighthouse target. The public site currently functions; the independent assessment reflects the limitations honestly.
 
 Current correction is pending deployment: one applicant-owned published dataset page and citation, 20 direct detail routes. Historical results above refer to their corresponding deployed revisions, not this unmeasured correction.
+
+## Template and dataset correction
+
+Code revision 17d2ff4ee29162c4b50e3d6b37e0821fdad6b5d7, [run 52725592576](https://github.com/Musfiq53062/Portfolio/actions/runs/52725592576): build, deployment and production verification all passed. The live site uses the adapted editorial template with Sora/Inter typography, compact floating navigation, circular portrait, separate statistics, image-led project cards and keyboard search. The portfolio now lists exactly one owned published dataset. Production HTTP verified the homepage, 20 detail pages, one dataset citation, CV and sitemap. The removed dataset's former URL returned HTTP 404. Live browser confirmed the sole dataset card and working search.
+
+Independent pre-release content verification and a fresh archive of the 63 tracked repository files showed no unrelated profile information, removed dataset identifiers, private contact details or private research repository URL in the current files. Current files are clean; normal historical Git commits are retained.
+
+Lighthouse measured 91 Performance, 96 Accessibility, 100 Best Practices, 100 SEO. The accessibility failure was an unnamed mobile monogram home link (the text is hidden on narrow viewports); it has been corrected with a descriptive accessible name and a new static regression assertion. Next workflow remeasures the patched production site.
+
+### Final accessibility-corrected release
+
+Deployed code commit: 14a5f79aa24fa82c5b4efdaaae455afb3b7ae589. [Final pipeline 52726027551](https://github.com/Musfiq53062/Portfolio/actions/runs/52726027551): all three jobs completed successfully. Eight static tests and real Chromium interaction/viewport checks passed. Live homepage HTTP 200, named mobile home link present, exactly one dataset card, removed page HTTP 404. Production verified all 20 detail routes, one citation, CV and sitemap.
+
+Final measured Lighthouse scores: **Performance 91; Accessibility 100; Best Practices 100; SEO 100** (agentic browsing 100). [Actual measurement artifact](https://github.com/Musfiq53062/Portfolio/actions/runs/52726027551/artifacts/18230287146). Performance target 95 remains unmet. All other portfolio sites and repositories remain unchanged.

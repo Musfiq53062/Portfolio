@@ -9,4 +9,4 @@ The adapted visual system uses a light ocean default, dark alternative, prominen
 - Motion limited to short hover transitions; reduced-motion supported.
 - Actual screenshot cards are distinguished from no-public-image states, planning concepts, and research outputs.
 
-The shared template layout and styling components were adapted for this static portfolio, including the 860px floating navigation, full-height split hero, conic photo ring, numbered headings, 16:10 project cover cards, icon-led stat tiles, status-rule research panels and keyboard search. Sora, Inter and JetBrains Mono are locally hosted with their respective Open Font License files. Motion is constrained to preserve usability and performance.
+This static portfolio includes the 860px floating navigation, full-height split hero, conic photo ring, numbered headings, 16:10 project cover cards, icon-led stat tiles, status-rule research panels and keyboard search. Sora, Inter and JetBrains Mono are locally hosted with their respective Open Font License files. Motion is constrained to preserve usability and performance.

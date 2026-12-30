@@ -1,0 +1,217 @@
+from pathlib import Path
+from html import escape
+from urllib.parse import urlparse
+import json, re, shutil
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'dist'
+PUBLIC=ROOT/'public'
+BASE='/Portfolio/'
+ORIGIN='https://musfiq53062.github.io'
+LIVE=ORIGIN+BASE
+data=json.loads((ROOT/'content.json').read_text(encoding='utf-8'))
+profile=data['profile']
+projects=data['projects']
+papers=data['papers']
+assets_path=PUBLIC/'assets'/'manifest.json'
+asset_manifest=json.loads(assets_path.read_text(encoding='utf-8')) if assets_path.exists() else {'profile':'profile.webp','projects':{}}
+categories={'software':'Software Engineering','ml':'AI / ML Research','coursework':'Coursework & Systems','planned':'In planning'}
+nav=[('about','About'),('projects','Work'),('research','Research'),('datasets','Datasets'),('education','Education'),('skills','Skills'),('awards','Achievements')]
+e=lambda value: escape(str(value or ''),quote=True)
+def safe_url(url):
+    try:
+        p=urlparse(url)
+        if p.scheme=='https' and p.netloc: return e(url)
+    except ValueError: pass
+    return ''
+def a(url,label,cls='',extra=''):
+    u=safe_url(url)
+    return f'<a class="{e(cls)}" href="{u}" target="_blank" rel="noopener noreferrer" {extra}>{e(label)} <span aria-hidden="true">↗</span></a>' if u else ''
+def paras(value):
+    if isinstance(value,list):return '<ul>'+''.join(f'<li>{e(v)}</li>' for v in value)+'</ul>'
+    return ''.join(f'<p>{e(p)}</p>' for p in str(value).split('\n\n') if p.strip()) if value else ''
+def tags(items):
+    return '<div class="tags">'+''.join(f'<span class="tag">{e(x)}</span>' for x in items or [])+'</div>'
+def links(items,cls='card-links'):
+    return f'<div class="{cls}">'+''.join(a(x.get('url',''),x.get('label','Resource')) for x in items or [])+'</div>' if items else ''
+def asset(relative):
+    if not relative or '..' in relative or relative.startswith('/'):return ''
+    candidate = PUBLIC/'assets'/relative
+    return BASE+'assets/'+e(relative) if candidate.is_file() else ''
+def project_assets(slug):
+    raw=asset_manifest.get('projects',{}).get(slug,[])
+    return [x for x in raw if isinstance(x,dict) and asset(x.get('src')) and x.get('alt')]
+def sec(id,num,title,desc,content):
+    return f'<section class="section" id="{id}"><div class="container"><header class="section-head"><p class="eyebrow">{num} / {e(id.replace("-"," "))}</p><h2>{e(title)}</h2><p>{e(desc)}</p></header>{content}</div></section>'
+def nav_header(detail):
+    b=BASE if detail else ''
+    linkshtml=''.join(f'<a href="{b}#{id}">{label}</a>' for id,label in nav)
+    return f'''<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="container navbar">
+<a class="brand" href="{BASE}"><span class="brand-mark" aria-hidden="true">MR</span><span class="brand-name">Musfiqur Rahman</span></a>
+<nav class="nav-links" data-menu aria-label="Primary navigation" id="primary-nav">{linkshtml}</nav>
+<div class="nav-actions"><button class="icon-button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-label aria-hidden="true">☾</span></button><a class="button primary small nav-contact" href="{b}#contact">Let's connect <span aria-hidden="true">↗</span></a><button class="icon-button menu-toggle" data-menu-toggle aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">☰</button></div>
+</div></header>'''
+def socials():
+    return '<div class="socials">'+a(profile['github'],'GitHub')+a(profile['linkedin'],'LinkedIn')+a(profile['orcid'],'ORCID')+'</div>'
+def footer():
+    return f'''<footer class="footer"><div class="container footer-row"><div><strong>Md. Musfiqur Rahman</strong><br>© 2026 · Research & engineering portfolio · Updated 30 Dec 2026</div><div>{a(profile['github'],'GitHub')}{a(profile['linkedin'],'LinkedIn')}<a href="{BASE}#contact">Contact</a></div></div></footer>'''
+def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfound=False):
+    canon=LIVE+path
+    og=LIVE+image
+    schema={'@context':'https://schema.org','@type':'Person','name':profile['name'],'url':LIVE,'sameAs':[profile['github'],profile['linkedin'],profile['orcid']], 'jobTitle':'Computer Science and Engineering undergraduate','alumniOf':{'@type':'EducationalOrganization','name':'Dhaka Residential Model College'}, 'image':LIVE+'assets/profile.webp'}
+    if detail:schema={'@context':'https://schema.org','@type':'CreativeWork','name':title.split(' | ')[0],'description':desc,'url':canon,'author':{'@type':'Person','name':profile['name'],'url':LIVE}}
+    script=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
+    return f'''<!doctype html><html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">
+<link rel="canonical" href="{e(canon)}"><link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}"><meta property="og:image" content="{e(og)}"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{script}</script><script src="{BASE}theme.js"></script><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
+<body>{nav_header(detail)}<main id="main">{body}</main>{footer()}</body></html>'''
+def hero():
+    src=asset(asset_manifest.get('profile')) or asset('profile.webp')
+    photo=f'<img src="{src}" width="420" height="420" alt="Professional portrait of Md. Musfiqur Rahman" fetchpriority="high">' if src else '<div class="portrait-fallback">MR</div>'
+    return f'''<section class="container hero" aria-labelledby="hero-title">
+<div class="hero-content"><p class="availability"><span class="available-dot"></span> Open to research & engineering opportunities</p>
+<h1 id="hero-title">Md. Musfiqur <span>Rahman</span></h1><p class="hero-role">AI/ML Research · Software Engineering</p>
+<p class="hero-intro">{e(profile['intro'])}</p><div class="actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">→</span></a><a class="button" href="#research">View research <span aria-hidden="true">→</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>{socials()}</div>
+<div class="hero-visual"><div class="portrait-wrap">{photo}</div>
+<div class="hero-badge badge-one"><strong>3.93 / 4.00</strong><span>B.Sc. CSE · CGPA</span></div>
+<div class="hero-badge badge-two"><strong>{len(papers):02}</strong><span>Accepted & presented papers</span></div>
+<div class="hero-badge badge-three"><strong>Dean’s List ×3</strong><span>Academic excellence</span></div></div></section>'''
+def about():
+    return sec('about','01','About me','What I study, what I build and what I am curious about.',f'''<div class="two-col"><article class="panel"><h3>Research-minded. Engineering-focused.</h3><p>{e(profile['intro'])}</p><p>I am interested in research that connects clear questions, reproducible experimentation and practical outcomes. My recent work spans explainable classification, few-shot learning, Bangla language processing and secure web applications.</p><h3 class="sub-heading">Research interests</h3>{tags(data['researchInterests'])}</article>
+<article class="panel"><h3>At a glance</h3><div class="info-list"><div class="info-row"><strong>Education</strong><span>B.Sc. Computer Science & Engineering · AIUB</span></div><div class="info-row"><strong>CGPA</strong><span>3.93 / 4.00</span></div><div class="info-row"><strong>Focus</strong><span>Computational Theory</span></div><div class="info-row"><strong>Minor</strong><span>.NET</span></div><div class="info-row"><strong>Based in</strong><span>Dhaka, Bangladesh</span></div><div class="info-row"><strong>Looking for</strong><span>Research internships and software engineering opportunities</span></div></div></article></div>''')
+def card(p):
+    items=project_assets(p['id']); gallery=len(items)
+    if items:
+        s=items[0]
+        cover=f'<img loading="lazy" decoding="async" src="{asset(s["src"])}" alt="{e(s["alt"])}" width="800" height="450"><span class="gallery-count">{gallery} visual{"s" if gallery>1 else ""}</span>'
+    else:
+        symbol={'software':'&lt;/&gt;','ml':'∑','coursework':'[ ]','planned':'···'}.get(p['category'],'MR')
+        msg='Concept / planning only' if p['category']=='planned' else 'No public screenshot available'
+        cover=f'<div class="cover-placeholder"><span class="project-symbol" aria-hidden="true">{symbol}</span><span>{msg}</span></div>'
+    purl=BASE+'projects/'+p['id']+'/'
+    cat=categories.get(p['category'],p['category'])
+    searchable=' '.join(str(x) for x in (p['title'],p['category'],p['summary'],p['status'],' '.join(p.get('stack',[]))))
+    quick=[l for l in p.get('links',[]) if l['label'] in ('View code','Live demo','Live site','Notebook')][:2]
+    return f'''<article class="card" data-project="{e(searchable)}" data-category="{e(p['category'])}"><a class="cover" href="{purl}" aria-label="View details for {e(p['title'])}">{cover}</a>
+<div class="card-body"><div class="meta"><span>{e(cat)}</span><span>·</span><span>{e(p['year'])}</span></div><div class="meta"><span class="status">{e(p['status'])}</span></div><h3><a href="{purl}">{e(p['title'])}</a></h3><p>{e(p['summary'])}</p>{tags(p.get('stack',[])[:5])}
+<div class="card-links"><a href="{purl}">Read more <span aria-hidden="true">→</span><span class="sr-only"> about {e(p['title'])}</span></a>{''.join(a(x['url'],x['label']) for x in quick)}</div></div></article>'''
+def selected():
+    counts={key:sum(p['category']==key for p in projects) for key in categories}
+    filters='<button type="button" class="filter-button" data-filter="all" aria-pressed="true">All '+str(len(projects))+'</button>'+''.join(f'<button type="button" class="filter-button" data-filter="{k}" aria-pressed="false">{v} {counts[k]}</button>' for k,v in categories.items() if counts[k])
+    tools=f'''<div class="project-tools"><div class="filter-list" role="group" aria-label="Filter project category">{filters}</div><label class="search-field"><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects or technology…"></label></div><p class="project-count" data-project-count aria-live="polite"></p>'''
+    html=tools+'<div class="project-grid">'+''.join(card(p) for p in projects)+'</div><div data-no-results hidden class="empty">No matching projects. Try another search or category.</div><div class="more-row"><button type="button" class="button" data-more hidden>Show more projects ↓</button> '+a(profile['github'],'More on GitHub','button')+'</div>'
+    return sec('projects','02','Selected work','Personal tools, research implementations, team projects and development-stage ideas. Each project links to its technical details and available evidence.',html)
+def github():
+    return sec('github','03','Live on GitHub','The public profile is the source of the current repository and community counts.',f'''<div class="github-columns"><article class="panel" data-github-summary><div class="github-stats"><div class="metric"><strong data-stat="public_repos">—</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status>Loading GitHub public metrics; live profile below.</p></article><article class="panel github-profile"><h3>@Musfiq53062</h3><p>Explore the current contribution history and code repositories directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button')}</article></div>''')
+def paper_card(p):
+    venue_short='IEEE i-COSTE 2026' if 'i-COSTE' in p['venue'] else 'ICCIT 2026' if 'ICCIT' in p['venue'] else p['venue']
+    url=BASE+'research/'+p['id']+'/'
+    return f'''<article class="paper"><div class="paper-venue">{e(venue_short)}</div><div><div class="meta"><span class="status">{e(p['status'])}</span><span>{e(p['role'])}</span></div><h3><a href="{url}">{e(p['title'])}</a></h3><p class="subtle">{e(p['venue'])}</p>{paras(p['summary'])}{paras(p.get('authors',''))}<div class="card-links"><a href="{url}">Research details →</a></div>{links(p.get('links'))}</div></article>'''
+def research():
+    owned=sum(d['status'].lower().startswith('published') for d in data['datasets'])
+    metrics=f'<div class="research-summary"><div class="metric"><strong>{len(papers):02}</strong><span>Accepted and presented</span></div><div class="metric"><strong>01</strong><span>First-author paper</span></div><div class="metric"><strong>{owned:02}</strong><span>Published research dataset</span></div></div>'
+    active='<h3 class="sub-heading">Ongoing research</h3><div class="stack">'+''.join(f'<article class="panel"><div class="meta"><span class="status">Ongoing</span></div><h3>{e(p["title"])}</h3>{paras(p["summary"])}</article>' for p in data.get('ongoing',[]))+'</div>'
+    return sec('research','04','Research & papers','Individual conference records, available research evidence and ongoing investigations. Acceptance and presentation do not imply proceedings publication.',metrics+'<div class="stack">'+''.join(paper_card(p) for p in papers)+'</div>'+active)
+def datasets():
+    d=''.join(f'<article class="panel dataset-panel"><span class="status">{e(x["status"])}</span><h3><a href="{BASE}datasets/{e(x["id"])}/">{e(x["title"])}</a></h3>{paras(x.get("summary"))}<div class="dataset-stats"><span class="tag">{e(x.get("stats",""))}</span>{f"""<span class="tag">{e(x["license"])}</span>""" if x.get("license") else ""}</div><div class="card-links"><a href="{BASE}datasets/{e(x["id"])}/">Dataset details →</a></div>{links(x.get("links"))}</article>' for x in data['datasets'])
+    return sec('datasets','05','Datasets','Dataset development, data quality and transparent attribution.',f'<div class="dataset-grid">{d}</div>')
+def timeline_card(title,period,subtitle,body):
+    return f'<div class="timeline-item"><article class="panel"><div class="timeline-head"><div><h3>{e(title)}</h3><p class="subtle">{e(subtitle)}</p></div><span class="period">{e(period)}</span></div>{paras(body)}</article></div>'
+def education():
+    return sec('education','06','Education','Academic qualifications and focus areas. The B.Sc. is still in progress.', '<div class="timeline">'+''.join(timeline_card(x['title'],x['period'],x['degree']+' · '+x['result'],x.get('details')) for x in data['education'])+'</div>')
+def skills():
+    return sec('skills','07','Technical skills','Languages, frameworks and tools grounded in implemented work or identified coursework.', '<div class="skills-grid">'+''.join(f'<article class="panel skill-panel"><h3>{e(x["title"])}</h3>{tags(x["items"])}</article>' for x in data['skills'])+'</div>')
+def experience():
+    return sec('experience','08','Experience','Teaching and peer mentoring complement my technical projects and academic research.','<div class="timeline">'+''.join(timeline_card(x['title'],x['period'],'Part-time tutoring',x['summary']) for x in data['experience'])+'</div>')
+def awards():
+    return sec('awards','09','Awards & recognition','Academic milestones, research posters and certifications.', '<div class="awards-grid">'+''.join(f'<article class="panel"><h3>{e(x["title"])}</h3>{paras(x["summary"])}{links(x.get("links"))}</article>' for x in data['awards'])+'</div>')
+def contact():
+    return sec('contact','10','Let’s connect','Available for research collaboration, internships and entry-level opportunities.',f'''<div class="contact-panel"><p class="eyebrow">Get in touch</p><h3>Have a research question or project in mind?</h3><p>I welcome discussions about trustworthy AI, applied machine learning and practical software engineering.</p><div class="actions"><a class="button primary" href="mailto:{e(profile['email'])}">Email me <span aria-hidden="true">↗</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV ↓</a></div><p class="contact-email"><a href="mailto:{e(profile['email'])}">{e(profile['email'])}</a></p>{socials()}</div>''')
+def detail(p):
+    items=project_assets(p['id'])
+    if items:
+        gallery='<div class="detail-gallery">'+''.join(f'''<figure><a href="{asset(s["src"])}" data-gallery-item data-alt="{e(s["alt"])}" data-caption="{e(s.get("caption",s["alt"]))}" aria-label="Open larger: {e(s["alt"])}"><img src="{asset(s["src"])}" alt="{e(s["alt"])}" loading="lazy" decoding="async" width="800" height="450"></a><figcaption>{e(s.get("caption",s["alt"]))}</figcaption></figure>''' for s in items)+'</div>'
+    else:gallery='<div class="gallery-placeholder">No public-safe image available for this project. Source links and technical details are provided below.</div>'
+    fields=[('overview','Project overview'),('problem','Problem statement'),('objectives','Objectives'),('solution','Solution'),('features','Core features'),('architecture','Architecture'),('implementation','Implementation'),('database','Database or dataset'),('methodology','Algorithms and methodology'),('contribution','My contribution'),('challenges','Technical challenges'),('evaluation','Evaluation and evidence'),('future','Future improvements')]
+    content=''.join(f'<article class="panel"><h2>{title}</h2>{paras(p[key])}</article>' for key,title in fields if p.get(key))
+    gallery_dialog='''<dialog id="gallery-dialog" aria-label="Project screenshot viewer"><div class="dialog-controls"><button class="button small" data-gallery-prev>← Previous</button><button class="button small" data-gallery-close>Close ×</button><button class="button small" data-gallery-next>Next →</button></div><figure><img alt=""><figcaption></figcaption></figure></dialog>''' if items else ''
+    return f'''<article class="detail container"><a class="back-link" href="{BASE}#projects">← Back to selected work</a><header class="detail-header"><p class="eyebrow">{e(categories.get(p["category"],p["category"]))} / {e(p['year'])}</p><h1 class="detail-title">{e(p["title"])}</h1><div class="meta"><span class="status">{e(p["status"])}</span></div><p class="detail-lead">{e(p["summary"])}</p>{links(p.get('links'),'actions')}</header>{gallery}
+<div class="detail-columns"><div class="detail-main">{content}</div><aside class="detail-aside"><article class="panel"><h2>Technology stack</h2>{tags(p.get("stack"))}</article><article class="panel"><h2>Project record</h2><p>{e(p["status"])} · {e(p["year"])}</p>{links(p.get("links"))}</article></aside></div></article>{gallery_dialog}'''
+def citation_bib(d):
+    c=d['citation']
+    # Standardized BibTeX misc entry with the authoritative DOI and dataset version.
+    authors=' and '.join(c['authors'])
+    doi=c['doi']
+    return ('@misc{'+c['key']+',\n'
+        +'  author = {'+authors+'},\n'
+        +'  title = {{'+c['title']+'}},\n'
+        +'  year = {'+str(c['year'])+'},\n'
+        +'  publisher = {'+c['publisher']+'},\n'
+        +'  howpublished = {Dataset, Version '+str(c['version'])+'},\n'
+        +'  doi = {'+doi+'},\n'
+        +'  url = {https://doi.org/'+doi+'},\n'
+        +'  note = {CC BY 4.0}\n'
+        +'}\n')
+def related_project(record):
+    slug=record.get('relatedProject')
+    if not slug:return ''
+    p=next((p for p in projects if p['id']==slug),None)
+    return f'<article class="panel"><h2>Related project</h2><p><a href="{BASE}projects/{e(slug)}/">{e(p["title"])} →</a></p></article>' if p else ''
+def paper_detail(p):
+    authors=f'<article class="panel"><h2>Author contribution and available author information</h2><p>{e(p["role"])}</p>{paras(p.get("authors"))}</article>'
+    return f'''<article class="detail container"><a class="back-link" href="{BASE}#research">← Back to research</a><header class="detail-header"><p class="eyebrow">{e(p["venue"])} / {e(p["year"])}</p><h1 class="detail-title">{e(p["title"])}</h1><div class="meta"><span class="status">{e(p["status"])}</span><span>{e(p["role"])}</span></div><p class="detail-lead">{e(p["summary"])}</p>{links(p.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Research overview</h2>{paras(p["summary"])}</article>{authors}<article class="panel"><h2>Citation status</h2><p>{e(p["citationNote"])}</p><p>Acceptance and presentation do not establish proceedings publication.</p></article></div><aside class="detail-aside"><article class="panel"><h2>Conference record</h2><p>{e(p["venue"])}</p><p>{e(p["status"])}</p>{links(p.get("links"))}</article>{related_project(p)}</aside></div></article>'''
+def dataset_detail(d):
+    citation=d.get('citation');cite=''
+    if citation:
+        bib=citation_bib(d)
+        cite=f'<article class="panel"><h2>Citation and attribution</h2><p>{e("; ".join(citation["authors"]))} ({citation["year"]}). {e(citation["title"])}. {e(citation["publisher"])}, Version {citation["version"]}.</p><p><a href="https://doi.org/{e(citation["doi"])}">DOI: {e(citation["doi"])}</a></p><div class="citation-block"><pre><code>{e(bib)}</code></pre></div><p><a class="button" href="{BASE}datasets/{e(d["id"])}/citation.bib" download>Download BibTeX ↓</a></p></article>'
+    return f'''<article class="detail container"><a class="back-link" href="{BASE}#datasets">← Back to datasets</a><header class="detail-header"><p class="eyebrow">Dataset record</p><h1 class="detail-title">{e(d["title"])}</h1><div class="meta"><span class="status">{e(d["status"])}</span></div><p class="detail-lead">{e(d["summary"])}</p>{links(d.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Dataset overview and provenance</h2>{paras(d["summary"])}<h2 class="sub-heading">Dataset dimensions</h2><p>{e(d["stats"])}</p></article>{cite}</div><aside class="detail-aside"><article class="panel"><h2>Dataset record</h2><p>{e(d["status"])}</p><p>License: {e(d.get("license","Not established"))}</p>{links(d.get("links"))}</article>{related_project(d)}</aside></div></article>'''
+def validate_content():
+    for collection,required in [(projects,['id','title','category','status','year','summary','stack']),(papers,['id','title','status','venue','year','role','summary','citationNote']),(data['datasets'],['id','title','status','summary','stats','license'])]:
+        assert isinstance(collection,list)
+        ids=[r['id'] for r in collection]
+        assert len(ids)==len(set(ids)) and all(re.fullmatch('[a-z0-9-]+',id) for id in ids)
+        for record in collection:
+            for key in required:
+                assert key in record and isinstance(record[key],(str,int,list)) and record[key] not in ('',None),f'Missing or invalid {key}: {record.get("id")}'
+            for link in record.get('links',[]):
+                assert safe_url(link.get('url','')),f'Unsafe URL: {record["id"]}'
+    for d in data['datasets']:
+        c=d.get('citation')
+        if c:
+            assert all(c.get(k) for k in ('authors','title','year','version','publisher','doi','key'))
+            assert re.fullmatch(r'10\.\d{4,9}/[a-zA-Z0-9./_-]+',c['doi'])
+            assert any('doi.org/'+c['doi'] in l['url'] for l in d['links'])
+
+def build():
+    validate_content()
+    ids=[p['id'] for p in projects]
+    assert len(set(ids))==len(ids) and all(re.fullmatch('[a-z0-9-]+',x) for x in ids),'invalid or duplicate slugs'
+    if OUT.exists():shutil.rmtree(OUT)
+    shutil.copytree(PUBLIC,OUT)
+    main=hero()+about()+selected()+github()+research()+datasets()+education()+skills()+experience()+awards()+contact()
+    (OUT/'index.html').write_text(page('Md. Musfiqur Rahman | AI/ML Research & Software Engineering','Academic and engineering portfolio of Md. Musfiqur Rahman, AIUB CSE undergraduate. Explore projects, research papers, datasets and technical skills.',main),encoding='utf-8')
+    for p in projects:
+        path=OUT/'projects'/p['id']
+        path.mkdir(parents=True)
+        imgs=project_assets(p['id'])
+        cover='assets/'+imgs[0]['src'] if imgs else 'assets/profile.webp'
+        (path/'index.html').write_text(page(p['title']+' | Md. Musfiqur Rahman',p['summary'],detail(p),'projects/'+p['id']+'/',cover,True),encoding='utf-8')
+    for p in papers:
+        path=OUT/'research'/p['id']
+        path.mkdir(parents=True)
+        (path/'index.html').write_text(page(p['title']+' | Md. Musfiqur Rahman',p['summary'],paper_detail(p),'research/'+p['id']+'/',detail=True),encoding='utf-8')
+    for d in data['datasets']:
+        path=OUT/'datasets'/d['id']
+        path.mkdir(parents=True)
+        (path/'index.html').write_text(page(d['title']+' | Md. Musfiqur Rahman',d['summary'],dataset_detail(d),'datasets/'+d['id']+'/',detail=True),encoding='utf-8')
+        if d.get('citation'):(path/'citation.bib').write_text(citation_bib(d),encoding='utf-8')
+    (OUT/'404.html').write_text(page('Page not found | Md. Musfiqur Rahman','The requested portfolio page does not exist.',f'<section class="container detail"><h1>Page not found</h1><p>The requested page is not available.</p><p><a class="button" href="{BASE}">Return home</a></p></section>','404.html',detail=True,notfound=True),encoding='utf-8')
+    urls=[LIVE]+[LIVE+'projects/'+p['id']+'/' for p in projects]+[LIVE+'research/'+p['id']+'/' for p in papers]+[LIVE+'datasets/'+d['id']+'/' for d in data['datasets']]
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>',encoding='utf-8')
+    print(f'Built {len(projects)} project, {len(papers)} research, {len(data['datasets'])} dataset pages, homepage and 404 into {OUT}')
+if __name__=='__main__':build()

@@ -1,0 +1,894 @@
+{
+  "profile": {
+    "name": "Md. Musfiqur Rahman",
+    "headline": "CSE undergraduate · AI/ML research · software engineering",
+    "location": "Dhaka, Bangladesh",
+    "email": "rahmanmdmusfiqur3@gmail.com",
+    "intro": "I study Computer Science and Engineering at AIUB, with an academic focus in Computational Theory and a .NET minor. I investigate dependable machine learning and build practical software systems, pairing careful experimentation with usable, secure applications.",
+    "github": "https://github.com/Musfiq53062",
+    "linkedin": "https://www.linkedin.com/in/md-musfiqur-rahman-060623248/",
+    "orcid": "https://orcid.org/0009-0003-5287-8755",
+    "photo": "images/profile.jpg",
+    "stats": [
+      {
+        "value": "3.93/4.00",
+        "label": "CGPA"
+      },
+      {
+        "value": "3",
+        "label": "Conference papers accepted & presented"
+      },
+      {
+        "value": "1",
+        "label": "Published research dataset"
+      },
+      {
+        "value": "3",
+        "label": "Dean's List recognitions"
+      }
+    ]
+  },
+  "researchInterests": [
+    "Applied Machine Learning",
+    "Computer Vision",
+    "Natural Language Processing",
+    "Explainable AI",
+    "Trustworthy AI",
+    "Data Science",
+    "Software Engineering",
+    "Computational Theory"
+  ],
+  "projects": [
+    {
+      "id": "lifeos",
+      "title": "LifeOS — Private Workspace",
+      "category": "software",
+      "status": "Implemented; public product overview",
+      "year": 2026,
+      "summary": "A privacy-conscious workspace for organizing tasks, research, academic records, career documents and personal workflows.",
+      "stack": [
+        "JavaScript",
+        "HTML/CSS",
+        "Supabase",
+        "PostgreSQL",
+        "GitHub Actions",
+        "Playwright",
+        "Vercel"
+      ],
+      "features": [
+        "Research Mission Control with research records, evidence, manuscript planning and experiment tracking",
+        "Task capture, search and customizable workspace",
+        "Source-grounded reviewed assistance from selected records; optional browser-local generation",
+        "Administrator-only workspace with database-level row access controls",
+        "Encrypted local backup and preview-only restore",
+        "Revision checks for concurrent edits; responsive desktop/mobile layout"
+      ],
+      "overview": "LifeOS connects everyday planning and research management in one web workspace. Its public area is read-only; personal records are kept in a private, authenticated workspace.",
+      "problem": "Research, planning and supporting documents become scattered across tools, creating friction and uncertainty about the source of saved information.",
+      "objectives": "Consolidate records, make research evidence traceable, and keep personal data private.",
+      "solution": "A modular web application with revision-aware records, selected-source assistance, structured research workflows and explicit backup/restore controls.",
+      "architecture": "Native browser modules communicate with Supabase Auth and PostgreSQL-backed REST data access; database row-level policies protect private records.",
+      "implementation": "Implemented form validation, conflict detection, read-only public routes, owner-only access, searchable records, regression checks and browser-local authenticated backup encryption.",
+      "contribution": "Personal application development, integration, security checks and workflow design.",
+      "evaluation": "Source repository and public product overview document the implemented features. Automated regression and browser checks are present; no claim of certified security or production LLM performance.",
+      "future": "Improve independent release verification, optional integrations and usability while retaining privacy controls.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/LifeOs"
+        },
+        {
+          "label": "Live demo",
+          "url": "https://lifeos-musfiq53062.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-cms",
+      "title": "Portfolio CMS and Résumé Builder",
+      "category": "software",
+      "status": "Implemented; public site",
+      "year": 2026,
+      "summary": "A data-driven portfolio, owner CMS and résumé builder for managing verified academic and professional information.",
+      "stack": [
+        "JavaScript",
+        "Supabase",
+        "PostgreSQL",
+        "REST",
+        "Vercel",
+        "HTML/CSS"
+      ],
+      "features": [
+        "Public portfolio reads published records",
+        "Owner editor, draft/published flags, revision history and content search",
+        "Evidence-gated rule-based résumé-to-role matching",
+        "PDF, DOCX, plain-text and LaTeX export",
+        "Authentication, owner access controls and validation"
+      ],
+      "overview": "The project provides a centralized content workflow for projects, conference papers and datasets. The résumé builder uses reviewed records rather than inventing credentials.",
+      "problem": "Manual portfolio updates and repeated job-specific résumé edits can produce inconsistent or stale claims.",
+      "objectives": "Maintain reusable reviewed content, control public visibility, and simplify tailored résumé preparation.",
+      "solution": "A public reader paired with authenticated editing and a separately reviewed document-generation workflow.",
+      "architecture": "Native JavaScript frontend with Supabase-authenticated content and PostgreSQL-backed REST APIs. Published records feed the site and CV.",
+      "implementation": "Record timestamps and revision history support editing review; rule-based criteria match verified records to job requirements.",
+      "contribution": "Built the project as a personal portfolio and content-management system.",
+      "evaluation": "Public portfolio is deployed and source documents describe test/build commands; authenticated owner production verification remains partial.",
+      "future": "Improve end-to-end test coverage and release traceability; continue human review of résumé claims.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/CMS"
+        },
+        {
+          "label": "Live demo",
+          "url": "https://cms-musfiq53062.vercel.app/"
+        },
+        {
+          "label": "Public CV",
+          "url": "https://cms-musfiq53062.vercel.app/cv"
+        }
+      ]
+    },
+    {
+      "id": "regional-load-shedding",
+      "title": "Regional Load-Shedding Severity Classification",
+      "category": "ml",
+      "status": "Research implementation · accepted & presented",
+      "year": 2026,
+      "summary": "Explainable ensemble machine learning categorizes regional electricity shortages using supply constraints, weather and temporal features.",
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "LightGBM",
+        "XGBoost",
+        "Random Forest",
+        "SHAP"
+      ],
+      "features": [
+        "Three severity levels across nine electricity regions",
+        "Supply-side, weather, temporal lag and rolling features",
+        "Comparative classification and probability-based voting",
+        "SHAP-based examination of model-associated regional drivers"
+      ],
+      "overview": "A research implementation accompanying the first-author conference paper on regional load-shedding severity in Bangladesh.",
+      "problem": "Demand, generation and resource constraints vary across regions, complicating analysis of electricity shortages.",
+      "objectives": "Classify no, low and high load shedding, compare predictive models and explain contributing features.",
+      "solution": "A structured regional dataset with engineered supply-side and temporal signals, multiple tree-based classifiers, voting and SHAP analysis.",
+      "architecture": "Daily public records → cleaning and region-day transformation → feature engineering → comparative models → voting ensemble → explanatory analysis.",
+      "implementation": "The saved notebook uses 2,420 cleaned days and nine regional series to produce 21,780 region-day samples, with region-specific severity thresholds and temporal features.",
+      "contribution": "First author and conference presenter; developed methodology and analysis with coauthors and supervisors.",
+      "evaluation": "Reported ensemble results: 92.24% accuracy, 0.7766 macro-F1, 0.9715 macro ROC-AUC and 0.8183 PR-AUC. These are saved, reported classification results, not independently rerun or prospective forecasting validation. Random region-day splitting and test-informed ensemble selection limit future/generalization claims.",
+      "future": "Use chronological or grouped-date evaluation and development-only model selection to test forecasting and generalization claims.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Load-Shedding-Severity-Classification"
+        },
+        {
+          "label": "AIUB research record",
+          "url": "https://vpc.aiub.edu/Files/student-research/Explainable_Machine_Learning_for_Regional_Load-Shedding_Severity_Classification_Using_Supply-Side_Co.html"
+        },
+        {
+          "label": "Published dataset",
+          "url": "https://doi.org/10.17632/yp5y4thtfm.1"
+        }
+      ]
+    },
+    {
+      "id": "pawsight",
+      "title": "PawSight — Few-Shot Canine Eye Disease Classification",
+      "category": "ml",
+      "status": "Team research prototype",
+      "year": 2026,
+      "summary": "A transfer-learning and prototype-based approach to classifying four canine eye conditions.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "ResNet-18",
+        "Prototype learning",
+        "Cosine similarity",
+        "Grad-CAM"
+      ],
+      "features": [
+        "Ground-truth annotation-based eye-region cropping",
+        "Pretrained ResNet-18 visual embeddings",
+        "Normalized class prototypes and cosine scoring",
+        "Evaluation across multiple labeled-support sizes",
+        "Grad-CAM exploratory model visualization"
+      ],
+      "overview": "PawSight examines the use of learned visual representations and class prototypes to classify conjunctivitis, entropion, eyelid lump and healthy cases.",
+      "problem": "Annotated veterinary imaging examples may be limited; disease classification requires careful evaluation of representations and sample support.",
+      "objectives": "Compare few-shot prototype classifiers using pretrained visual features and understand their performance across support sizes.",
+      "solution": "Use an image feature extractor and class prototypes with cosine similarity to classify labeled test imagery.",
+      "architecture": "Annotated crop → image normalization → fine-tuned ResNet-18 → L2-normalized 512-dimensional embeddings → class prototypes → cosine classification.",
+      "implementation": "Evaluated 20 support-sampling episodes at each shot setting and recorded accuracy, class-wise metrics and visual explanations.",
+      "contribution": "Team research prototype and poster presentation at AIUB IRPC 2026 Grand Finale; accepted poster at BUET NSysS 2026.",
+      "evaluation": "Repository reports 50-shot mean accuracy 91.69% ± 0.47 over 20 episodes. Saved notebook results, not a new run. Full supervised training precedes prototype sampling; repeated test groups and annotated crops limit independence and clinical interpretation. Not a clinical tool.",
+      "future": "Extend subject-level independent validation, rigorous limited-label training, and learned localization.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Pawsight"
+        },
+        {
+          "label": "Dataset source",
+          "url": "https://universe.roboflow.com/jonathan-chandra/dog-eye-problems-detection"
+        }
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "title": "Pharmacy Management System",
+      "category": "software",
+      "status": "Implemented coursework desktop application",
+      "year": 2025,
+      "summary": "A role-based pharmacy management application for medicine inventory, user administration and point-of-sale workflows.",
+      "stack": [
+        "C#",
+        ".NET Framework 4.7.2",
+        "Windows Forms",
+        "SQL Server",
+        "ADO.NET"
+      ],
+      "features": [
+        "Administrator, pharmacist and seller interfaces",
+        "Medicine stock and expiry views",
+        "Medicine inventory CRUD",
+        "Sales and billing",
+        "Invoices and activity history",
+        "User management"
+      ],
+      "overview": "Desktop software organizes common pharmacy workflows using role-specific interfaces and a relational database.",
+      "problem": "Inventory and transaction records need structured access and a reliable way to manage product and user information.",
+      "objectives": "Centralize inventory, expiry information and sales while giving each role a focused workspace.",
+      "solution": "A Windows Forms application with role-specific screens and relational data access.",
+      "architecture": "Windows Forms user controls communicate through an ADO.NET data-access layer with SQL Server.",
+      "implementation": "Repository contains administrative, pharmacist and seller controls and SQL-backed operations.",
+      "contribution": "Coursework application implementation.",
+      "evaluation": "The source verifies implemented features. No commercial deployment, automated test suite or web API is claimed.",
+      "future": "Expand automated tests, validation and deployment documentation.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Pharmacy_Management_System_CSharp"
+        }
+      ]
+    },
+    {
+      "id": "e-store",
+      "title": "E-Store — Web Technology Group Project",
+      "category": "software",
+      "status": "Implemented team coursework",
+      "year": 2026,
+      "summary": "A PHP/MySQL e-commerce project supporting searchable products, cart workflows, orders and role-based administration.",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "AJAX",
+        "MVC-style organization"
+      ],
+      "features": [
+        "Searchable catalog and AJAX interactions",
+        "Cart and checkout workflows",
+        "Order processing",
+        "Role-based authentication and administration",
+        "Six-table relational structure"
+      ],
+      "overview": "The team built a student e-commerce application using plain PHP, MySQL and AJAX.",
+      "problem": "An online store needs coordinated customer and administrative workflows with shared product and order data.",
+      "objectives": "Demonstrate server-side web programming, asynchronous interactions, relational data modeling and team integration.",
+      "solution": "A multi-role storefront built with PHP/MVC-style organization and MySQL.",
+      "architecture": "Browser and AJAX interactions connect to PHP controllers backed by a six-table MySQL database.",
+      "implementation": "Team features include search, cart, product and order processing. Not represented as a complete payment gateway or production application.",
+      "contribution": "The repository credits me with e-commerce features, integration and merge management.",
+      "evaluation": "Public team repository documents implementation and limitations; no commercial deployment is claimed.",
+      "future": "Improve security review, responsive behavior and automated integration testing.",
+      "links": [
+        {
+          "label": "View team code",
+          "url": "https://github.com/BorobhaiRion/Webtech-Group-4"
+        }
+      ]
+    },
+    {
+      "id": "aspnet-ums",
+      "title": "ASP.NET Core MVC — University Management",
+      "category": "coursework",
+      "status": "Implemented coursework",
+      "year": 2026,
+      "summary": "MVC laboratory projects demonstrate model-view-controller structure, relational database connectivity and validation.",
+      "stack": [
+        "C#",
+        "ASP.NET Core MVC",
+        ".NET 9",
+        "Entity Framework Core",
+        "SQL Server",
+        "LINQ",
+        "Razor"
+      ],
+      "features": [
+        "Models, controllers and Razor views",
+        "Registration, course and student screens",
+        "Custom validation",
+        "EF Core database context and faculty-record retrieval"
+      ],
+      "overview": "University-management and related .NET coursework covering web application architecture and data access.",
+      "problem": "Academic record interfaces need structured views and a clear boundary between data, control and presentation.",
+      "objectives": "Practice MVC design, custom validation, database connectivity and LINQ queries.",
+      "solution": "ASP.NET Core MVC coursework with EF Core and SQL Server.",
+      "architecture": "Razor views and controllers communicate with application models and an EF Core DbContext.",
+      "implementation": "The verified University Management faculty controller reads stored records through LINQ; do not infer full CRUD or public API functionality.",
+      "contribution": "Academic .NET minor laboratory work.",
+      "evaluation": "Source implementation verified. No professional deployment is claimed.",
+      "future": "Expand CRUD coverage and integration tests.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/dotnet_lab"
+        }
+      ]
+    },
+    {
+      "id": "personal-portfolio",
+      "title": "Personal Portfolio — Previous React Version",
+      "category": "software",
+      "status": "Implemented; deployed previous version",
+      "year": 2026,
+      "summary": "A responsive single-page portfolio built with centralized content and reusable React components.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "TanStack Router",
+        "Vite",
+        "Bun",
+        "GitHub Actions"
+      ],
+      "features": [
+        "Responsive interface",
+        "Reusable component structure",
+        "Category-based project filtering",
+        "Centralized project and research records",
+        "Static GitHub Pages build"
+      ],
+      "overview": "An earlier independently maintained portfolio website demonstrating modern typed frontend development.",
+      "problem": "Project, research and personal profile content should be discoverable from a single responsive interface.",
+      "objectives": "Build a reusable accessible presentation with centrally maintained data.",
+      "solution": "Component-driven portfolio with typed content, filtering and static hosting.",
+      "architecture": "React/TypeScript and TanStack routing, Vite with Tailwind utility styling, CI/CD for GitHub Pages.",
+      "implementation": "Structured content files feed responsive section layouts. Semantic controls and reduced-motion-conscious patterns are implemented.",
+      "contribution": "Personal web development and content organization.",
+      "evaluation": "Source and prior public deployment verified in the profile audit; existing site remains separate from this new portfolio.",
+      "future": "Preserve accessibility and keep professional content up-to-date.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/musfiqurrahmanse-hash/musfiqur-rahman-portfolio"
+        },
+        {
+          "label": "Live demo",
+          "url": "https://musfiqurrahmanse-hash.github.io/musfiqur-rahman-portfolio/"
+        }
+      ]
+    },
+    {
+      "id": "bangla-hate-speech",
+      "title": "Bangla Hate Speech and Emotion Classification",
+      "category": "ml",
+      "status": "Team academic project",
+      "year": 2026,
+      "summary": "Quality-controlled Bangla text preprocessing and classification research with 15,519 final comments.",
+      "stack": [
+        "Python",
+        "pandas",
+        "NLP",
+        "Unicode normalization",
+        "Dataset curation"
+      ],
+      "features": [
+        "NFC normalization and text preprocessing variants",
+        "Duplicate and conflicting-label checks",
+        "Empty-record filtering",
+        "Negation preservation and data validation"
+      ],
+      "overview": "The team explores reliable preprocessing for Bangla hate-speech and emotion classification using an externally authored dataset.",
+      "problem": "Noisy Bangla text, duplicate records and conflicting labels can compromise classification experiments.",
+      "objectives": "Prepare a clean dataset and preserve meaningful text features for controlled evaluation.",
+      "solution": "Unicode-aware preprocessing and quality checks with explicit handling of label conflicts.",
+      "architecture": "Original attributed corpus → normalization variants → validity checks → conflict removal and deduplication → quality-controlled corpus.",
+      "implementation": "15,519 final comments after preprocessing. User contribution centered on loading, cleaning, quality checks and analysis.",
+      "contribution": "Data preparation and preprocessing within a team academic project.",
+      "evaluation": "Final corpus count supported by project-defense evidence. No claim of personally publishing the source dataset or achieving unverified model accuracy.",
+      "future": "Evaluate model and split sensitivity with reproducible protocols.",
+      "links": [
+        {
+          "label": "Original dataset (attributed)",
+          "url": "https://doi.org/10.17632/2py5gb6xh7.1"
+        }
+      ]
+    },
+    {
+      "id": "bangla-long-context-qa",
+      "title": "Bangla Long-Context Question Answering",
+      "category": "ml",
+      "status": "Team coursework and research",
+      "year": 2026,
+      "summary": "A controlled investigation of answer extraction as evidence moves through long Bangla contexts.",
+      "stack": [
+        "Python",
+        "BanglaBERT",
+        "XLM-R",
+        "Transformers",
+        "Extractive QA",
+        "Exact Match",
+        "F1"
+      ],
+      "features": [
+        "Controlled evidence-position variants",
+        "Prefix truncation and sliding-window approaches",
+        "Extractive question answering",
+        "Exact Match and token-level F1 evaluation"
+      ],
+      "overview": "Team research extends structured Bangla QA evaluation by changing evidence position while keeping the relevant passage and distractors controlled.",
+      "problem": "Long-context language models can lose evidence or exhibit position-dependent performance.",
+      "objectives": "Measure sensitivity to evidence placement and distinguish truncation effects from remaining aggregation sensitivity.",
+      "solution": "Compare extractive models with different context-handling strategies using controlled positions.",
+      "architecture": "Bangla QA samples → controlled contexts → model input processing → answer extraction → EM/F1 evaluation.",
+      "implementation": "Evaluated five evidence positions and compared prefix truncation with sliding-window aggregation using BanglaBERT and XLM-R.",
+      "contribution": "Team academic research and controlled evaluation.",
+      "evaluation": "Research/coursework outcome; no publication or deployed LLM claim.",
+      "future": "Extend robust evaluation and independently verify position-related findings.",
+      "links": []
+    },
+    {
+      "id": "smart-door-lock",
+      "title": "Smart Door Lock Using Bitwise Authentication",
+      "category": "coursework",
+      "status": "Team digital logic prototype",
+      "year": 2025,
+      "summary": "A simulated logic-based authentication and motion-alert circuit with partial physical hardware verification.",
+      "stack": [
+        "Digital logic",
+        "Multisim",
+        "Comparators",
+        "JK flip-flops",
+        "Logic gates"
+      ],
+      "features": [
+        "5-bit PIN comparison",
+        "Attempt count in simulation",
+        "Motion-detection alarm",
+        "Combinational and sequential circuit design"
+      ],
+      "overview": "Digital logic coursework explored basic authentication through comparators, counters and alarm circuitry.",
+      "problem": "Demonstrate practical interaction between combinational and sequential logic in a controlled authentication exercise.",
+      "objectives": "Model and test bitwise authentication and state tracking.",
+      "solution": "Comparator-based code matching, counter logic, and motion-detection circuitry.",
+      "architecture": "PIN entry and comparator → state/counter circuit → alarm signaling.",
+      "implementation": "Simulated with Multisim and tested parts of the hardware proof.",
+      "contribution": "Team digital logic course project.",
+      "evaluation": "PIN matching and motion detection were physically tested; the three-attempt hardware counter did not work as designed. No validated security or microcontroller claim.",
+      "future": "Resolve hardware state-counting issues and document reliable circuit testing.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/SmartDoorLockUsingBitwiseAuthentication"
+        }
+      ]
+    },
+    {
+      "id": "webtech-labs",
+      "title": "Library and Student Management Laboratories",
+      "category": "coursework",
+      "status": "Completed web technology labs",
+      "year": 2026,
+      "summary": "Practice applications for managing library records and student information with MySQL-backed forms.",
+      "stack": [
+        "PHP",
+        "MySQL/mysqli",
+        "JavaScript",
+        "AJAX",
+        "JSON",
+        "HTML/CSS"
+      ],
+      "features": [
+        "Library and student record CRUD",
+        "Dynamic AJAX table updates",
+        "Session-based login and registration labs",
+        "File-upload validation"
+      ],
+      "overview": "Separate academic exercises demonstrate backend form handling, relational records and asynchronous browser interactions.",
+      "problem": "Practice maintaining structured records and interactive interfaces in a server-side web stack.",
+      "objectives": "Implement CRUD, validation and basic session workflows.",
+      "architecture": "Browser views and AJAX requests connect to PHP controllers and MySQL data models.",
+      "contribution": "Web technology coursework application implementation.",
+      "evaluation": "Verified source; no commercial deployment or Laravel claim.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/WTechSpring_25-26"
+        }
+      ]
+    },
+    {
+      "id": "data-communication-lab",
+      "title": "Digital Communication and Signal Processing Laboratories",
+      "category": "coursework",
+      "status": "Completed laboratory experiments",
+      "year": 2026,
+      "summary": "MATLAB experiments and reports covering sampling, quantization, reconstruction and error analysis.",
+      "stack": [
+        "MATLAB",
+        "Signal processing",
+        "Sampling",
+        "Quantization",
+        "Butterworth filtering"
+      ],
+      "features": [
+        "Analog signal sampling",
+        "7-bit quantization and binary encoding/decoding",
+        "Reconstruction and low-pass filtering",
+        "Quantization error analysis"
+      ],
+      "overview": "Data Communication laboratory reports describe simulated signal and data processing exercises.",
+      "problem": "Understand numerical representations and reconstruction of sampled signals.",
+      "architecture": "Signal simulation → sampling → quantization → encoding and decoding → reconstruction → error analysis.",
+      "contribution": "Group laboratory exercises and documented outputs.",
+      "evaluation": "Source reports verify simulated experiments. No physical ADC implementation is claimed.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/DATA-COM-LAB-REPORTS"
+        }
+      ]
+    },
+    {
+      "id": "visionguard",
+      "title": "VisionGuard-AI",
+      "category": "planned",
+      "status": "Planning only",
+      "year": 2026,
+      "summary": "A planned visual-intelligence and edge-AI project; implementation not yet established.",
+      "stack": [
+        "Python (planned)",
+        "PyTorch (planned)",
+        "FastAPI (planned)"
+      ],
+      "features": [],
+      "overview": "Repository contains project intent and initial planning materials. Not represented as a working edge-AI product.",
+      "future": "Build and validate a minimal visual AI workflow before claiming capabilities.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/VisionGuard-AI"
+        }
+      ]
+    },
+    {
+      "id": "predictiq",
+      "title": "PredictIQ",
+      "category": "planned",
+      "status": "Planning only",
+      "year": 2026,
+      "summary": "A planned predictive analytics and ML operations project; implementation not yet established.",
+      "stack": [
+        "Java (planned)",
+        "Spring Boot (planned)",
+        "Python (planned)"
+      ],
+      "features": [],
+      "overview": "Repository describes a project direction. No implemented MLOps pipeline or model monitoring is claimed.",
+      "future": "Implement and test the first reproducible predictive workflow.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/PredictIQ"
+        }
+      ]
+    },
+    {
+      "id": "cognify",
+      "title": "Cognify-AI",
+      "category": "planned",
+      "status": "Planning only",
+      "year": 2026,
+      "summary": "A planned knowledge and multi-agent research project; implementation not yet established.",
+      "stack": [
+        "C# (planned)",
+        ".NET (planned)",
+        "Python (planned)"
+      ],
+      "features": [],
+      "overview": "Repository is in project planning. No deployed multi-agent system or autonomous behavior is claimed.",
+      "future": "Build a controlled, evidence-grounded prototype with measurable evaluation.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Cognify-AI"
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "title": "Explainable Machine Learning for Regional Load-Shedding Severity Classification Using Supply-Side Constraints in Bangladesh",
+      "status": "Accepted & presented · proceedings status not verified",
+      "venue": "12th IEEE International Conference on Sustainable Technology and Engineering (i-COSTE 2026)",
+      "year": "2026",
+      "role": "First author · presenter",
+      "authors": "Student authors listed by AIUB: Md. Musfiqur Rahman, Md. Ramim Islam, Mahmudur Rahman Mitul, Tawfiqul Hasan. Supervisors: Sultanul Arifeen Hamim and Muhammad Firoz Mridha.",
+      "summary": "Classifies three levels of regional load shedding from electricity supply constraints and temporal features, compares machine-learning classifiers and applies SHAP explanations across nine regions. AIUB reports 92.24% accuracy and 0.7766 macro-F1 in the study experiment; the results are descriptive, not prospective forecasting.",
+      "links": [
+        {
+          "label": "AIUB research record",
+          "url": "https://vpc.aiub.edu/Files/student-research/Explainable_Machine_Learning_for_Regional_Load-Shedding_Severity_Classification_Using_Supply-Side_Co.html"
+        },
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Load-Shedding-Severity-Classification"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://doi.org/10.17632/yp5y4thtfm.1"
+        }
+      ],
+      "id": "regional-load-shedding-severity",
+      "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied.",
+      "relatedProject": "regional-load-shedding"
+    },
+    {
+      "title": "Compact and Explainable Multi-Class Cyber-Attack Detection: A Comparative Evaluation of Ensemble and Deep Learning Models",
+      "status": "Accepted & presented · applicant-confirmed",
+      "venue": "ICCIT 2026",
+      "year": "2026",
+      "role": "Second author",
+      "summary": "A comparative study of ensemble and deep learning classifiers for multiclass cyber-attack detection with a focus on model performance and explainability. Proceedings citation and DOI not yet independently verified.",
+      "links": [],
+      "id": "multi-class-cyber-attack-detection",
+      "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied."
+    },
+    {
+      "title": "Binary Detection of National Load-Shedding Events in Bangladesh Using Divisional Electricity Demand–Supply Indicators",
+      "status": "Accepted & presented · applicant-confirmed",
+      "venue": "ICCIT 2026",
+      "year": "2026",
+      "role": "Third author",
+      "summary": "Comparative classification of national load-shedding events from divisional electricity demand and supply indicators using feature engineering and interpretable model analysis. Proceedings citation and DOI not yet independently verified.",
+      "links": [],
+      "id": "binary-national-load-shedding",
+      "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied."
+    }
+  ],
+  "datasets": [
+    {
+      "title": "Extended Bangladesh Electricity Dataset: Daily Demand, Generation, Load Shedding, and Supply Constraints (2019–2026)",
+      "status": "Published · Mendeley Data, v1",
+      "summary": "Co-authored with Md Ramim Islam, extending the attributed historical 2019–2024 dataset through public Bangladesh Power Development Board daily reports. Extracted PDF records, adapted to reporting-format changes, standardized and validated date alignment and consistency.",
+      "stats": "2,428 daily records × 45 variables · 21 Nov 2019–3 Aug 2026 · published 29 Sep 2026",
+      "license": "CC BY 4.0",
+      "links": [
+        {
+          "label": "DOI: 10.17632/yp5y4thtfm.1",
+          "url": "https://doi.org/10.17632/yp5y4thtfm.1"
+        },
+        {
+          "label": "Mendeley Data",
+          "url": "https://data.mendeley.com/datasets/yp5y4thtfm/1"
+        },
+        {
+          "label": "Original dataset",
+          "url": "https://doi.org/10.17632/x7r7wdb39k.1"
+        }
+      ],
+      "id": "extended-bangladesh-electricity",
+      "citation": {
+        "authors": [
+          "Md. Musfiqur Rahman",
+          "Md Ramim Islam"
+        ],
+        "title": "Extended Bangladesh Electricity Dataset: Daily Demand, Generation, Load Shedding, and Supply Constraints (2019–2026)",
+        "year": 2026,
+        "version": 1,
+        "publisher": "Mendeley Data",
+        "doi": "10.17632/yp5y4thtfm.1",
+        "key": "RahmanIslam2026Electricity"
+      },
+      "relatedProject": "regional-load-shedding"
+    },
+    {
+      "title": "BanEmoHate — Bangla Emotion and Hate Speech Dataset",
+      "status": "Third-party dataset · academic preprocessing contribution",
+      "summary": "The third-party source, Hate speech driven emotion recognition dataset for Bangla text, was published by Md Masudur Rahman and K.M Azharul Hasan on 10 March 2025 (Mendeley Data v1). My team's academic preprocessing work normalized Unicode text, checked labels and removed duplicates and conflicts.",
+      "stats": "16,407 original statements · 15,519 cleaned comments after project preprocessing",
+      "license": "Original source: CC BY 4.0",
+      "links": [
+        {
+          "label": "Original source DOI: 10.17632/2py5gb6xh7.1",
+          "url": "https://doi.org/10.17632/2py5gb6xh7.1"
+        },
+        {
+          "label": "Mendeley source record",
+          "url": "https://data.mendeley.com/datasets/2py5gb6xh7/1"
+        }
+      ],
+      "id": "bangla-emotion-hate-speech",
+      "citation": {
+        "authors": [
+          "Md Masudur Rahman",
+          "K.M Azharul Hasan"
+        ],
+        "title": "Hate speech driven emotion recognition dataset for Bangla text",
+        "year": 2025,
+        "version": 1,
+        "publisher": "Mendeley Data",
+        "doi": "10.17632/2py5gb6xh7.1",
+        "key": "RahmanHasan2025BanglaHateSpeech"
+      },
+      "relatedProject": "bangla-hate-speech"
+    }
+  ],
+  "education": [
+    {
+      "title": "American International University–Bangladesh (AIUB)",
+      "degree": "B.Sc. in Computer Science and Engineering",
+      "period": "2023–2027",
+      "result": "CGPA 3.93/4.00",
+      "details": "Undergraduate; coursework completed, degree not yet awarded. Academic focus: Computational Theory. Minor: .NET."
+    },
+    {
+      "title": "Dhaka Residential Model College",
+      "degree": "Higher Secondary Certificate (Science)",
+      "period": "2021",
+      "result": "GPA 5.00/5.00",
+      "details": "Dhaka, Bangladesh"
+    },
+    {
+      "title": "Patuakhali Government Jubilee High School",
+      "degree": "Secondary School Certificate (Science)",
+      "period": "2019",
+      "result": "GPA 5.00/5.00",
+      "details": "Patuakhali, Bangladesh"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Programming",
+      "items": [
+        "Python",
+        "C#",
+        "Java",
+        "PHP",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "MATLAB (coursework)"
+      ]
+    },
+    {
+      "title": "AI / Machine Learning",
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "ResNet-18",
+        "XGBoost",
+        "LightGBM",
+        "Random Forest",
+        "SHAP",
+        "Few-shot prototypes",
+        "Model evaluation"
+      ]
+    },
+    {
+      "title": "Data Science & NLP",
+      "items": [
+        "pandas",
+        "NumPy",
+        "Data preprocessing",
+        "Feature engineering",
+        "EDA",
+        "Bangla NLP",
+        "Transformers",
+        "BanglaBERT",
+        "XLM-R",
+        "Extractive QA"
+      ]
+    },
+    {
+      "title": "Web Development",
+      "items": [
+        "React",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "REST APIs",
+        "ASP.NET Core MVC",
+        "Entity Framework Core",
+        "PHP MVC",
+        "AJAX"
+      ]
+    },
+    {
+      "title": "Databases & Security",
+      "items": [
+        "PostgreSQL",
+        "Supabase Auth",
+        "Row-level security",
+        "MySQL",
+        "SQL Server",
+        "ADO.NET",
+        "Access control",
+        "Validation"
+      ]
+    },
+    {
+      "title": "Engineering & Research Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "GitHub Actions",
+        "Vite",
+        "Vercel",
+        "Playwright",
+        "Jupyter",
+        "Kaggle",
+        "Google Colab",
+        "LaTeX",
+        "OOP",
+        "Data structures and algorithms"
+      ]
+    },
+    {
+      "title": "Languages",
+      "items": [
+        "Bangla",
+        "English"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "University Course Tutor & Peer Mentor (Part-Time)",
+      "period": "Nov 2023–Dec 2026",
+      "summary": "Supported university students in programming, computer science and mathematics through paid and informal peer tutoring, structured explanations and worked examples."
+    },
+    {
+      "title": "Private Home Tutor (Part-Time)",
+      "period": "Oct 2022–Nov 2024",
+      "summary": "Self-employed tutor supporting Classes 7–8, SSC and HSC students in mathematics, science and ICT."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Three-time Dean’s List recipient",
+      "summary": "American International University-Bangladesh · academic excellence"
+    },
+    {
+      "title": "AIUB IRPC 2026 Grand Finale — Top 30",
+      "summary": "PawSight team selected among 30 of 156 submissions."
+    },
+    {
+      "title": "BUET NSysS 2026 — Poster accepted",
+      "summary": "PawSight few-shot canine eye disease classification prototype."
+    },
+    {
+      "title": "HackerRank SQL (Basic)",
+      "summary": "Certificate listed in applicant's professional portfolio; March 2025."
+    }
+  ],
+  "ongoing": [
+    {
+      "title": "Adaptive Multi-View Industrial Inspection",
+      "summary": "Ongoing research into resource-aware visual inspection and dependable evaluation; confirmatory results pending."
+    },
+    {
+      "title": "Evidence-Guided Medical Visual Question Answering",
+      "summary": "Ongoing research direction on model reliability in medical vision-language question answering; no clinical or final experimental results claimed."
+    },
+    {
+      "title": "Histology-Based Gene Expression Prediction",
+      "summary": "Ongoing exploratory research direction in spatial biomedical machine learning."
+    }
+  ]
+}

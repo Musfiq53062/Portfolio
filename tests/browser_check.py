@@ -1,0 +1,82 @@
+"""Independent local UI regression using a static HTTP server mounted at production base path."""
+from pathlib import Path
+from threading import Thread
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+import os, json, tempfile
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+errors=[]
+artifact_dir=Path(os.environ.get('PORTFOLIO_TEST_ARTIFACTS',tempfile.mkdtemp(prefix='portfolio-browser-')))
+artifact_dir.mkdir(parents=True,exist_ok=True)
+class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self,path):
+        from urllib.parse import unquote,urlsplit
+        p=unquote(urlsplit(path).path)
+        if not p.startswith('/Portfolio/'): return str(root/'missing')
+        rel=p[len('/Portfolio/'):].lstrip('/')
+        return str(root/'dist'/rel)
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Handler); Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/Portfolio/'
+with sync_playwright() as pw:
+    browser_path = os.getenv('PORTFOLIO_CHROMIUM')
+    kwargs = {'executable_path': browser_path} if browser_path else {}
+    b=pw.chromium.launch(**kwargs,args=['--no-sandbox','--disable-dev-shm-usage'])
+    context=b.new_context(viewport={'width':1440,'height':1000})
+    # Isolate third-party availability from browser behavior; do not claim external data is verified.
+    context.route('https://api.github.com/users/Musfiq53062',lambda r:r.fulfill(status=200,content_type='application/json',body='{"public_repos":12,"followers":4,"following":5}'))
+    p=context.new_page();p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(url,wait_until='networkidle')
+    assert p.locator('h1').inner_text().replace('\n',' ')=='Md. Musfiqur Rahman'
+    assert p.locator('[data-project]:visible').count()==6
+    assert p.locator('[data-stat="public_repos"]').inner_text()=='12'
+    p.locator('[data-filter="ml"]').click();assert p.locator('[data-project][data-category="ml"]:visible').count()==4
+    p.locator('#project-search').fill('pawsight');assert p.locator('[data-project]:visible').count()==1
+    p.locator('#project-search').fill('xyz nonexistent');assert p.locator('[data-no-results]').is_visible()
+    p.locator('#project-search').fill('');p.locator('[data-filter="all"]').click();p.locator('[data-more]').click();assert p.locator('[data-project]:visible').count()==12
+    p.locator('[data-theme-toggle]').click();assert p.locator('html').get_attribute('data-theme')=='dark'
+    p.reload(wait_until='networkidle');assert p.locator('html').get_attribute('data-theme')=='dark'
+    p.locator('[data-theme-toggle]').click()
+    p.locator('[data-project]:visible').first.locator('h3 a').click();assert '/projects/lifeos/' in p.url
+    p.reload(wait_until='networkidle');assert 'LifeOS' in p.locator('h1').inner_text()
+    p.locator('[data-gallery-item]').first.click();assert p.locator('#gallery-dialog').is_visible()
+    p.keyboard.press('Escape');assert not p.locator('#gallery-dialog').is_visible()
+    p.goto(url)
+    p.screenshot(path=str(artifact_dir/'desktop.png'),type='png')
+    for width in [320,360,375,390,430,768,1024,1280,1440,1920]:
+        p.set_viewport_size({'width':width,'height':900});p.reload(wait_until='networkidle')
+        assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),f'overflow {width}'
+        if width==390:
+            p.locator('[data-menu-toggle]').click();assert p.locator('[data-menu]').is_visible()
+            p.locator('[data-menu] a').first.click();assert not p.locator('[data-menu]').is_visible()
+            p.evaluate('scrollTo(0,0)');p.screenshot(path=str(artifact_dir/'mobile.png'),type='png')
+    data=json.loads((root/'content.json').read_text())
+    for record in data['projects']:
+        p.goto(url+'projects/'+record['id']+'/',wait_until='networkidle')
+        assert p.locator('h1').count()==1
+        assert p.locator('h1').inner_text().strip()==record['title']
+        for w in (390,1440):
+            p.set_viewport_size({'width':w,'height':1000});assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),record['id']+' overflow'
+        broken=[i for i in p.locator('img[src]').evaluate_all('(imgs)=>imgs.filter(i=>i.complete && i.naturalWidth===0).map(i=>i.src)')]
+        assert not broken,broken
+    for group,folder in [('papers','research'),('datasets','datasets')]:
+        for record in data[group]:
+            p.goto(url+folder+'/'+record['id']+'/',wait_until='networkidle')
+            assert p.locator('h1').inner_text().strip()==record['title']
+            for w in (360,390,430,768,1024,1280,1440,1920):
+                p.set_viewport_size({'width':w,'height':1000})
+                assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),record['id']+' overflow'
+            if group=='papers':
+                assert 'Accepted & presented' in p.locator('.detail-header .status').inner_text()
+            else:
+                dl=p.locator('a[download]').first
+                assert dl.get_attribute('href').endswith('/citation.bib')
+                assert p.request.get(url+'datasets/'+record['id']+'/citation.bib').ok
+    assert not errors,errors
+    # Verify the failure fallback independently.
+    context.unroute('https://api.github.com/users/Musfiq53062')
+    context.route('https://api.github.com/users/Musfiq53062',lambda r:r.fulfill(status=403,content_type='application/json',body='{}'))
+    p.goto(url,wait_until='networkidle');assert 'unavailable' in p.locator('[data-github-status]').inner_text()
+    b.close()
+server.shutdown()
+print('Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; 21 direct project/research/dataset detail routes and GitHub fallback, no JS errors.')

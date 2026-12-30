@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {existsSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+const content=JSON.parse(readFileSync('content.json','utf8'));
+const output='dist';
+const home=readFileSync(join(output,'index.html'),'utf8');
+test('all source project records are unique and link to real standalone detail pages',()=>{
+  assert.equal(new Set(content.projects.map(p=>p.id)).size,content.projects.length);
+  for(const p of content.projects){
+    const path=join(output,'projects',p.id,'index.html');
+    assert.ok(existsSync(path),p.id);assert.ok(home.includes('/Portfolio/projects/'+p.id+'/'));
+    const html=readFileSync(path,'utf8');
+    assert.ok(html.includes('https://musfiq53062.github.io/Portfolio/projects/'+p.id+'/'));
+    assert.match(html,/<main id="main">/);
+    assert.match(html,/<h1 class="detail-title">/);
+  }
+});
+test('every homepage fragment exists and all local resources point to deploy output',()=>{
+ const fragments=new Set([...home.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]));
+ for(const id of fragments)assert.ok(home.includes('id="'+id+'"'),id);
+ for(const page of ['index.html','404.html',...content.projects.map(x=>'projects/'+x.id+'/index.html'),...content.papers.map(x=>'research/'+x.id+'/index.html'),...content.datasets.map(x=>'datasets/'+x.id+'/index.html')]){
+    const html=readFileSync(join(output,page),'utf8');
+    for(const m of html.matchAll(/(?:href|src)="\/Portfolio\/([^"#]+)"/g)){
+        const p=m[1].endsWith('/')?join(output,m[1],'index.html'):join(output,m[1]);
+        assert.ok(existsSync(p),page+' -> '+p);
+    }
+ }
+});
+test('three conference entries, one owned dataset and plan-only project statuses preserved',()=>{
+ assert.equal(content.papers.length,3);assert.equal(content.datasets.filter(x=>x.status.startsWith('Published')).length,1);
+ assert.match(home,/Accepted and presented/);
+ assert.match(home,/Acceptance and presentation do not imply proceedings publication/);
+ for(const record of content.projects.filter(x=>x.category==='planned'))assert.match(record.status,/Planning only/i);
+});
+test('no private contact phone or credentials in public output and no private datasets',()=>{
+ const htmls=[home,...content.projects.map(x=>readFileSync(join(output,'projects',x.id,'index.html'),'utf8'))];
+ for(const html of htmls){
+    assert.doesNotMatch(html,/\+?8801540189560|hf_[a-zA-Z0-9]{20,}|KGAT_[a-zA-Z0-9]{20,}|supabase_service_role/i);
+    assert.doesNotMatch(html,/github\.com\/Musfiq53062\/CVPR["<]/i);
+ }
+ assert.ok(existsSync(join(output,'documents','Md-Musfiqur-Rahman-CV.pdf')));
+});
+test('GitHub Pages output includes a no-Jekyll marker, sitemap and valid robots',()=>{
+ assert.ok(existsSync(join(output,'.nojekyll')));
+ const xml=readFileSync(join(output,'sitemap.xml'),'utf8');
+ assert.equal((xml.match(/<loc>/g)||[]).length,content.projects.length+content.papers.length+content.datasets.length+1);
+ assert.match(readFileSync(join(output,'robots.txt'),'utf8'),/Sitemap: https:\/\/musfiq53062.github.io\/Portfolio\/sitemap.xml/);
+});
+
+test('paper and dataset records have standalone detail pages and verified dataset citations',()=>{
+ for(const p of content.papers){
+   const page=readFileSync(join(output,'research',p.id,'index.html'),'utf8');
+   assert.ok(home.includes('/Portfolio/research/'+p.id+'/'));
+   assert.ok(page.includes('Accepted &amp; presented'));
+   assert.match(page,/No DOI or BibTeX is supplied/);
+   assert.doesNotMatch(page,/download>Download BibTeX/);
+ }
+ for(const d of content.datasets){
+   const page=readFileSync(join(output,'datasets',d.id,'index.html'),'utf8');
+   const bib=readFileSync(join(output,'datasets',d.id,'citation.bib'),'utf8');
+   assert.ok(home.includes('/Portfolio/datasets/'+d.id+'/'));
+   assert.match(page,/Download BibTeX/);
+   assert.ok(bib.includes(d.citation.doi));
+   assert.ok(bib.includes(d.citation.authors.join(' and ')));
+ }
+ assert.match(home,/View research/);
+});

@@ -1,0 +1,80 @@
+{
+  "profile": "profile.webp",
+  "projects": {
+    "lifeos": [
+      {
+        "src": "lifeos-home.webp",
+        "alt": "LifeOS public overview and read-only demo landing",
+        "caption": "Actual LifeOS public product overview; private records are not shown."
+      },
+      {
+        "src": "lifeos-tour.webp",
+        "alt": "Public synthetic LifeOS product tour showing the workflow structure",
+        "caption": "Actual public workflow tour with synthetic example data, not private records."
+      }
+    ],
+    "portfolio-cms": [
+      {
+        "src": "cms-home.webp",
+        "alt": "Current public Portfolio CMS landing screen",
+        "caption": "Actual current public Portfolio CMS website."
+      },
+      {
+        "src": "cms-data.webp",
+        "alt": "Public open-data section of the current Portfolio CMS",
+        "caption": "Actual public CMS open-data view."
+      },
+      {
+        "src": "cms-builder.webp",
+        "alt": "Earlier Portfolio CMS résumé builder demonstrating document fields and a sample vacancy",
+        "caption": "Repository documentation capture: earlier résumé builder with example vacancy."
+      },
+      {
+        "src": "cms-dashboard.webp",
+        "alt": "Earlier Portfolio CMS dashboard with demonstration content",
+        "caption": "Repository documentation capture: explicitly fictional example dashboard."
+      }
+    ],
+    "regional-load-shedding": [
+      {
+        "src": "load-shedding-methodology.svg",
+        "alt": "Original research workflow from daily electricity records through preprocessing, temporal features, ensemble evaluation and explainability",
+        "caption": "Public repository methodology schematic; original notebook workflow."
+      },
+      {
+        "src": "load-shedding-models.svg",
+        "alt": "Macro-F1 comparison of classifiers, rounded from saved notebook outputs",
+        "caption": "Saved model comparison; random stratified region-day split, descriptive experiment, not prospective forecast or independently rerun."
+      }
+    ],
+    "pawsight": [
+      {
+        "src": "pawsight-methodology.webp",
+        "alt": "Original PawSight workflow diagram for few-shot canine eye disease classification",
+        "caption": "Genuine methodology diagram from the project materials."
+      },
+      {
+        "src": "pawsight-results.webp",
+        "alt": "Mean accuracy and standard deviation across K-shot settings, from the saved PawSight evaluation table",
+        "caption": "Rendered from the public repository's saved result CSV; not independently rerun and not clinical validation."
+      },
+      {
+        "src": "pawsight-confusion.webp",
+        "alt": "Original aggregate confusion matrix for the saved 50-shot PawSight evaluation",
+        "caption": "Saved aggregate 50-shot matrix: 264 test images reused across 20 episodes (5,280 pooled predictions, not independent cases). Not independently rerun or clinical validation."
+      }
+    ],
+    "smart-door-lock": [
+      {
+        "src": "door-lock-hardware.webp",
+        "alt": "Physical breadboard prototype with digital logic components from course project report",
+        "caption": "Genuine hardware prototype photograph from the public course report."
+      },
+      {
+        "src": "door-lock-simulation.webp",
+        "alt": "Multisim digital logic circuit in course report",
+        "caption": "Genuine software simulation screenshot from the public course report."
+      }
+    ]
+  }
+}

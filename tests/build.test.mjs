@@ -27,17 +27,21 @@ test('every homepage fragment exists and all local resources point to deploy out
     }
  }
 });
-test('three conference entries, one owned dataset and plan-only project statuses preserved',()=>{
- assert.equal(content.papers.length,3);assert.equal(content.datasets.filter(x=>x.status.startsWith('Published')).length,1);
+test('three conference entries, one published dataset and plan-only project statuses preserved',()=>{
+ assert.equal(content.papers.length,3);assert.equal(content.datasets.length,1);assert.equal(content.datasets.filter(x=>x.status.startsWith('Published')).length,1);
  assert.match(home,/Accepted and presented/);
  assert.match(home,/Acceptance and presentation do not imply proceedings publication/);
  for(const record of content.projects.filter(x=>x.category==='planned'))assert.match(record.status,/Planning only/i);
 });
-test('no private contact phone or credentials in public output and no private datasets',()=>{
- const htmls=[home,...content.projects.map(x=>readFileSync(join(output,'projects',x.id,'index.html'),'utf8'))];
+test('no private telephone, credentials or unverified repository links in public HTML',()=>{
+ const htmls=[home,...content.projects.map(x=>readFileSync(join(output,'projects',x.id,'index.html'),'utf8')),...content.papers.map(x=>readFileSync(join(output,'research',x.id,'index.html'),'utf8')),...content.datasets.map(x=>readFileSync(join(output,'datasets',x.id,'index.html'),'utf8'))];
+ const allowed=new Set([content.profile.github,...[...content.projects,...content.papers,...content.datasets].flatMap(r=>(r.links||[]).map(l=>l.url)).filter(url=>url.startsWith('https://github.com/'))]);
  for(const html of htmls){
-    assert.doesNotMatch(html,/\+?8801540189560|hf_[a-zA-Z0-9]{20,}|KGAT_[a-zA-Z0-9]{20,}|supabase_service_role/i);
-    assert.doesNotMatch(html,/github\.com\/Musfiq53062\/CVPR["<]/i);
+   assert.doesNotMatch(html,/(?:^|[^0-9A-Za-z])(?:\+?880|0)1[3-9]\d{8}(?!\d)/i);
+   assert.doesNotMatch(html,/hf_[a-zA-Z0-9]{20,}|KGAT_[a-zA-Z0-9]{20,}|supabase_service_role/i);
+   for(const match of html.matchAll(/href="(https:\/\/github\.com\/[^"]+)"/gi)){
+      assert.ok(allowed.has(match[1].replaceAll('&amp;','&')), 'Unverified GitHub link');
+   }
  }
  assert.ok(existsSync(join(output,'documents','Md-Musfiqur-Rahman-CV.pdf')));
 });

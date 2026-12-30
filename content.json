@@ -393,21 +393,16 @@
         "Empty-record filtering",
         "Negation preservation and data validation"
       ],
-      "overview": "The team explores reliable preprocessing for Bangla hate-speech and emotion classification using an externally authored dataset.",
+      "overview": "The team explored reliable preprocessing for Bangla hate-speech and emotion classification in academic coursework using an externally authored source corpus.",
       "problem": "Noisy Bangla text, duplicate records and conflicting labels can compromise classification experiments.",
       "objectives": "Prepare a clean dataset and preserve meaningful text features for controlled evaluation.",
       "solution": "Unicode-aware preprocessing and quality checks with explicit handling of label conflicts.",
       "architecture": "Original attributed corpus → normalization variants → validity checks → conflict removal and deduplication → quality-controlled corpus.",
       "implementation": "15,519 final comments after preprocessing. User contribution centered on loading, cleaning, quality checks and analysis.",
       "contribution": "Data preparation and preprocessing within a team academic project.",
-      "evaluation": "Final corpus count supported by project-defense evidence. No claim of personally publishing the source dataset or achieving unverified model accuracy.",
+      "evaluation": "Final cleaned-comment count supported by project-defense evidence; this preprocessing project is not a dataset publication.",
       "future": "Evaluate model and split sensitivity with reproducible protocols.",
-      "links": [
-        {
-          "label": "Original dataset (attributed)",
-          "url": "https://doi.org/10.17632/2py5gb6xh7.1"
-        }
-      ]
+      "links": []
     },
     {
       "id": "bangla-long-context-qa",
@@ -696,37 +691,6 @@
         "key": "RahmanIslam2026Electricity"
       },
       "relatedProject": "regional-load-shedding"
-    },
-    {
-      "title": "BanEmoHate — Bangla Emotion and Hate Speech Dataset",
-      "status": "Third-party dataset · academic preprocessing contribution",
-      "summary": "The third-party source, Hate speech driven emotion recognition dataset for Bangla text, was published by Md Masudur Rahman and K.M Azharul Hasan on 10 March 2025 (Mendeley Data v1). My team's academic preprocessing work normalized Unicode text, checked labels and removed duplicates and conflicts.",
-      "stats": "16,407 original statements · 15,519 cleaned comments after project preprocessing",
-      "license": "Original source: CC BY 4.0",
-      "links": [
-        {
-          "label": "Original source DOI: 10.17632/2py5gb6xh7.1",
-          "url": "https://doi.org/10.17632/2py5gb6xh7.1"
-        },
-        {
-          "label": "Mendeley source record",
-          "url": "https://data.mendeley.com/datasets/2py5gb6xh7/1"
-        }
-      ],
-      "id": "bangla-emotion-hate-speech",
-      "citation": {
-        "authors": [
-          "Md Masudur Rahman",
-          "K.M Azharul Hasan"
-        ],
-        "title": "Hate speech driven emotion recognition dataset for Bangla text",
-        "year": 2025,
-        "version": 1,
-        "publisher": "Mendeley Data",
-        "doi": "10.17632/2py5gb6xh7.1",
-        "key": "RahmanHasan2025BanglaHateSpeech"
-      },
-      "relatedProject": "bangla-hate-speech"
     }
   ],
   "education": [

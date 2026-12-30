@@ -1,6 +1,6 @@
 # Musfiqur Rahman — Portfolio
 
-Static academic and software engineering portfolio built specifically for this repository. It is inspired by the editorial/section-driven design of Durjoy Saha's portfolio, while using independent code, public-safe verified evidence and the author's own imagery.
+Static academic and software engineering portfolio built specifically for this repository, with a structured visual system, adapted layout components, verified research evidence and the author's own imagery.
 
 ## Local development
 

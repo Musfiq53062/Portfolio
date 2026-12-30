@@ -55,6 +55,22 @@ with sync_playwright() as pw:
     p.goto(url,wait_until='networkidle')
     assert p.locator('h1').inner_text().replace('\n',' ')=='Md. Musfiqur Rahman'
     assert not metric_requests, f'GitHub request started before section approach: {metric_requests}'
+    p.keyboard.press('Control+k')
+    assert p.locator('#command-dialog').is_visible()
+    assert p.evaluate('document.activeElement.id')=='command-search'
+    p.locator('#command-search').fill('pawsight')
+    assert p.locator('#command-dialog [data-command-item]:visible').count()==1
+    assert '/projects/pawsight/' in p.locator('#command-dialog [data-command-item]:visible a').get_attribute('href')
+    p.keyboard.press('ArrowDown')
+    assert p.evaluate('document.activeElement.tagName')=='A'
+    p.keyboard.press('Escape')
+    assert not p.locator('#command-dialog').is_visible()
+    p.locator('[data-command-open]').click()
+    p.locator('#command-search').fill('definitely no result')
+    assert p.locator('[data-command-empty]').is_visible()
+    p.locator('[data-command-close]').click()
+    assert not p.locator('#command-dialog').is_visible()
+
     p.locator('#github').scroll_into_view_if_needed()
     p.wait_for_function('''document.querySelector('[data-stat="public_repos"]').textContent==="12"''')
     p.goto(url+'#projects',wait_until='networkidle')
@@ -109,4 +125,4 @@ with sync_playwright() as pw:
     p.goto(url,wait_until='networkidle');p.locator('#github').scroll_into_view_if_needed();p.wait_for_function("document.querySelector('[data-github-status]').textContent.includes('unavailable')")
     b.close()
 server.shutdown()
-print('Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; 21 direct project/research/dataset detail routes and GitHub fallback, no JS errors.')
+print('Browser checks passed: responsive widths 320–1920; filters/search/show-more, theme persistence, mobile navigation, gallery; 20 direct project/research/dataset detail routes, search palette and GitHub fallback, no JS errors.')

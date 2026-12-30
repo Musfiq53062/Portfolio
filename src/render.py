@@ -42,18 +42,29 @@ def project_assets(slug):
     raw=asset_manifest.get('projects',{}).get(slug,[])
     return [x for x in raw if isinstance(x,dict) and asset(x.get('src')) and x.get('alt')]
 def sec(id,num,title,desc,content):
-    return f'<section class="section" id="{id}"><div class="container"><header class="section-head"><p class="eyebrow">{num} / {e(id.replace("-"," "))}</p><h2>{e(title)}</h2><p>{e(desc)}</p></header>{content}</div></section>'
+    first,last=title.rsplit(" ",1) if " " in title else ("",title)
+    return f'<section class="section" id="{id}"><div class="container"><header class="section-head"><p class="eyebrow section-eyebrow">{num} <span aria-hidden="true">—</span> {e(id.replace("-"," "))}</p><h2>{e(first)} <span>{e(last)}</span></h2><p>{e(desc)}</p></header>{content}</div></section>' 
+ICON_PATHS={'graduation': 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6', 'flask': 'M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10', 'database': 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3', 'trophy': 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4', 'search': 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', 'menu': 'M4 7h16M4 12h16M4 17h16', 'download': 'M12 4v11M7 10l5 5 5-5M5 20h14', 'arrowRight': 'M5 12h14M13 6l6 6-6 6', 'mail': 'M4 6h16v12H4zM4 7l8 6 8-6', 'github': 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21'}
+def icon_svg(name,size=18):
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICON_PATHS[name]}"></path></svg>'
 def nav_header(detail):
     b=BASE if detail else ''
     linkshtml=''.join(f'<a href="{b}#{id}">{label}</a>' for id,label in nav)
     return f'''<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="container navbar">
-<a class="brand" href="{BASE}"><span class="brand-mark" aria-hidden="true">MR</span><span class="brand-name">Musfiqur Rahman</span></a>
+<a class="brand" href="{BASE}"><span class="brand-mark" aria-hidden="true">MR</span><span class="brand-name">Musfiqur</span></a>
 <nav class="nav-links" data-menu aria-label="Primary navigation" id="primary-nav">{linkshtml}</nav>
-<div class="nav-actions"><button class="icon-button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-label aria-hidden="true">☾</span></button><a class="button primary small nav-contact" href="{b}#contact">Let's connect <span aria-hidden="true">↗</span></a><button class="icon-button menu-toggle" data-menu-toggle aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">☰</button></div>
+<div class="nav-actions"><button class="icon-button command-trigger" type="button" data-command-open aria-label="Search portfolio (Ctrl+K)" title="Search portfolio (Ctrl+K)">{icon_svg("search",16)}</button><button class="icon-button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span data-theme-label aria-hidden="true">☾</span></button><a class="button primary small nav-contact" href="{b}#contact">Hire me</a><button class="icon-button menu-toggle" data-menu-toggle aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">{icon_svg("menu",19)}</button></div>
 </div></header>'''
 def socials():
     return '<div class="socials">'+a(profile['github'],'GitHub')+a(profile['linkedin'],'LinkedIn')+a(profile['orcid'],'ORCID')+'</div>'
+def command_palette():
+    items=[(BASE+'#'+id,label,'Section') for id,label in nav]+[(BASE+'#contact','Contact','Section')]
+    items += [(BASE+'projects/'+p['id']+'/',p['title'],'Project') for p in projects]
+    items += [(BASE+'research/'+p['id']+'/',p['title'],'Research') for p in papers]
+    items += [(BASE+'datasets/'+d['id']+'/',d['title'],'Dataset') for d in data['datasets']]
+    options=''.join(f'<li data-command-item data-search="{e(title+" "+kind)}"><a href="{e(url)}"><span>{e(title)}</span><small>{e(kind)}</small></a></li>' for url,title,kind in items)
+    return f'<dialog id="command-dialog" aria-labelledby="command-title"><div class="command-heading"><h2 id="command-title">Search portfolio</h2><button class="icon-button" type="button" data-command-close aria-label="Close search">×</button></div><label class="sr-only" for="command-search">Search projects, sections, research and datasets</label><input id="command-search" type="search" placeholder="Search pages, projects and research…"><p data-command-empty hidden class="subtle">No matching pages.</p><ul class="command-list">{options}</ul></dialog>'
 def footer():
     return f'''<footer class="footer"><div class="container footer-row"><div><strong>Md. Musfiqur Rahman</strong><br>© 2026 · Research & engineering portfolio · Updated 30 Dec 2026</div><div>{a(profile['github'],'GitHub')}{a(profile['linkedin'],'LinkedIn')}<a href="{BASE}#contact">Contact</a></div></div></footer>'''
 def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfound=False):
@@ -68,19 +79,18 @@ def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfou
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">
 <link rel="canonical" href="{e(canon)}"><link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}"><meta property="og:image" content="{e(og)}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{script}</script><script>{theme}</script><link rel="preload" href="{BASE}assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}assets/fonts/instrument-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
-<body>{nav_header(detail)}<main id="main">{body}</main>{footer()}</body></html>'''
+<script type="application/ld+json">{script}</script><script>{theme}</script><link rel="preload" href="{BASE}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}assets/fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
+<body>{nav_header(detail)}<main id="main">{body}</main>{footer()}{command_palette()}</body></html>'''
 def hero():
     src=asset(asset_manifest.get('profile')) or asset('profile.webp')
     photo=f'<img src="{src}" width="420" height="420" alt="Professional portrait of Md. Musfiqur Rahman" fetchpriority="high">' if src else '<div class="portrait-fallback">MR</div>'
-    return f'''<section class="container hero" aria-labelledby="hero-title">
+    return f'''<section id="top" class="container hero" aria-labelledby="hero-title">
 <div class="hero-content"><p class="availability"><span class="available-dot"></span> Open to research & engineering opportunities</p>
-<h1 id="hero-title">Md. Musfiqur <span>Rahman</span></h1><p class="hero-role">AI/ML Research · Software Engineering</p>
-<p class="hero-intro">{e(profile['intro'])}</p><div class="actions"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">→</span></a><a class="button" href="#research">View research <span aria-hidden="true">→</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>{socials()}</div>
-<div class="hero-visual"><div class="portrait-wrap">{photo}</div>
-<div class="hero-badge badge-one"><strong>3.93 / 4.00</strong><span>B.Sc. CSE · CGPA</span></div>
-<div class="hero-badge badge-two"><strong>{len(papers):02}</strong><span>Accepted & presented papers</span></div>
-<div class="hero-badge badge-three"><strong>Dean’s List ×3</strong><span>Academic excellence</span></div></div></section>'''
+<p class="hero-kicker">Hi there <span aria-hidden="true">👋</span> I’m</p><h1 id="hero-title">Md. Musfiqur <span>Rahman</span></h1><p class="hero-role"><span aria-hidden="true">&gt;</span> AI/ML Research · Software Engineering</p>
+<p class="hero-intro">CSE undergraduate at AIUB. I enjoy dependable machine learning research and building practical software systems.</p><div class="actions"><a class="button primary" href="#projects">Explore my work {icon_svg("arrowRight",16)}</a><a class="button" href="#research">View research <span aria-hidden="true">→</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV {icon_svg("download",16)}</a></div>{socials()}</div>
+<div class="hero-visual"><div class="portrait-wrap">{photo}</div></div><a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span></a></section>'''
+def stats_strip():
+    return f'''<section class="container stats-strip" aria-label="Academic and research highlights"><div class="stat-tile"><span class="stat-icon">{icon_svg("graduation",19)}</span><strong>3.93<span> / 4.00</span></strong><span>B.Sc. CGPA</span></div><div class="stat-tile"><span class="stat-icon">{icon_svg("flask",19)}</span><strong>{len(papers):02}</strong><span>Papers accepted &amp; presented</span></div><div class="stat-tile"><span class="stat-icon">{icon_svg("database",19)}</span><strong>{len(data['datasets']):02}</strong><span>Published dataset</span></div><div class="stat-tile"><span class="stat-icon">{icon_svg("trophy",19)}</span><strong>×3</strong><span>Dean’s List</span></div></section>'''
 def about():
     return sec('about','01','About me','What I study, what I build and what I am curious about.',f'''<div class="two-col"><article class="panel"><h3>Research-minded. Engineering-focused.</h3><p>{e(profile['intro'])}</p><p>I am interested in research that connects clear questions, reproducible experimentation and practical outcomes. My recent work spans explainable classification, few-shot learning, Bangla language processing and secure web applications.</p><h3 class="sub-heading">Research interests</h3>{tags(data['researchInterests'])}</article>
 <article class="panel"><h3>At a glance</h3><div class="info-list"><div class="info-row"><strong>Education</strong><span>B.Sc. Computer Science & Engineering · AIUB</span></div><div class="info-row"><strong>CGPA</strong><span>3.93 / 4.00</span></div><div class="info-row"><strong>Focus</strong><span>Computational Theory</span></div><div class="info-row"><strong>Minor</strong><span>.NET</span></div><div class="info-row"><strong>Based in</strong><span>Dhaka, Bangladesh</span></div><div class="info-row"><strong>Looking for</strong><span>Research internships and software engineering opportunities</span></div></div></article></div>''')
@@ -103,7 +113,7 @@ def card(p):
     cat=categories.get(p['category'],p['category'])
     searchable=' '.join(str(x) for x in (p['title'],p['category'],p['summary'],p['status'],' '.join(p.get('stack',[]))))
     quick=[l for l in p.get('links',[]) if l['label'] in ('View code','Live demo','Live site','Notebook')][:2]
-    return f'''<article class="card" data-project="{e(searchable)}" data-category="{e(p['category'])}"><a class="cover" href="{purl}" aria-label="View details for {e(p['title'])}">{cover}</a>
+    return f'''<article class="card" data-project="{e(searchable)}" data-category="{e(p['category'])}"><a class="cover" href="{purl}" aria-label="View details for {e(p['title'])}">{cover}<span class="cover-category">{e(cat)}</span></a>
 <div class="card-body"><div class="meta"><span>{e(cat)}</span><span>·</span><span>{e(p['year'])}</span></div><div class="meta"><span class="status">{e(p['status'])}</span></div><h3><a href="{purl}">{e(p['title'])}</a></h3><p>{e(p['summary'])}</p>{tags(p.get('stack',[])[:5])}
 <div class="card-links"><a href="{purl}">Read more <span aria-hidden="true">→</span><span class="sr-only"> about {e(p['title'])}</span></a>{''.join(a(x['url'],x['label']) for x in quick)}</div></div></article>'''
 def selected():
@@ -117,12 +127,12 @@ def github():
 def paper_card(p):
     venue_short='IEEE i-COSTE 2026' if 'i-COSTE' in p['venue'] else 'ICCIT 2026' if 'ICCIT' in p['venue'] else p['venue']
     url=BASE+'research/'+p['id']+'/'
-    return f'''<article class="paper"><div class="paper-venue">{e(venue_short)}</div><div><div class="meta"><span class="status">{e(p['status'])}</span><span>{e(p['role'])}</span></div><h3><a href="{url}">{e(p['title'])}</a></h3><p class="subtle">{e(p['venue'])}</p>{paras(p['summary'])}{paras(p.get('authors',''))}<div class="card-links"><a href="{url}">Research details →</a></div>{links(p.get('links'))}</div></article>'''
+    return f'''<article class="paper"><div class="paper-venue"><span class="paper-venue-icon">{icon_svg("flask",16)}</span><span>{e(venue_short)}</span></div><div><div class="meta"><span class="status">{e(p['status'])}</span><span>{e(p['role'])}</span></div><h3><a href="{url}">{e(p['title'])}</a></h3><p class="subtle">{e(p['venue'])}</p>{paras(p['summary'])}{paras(p.get('authors',''))}<div class="card-links"><a href="{url}">Research details →</a></div>{links(p.get('links'))}</div></article>'''
 def research():
     owned=sum(d['status'].lower().startswith('published') for d in data['datasets'])
     metrics=f'<div class="research-summary"><div class="metric"><strong>{len(papers):02}</strong><span>Accepted and presented</span></div><div class="metric"><strong>01</strong><span>First-author paper</span></div><div class="metric"><strong>{owned:02}</strong><span>Published research dataset</span></div></div>'
     active='<h3 class="sub-heading">Ongoing research</h3><div class="stack">'+''.join(f'<article class="panel"><div class="meta"><span class="status">Ongoing</span></div><h3>{e(p["title"])}</h3>{paras(p["summary"])}</article>' for p in data.get('ongoing',[]))+'</div>'
-    return sec('research','04','Research & papers','Individual conference records, available research evidence and ongoing investigations. Acceptance and presentation do not imply proceedings publication.',metrics+'<div class="stack">'+''.join(paper_card(p) for p in papers)+'</div>'+active)
+    return sec('research','04','Research & papers','Individual conference records, available research evidence and ongoing investigations. Acceptance and presentation do not imply proceedings publication.',metrics+'<div class="paper-grid">'+''.join(paper_card(p) for p in papers)+'</div>'+active)
 def datasets():
     d=''.join(f'<article class="panel dataset-panel"><span class="status">{e(x["status"])}</span><h3><a href="{BASE}datasets/{e(x["id"])}/">{e(x["title"])}</a></h3>{paras(x.get("summary"))}<div class="dataset-stats"><span class="tag">{e(x.get("stats",""))}</span>{f"""<span class="tag">{e(x["license"])}</span>""" if x.get("license") else ""}</div><div class="card-links"><a href="{BASE}datasets/{e(x["id"])}/">Dataset details →</a></div>{links(x.get("links"))}</article>' for x in data['datasets'])
     return sec('datasets','05','Datasets','Dataset development, data quality and transparent attribution.',f'<div class="dataset-grid">{d}</div>')
@@ -200,7 +210,7 @@ def build():
     assert len(set(ids))==len(ids) and all(re.fullmatch('[a-z0-9-]+',x) for x in ids),'invalid or duplicate slugs'
     if OUT.exists():shutil.rmtree(OUT)
     shutil.copytree(PUBLIC,OUT)
-    main=hero()+about()+selected()+github()+research()+datasets()+education()+skills()+experience()+awards()+contact()
+    main=hero()+stats_strip()+about()+selected()+github()+research()+datasets()+education()+skills()+experience()+awards()+contact()
     (OUT/'index.html').write_text(page('Md. Musfiqur Rahman | AI/ML Research & Software Engineering','Academic and engineering portfolio of Md. Musfiqur Rahman, AIUB CSE undergraduate. Explore projects, research papers, datasets and technical skills.',main),encoding='utf-8')
     for p in projects:
         path=OUT/'projects'/p['id']

@@ -25,6 +25,47 @@
   });
   all('a', menu || document.createElement('div')).forEach(a=>a.addEventListener('click', closeMenu));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenu(); });
+  const header=q('.site-header');
+  const refreshHeader=()=>header?.classList.toggle('scrolled',window.scrollY>24);
+  if(header){refreshHeader();addEventListener('scroll',refreshHeader,{passive:true});}
+  if(menu && window.IntersectionObserver && document.querySelector('#top')){
+    const navLinks=all('a',menu);
+    const activeObserver=new IntersectionObserver(entries=>{
+      const match=entries.find(entry=>entry.isIntersecting);
+      if(match)navLinks.forEach(link=>{
+        if(link.hash==='#'+match.target.id)link.setAttribute('aria-current','true');
+        else link.removeAttribute('aria-current');
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    all('main section[id]').forEach(section=>activeObserver.observe(section));
+  }
+  const command=q('#command-dialog'),commandInput=q('#command-search');
+  if(command && commandInput && typeof command.showModal==='function'){
+    const items=all('[data-command-item]',command),commandEmpty=q('[data-command-empty]',command);
+    let trigger=null;
+    function applyCommand(){
+      const term=commandInput.value.trim().toLocaleLowerCase();let count=0;
+      items.forEach(item=>{
+        item.hidden=!item.dataset.search.toLocaleLowerCase().includes(term);
+        if(!item.hidden)count++;
+      });
+      commandEmpty.hidden=count!==0;
+    }
+    function openCommand(){
+      if(command.open)return;
+      trigger=document.activeElement;commandInput.value='';applyCommand();command.showModal();commandInput.focus();
+    }
+    q('[data-command-open]')?.addEventListener('click',openCommand);
+    q('[data-command-close]',command)?.addEventListener('click',()=>command.close());
+    commandInput.addEventListener('input',applyCommand);
+    commandInput.addEventListener('keydown',event=>{
+      if(event.key==='ArrowDown'){const first=items.find(item=>!item.hidden);if(first){event.preventDefault();q('a',first).focus();}}
+      if(event.key==='Enter'){const first=items.find(item=>!item.hidden);if(first){event.preventDefault();q('a',first).click();}}
+    });
+    command.addEventListener('close',()=>trigger?.focus());
+    command.addEventListener('click',event=>{if(event.target===command)command.close();else if(event.target.closest('a'))command.close();});
+    addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openCommand();}});
+  }
   const filters=all('[data-filter]'), cards=all('[data-project]'), search=q('#project-search'), more=q('[data-more]'), count=q('[data-project-count]'), empty=q('[data-no-results]');
   let category='all', limit=6;
   function applyFilters() {

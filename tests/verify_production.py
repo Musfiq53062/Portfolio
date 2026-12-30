@@ -37,4 +37,4 @@ for group,folder in [('projects','projects'),('papers','research'),('datasets','
         print('OK',route)
 assert fetch('documents/Md-Musfiqur-Rahman-CV.pdf').startswith(b'%PDF-')
 assert fetch('sitemap.xml').startswith(b'<?xml')
-print('Production HTTP verified: homepage, 21 detail pages, 2 dataset citations, CV PDF and sitemap.')
+print('Production HTTP verified: homepage, 20 detail pages, 1 dataset citation, CV PDF and sitemap.')

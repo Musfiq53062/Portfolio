@@ -522,6 +522,51 @@
       "links": []
     },
     {
+      "id": "opengl-rasterization",
+      "title": "OpenGL Rasterization Lab",
+      "category": "coursework",
+      "status": "Implemented desktop renderer and browser companion",
+      "year": 2026,
+      "summary": "A computer graphics lab demonstrating DDA and all-octant midpoint line rasterization, an interactive 2D OpenGL renderer and a tested browser-based visualizer.",
+      "stack": [
+        "C++17",
+        "OpenGL",
+        "FreeGLUT",
+        "JavaScript",
+        "Canvas",
+        "GitHub Actions",
+        "GCC",
+        "Clang"
+      ],
+      "features": [
+        "Exact rational DDA sampling and generalized integer midpoint/Bresenham line drawing",
+        "Every octant, negative slopes, horizontal/vertical segments, reversed endpoints and single points",
+        "Interactive native endpoint selection, mode switching and 2D polygon house scene",
+        "Aspect-ratio-preserving orthographic viewport, square grid and explicit coordinate validation",
+        "Browser companion with coordinate inputs, presets, animation and pixel comparisons",
+        "Native framebuffer verification and direct web-to-C++ pixel parity checks"
+      ],
+      "overview": "A new educational portfolio edition of three graphics coursework topics: DDA rasterization, midpoint line drawing and simple house rendering.",
+      "problem": "Slope-based line routines can divide by zero or fail on reversed endpoints, steep lines and negative slopes; fixed projections can distort geometry.",
+      "objectives": "Generalize line rasterization, separate algorithms from rendering, and make the pixel-level behavior interactive and verifiable.",
+      "solution": "Pure C++17 algorithms with an interactive OpenGL compatibility renderer and independent Canvas companion whose generated pixel arrays are checked against compiled C++.",
+      "architecture": "C++17 pure functions feed a FreeGLUT desktop grid; the independent JavaScript browser implementation displays pixel paths, controls and comparison metrics. Both use synthetic inputs.",
+      "implementation": "Exact rational DDA sampling, generalized integer decision rules, square viewports, mouse and keyboard controls, 2D polygon geometry and framebuffer smoke tests.",
+      "contribution": "Reconstructed and refactored computer graphics coursework into an independent portfolio edition.",
+      "evaluation": "1,497,637 geometric invariant checks passed, covering 28,561 endpoint pairs per algorithm, signed extremes and viewport cases. GCC/Clang sanitizer and native OpenGL framebuffer checks passed. Independent browser algorithms matched native C++ for 2,404 inputs.",
+      "future": "Extend the lab with circle rasterization, polygon clipping and a modern shader-based renderer.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/OpenGL-Rasterization-Lab"
+        },
+        {
+          "label": "Live browser demo",
+          "url": "https://musfiq53062.github.io/OpenGL-Rasterization-Lab/"
+        }
+      ]
+    },
+    {
       "id": "smart-door-lock",
       "title": "Smart Door Lock Using Bitwise Authentication",
       "category": "coursework",
@@ -880,6 +925,7 @@
         "Kaggle",
         "Google Colab",
         "LaTeX",
+        "OpenGL",
         "OOP",
         "Data structures and algorithms"
       ]
@@ -946,7 +992,7 @@
       "cognify"
     ],
     "snapshot": {
-      "public_repos": 17,
+      "public_repos": 18,
       "checked": "2026-12-30"
     },
     "telemetryUrl": "https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg"

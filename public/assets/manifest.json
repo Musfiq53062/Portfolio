@@ -160,6 +160,13 @@
         "alt": "Java Swing vehicle details and simulated booking form",
         "caption": "Actual Java Swing vehicle details and mock checkout, not real customer information."
       }
+    ],
+    "opengl-rasterization": [
+      {
+        "src": "opengl-line-comparison.svg",
+        "alt": "Negative-slope line comparison from compiled C++ DDA and midpoint output with computed pixel counts",
+        "caption": "Actual plotted C++ rasterizer output for a negative-slope segment, including differing half-pixel decisions. Not a screenshot."
+      }
     ]
   }
 }

@@ -73,8 +73,17 @@ def footer():
 def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfound=False):
     canon=LIVE+path
     og=LIVE+image
-    schema={'@context':'https://schema.org','@type':'Person','name':profile['name'],'url':LIVE,'sameAs':[profile['github'],profile['linkedin'],profile['orcid']], 'jobTitle':'Computer Science and Engineering undergraduate','alumniOf':{'@type':'EducationalOrganization','name':'Dhaka Residential Model College'}, 'image':LIVE+'assets/profile.webp'}
-    if detail:schema={'@context':'https://schema.org','@type':'CreativeWork','name':title.split(' | ')[0],'description':desc,'url':canon,'author':{'@type':'Person','name':profile['name'],'url':LIVE}}
+    person_id=LIVE+'#person'
+    person={'@type':'Person','@id':person_id,'name':profile['name'],
+            'alternateName':['Musfiqur Rahman','Musfiq','Musfiq53062'],
+            'url':LIVE,'description':profile['intro'],'image':LIVE+'assets/profile.webp',
+            'sameAs':[profile['github'],profile['linkedin'],profile['orcid'],'https://cms-musfiq53062.vercel.app/'],
+            'jobTitle':'Computer Science and Engineering undergraduate',
+            'affiliation':{'@type':'EducationalOrganization','name':'American International University–Bangladesh (AIUB)','url':'https://www.aiub.edu/'},
+            'alumniOf':{'@type':'EducationalOrganization','name':'Dhaka Residential Model College'}}
+    schema={'@context':'https://schema.org','@type':'ProfilePage','@id':LIVE+'#profilepage',
+            'name':title,'description':desc,'url':LIVE,'mainEntity':person}
+    if detail:schema={'@context':'https://schema.org','@type':'CreativeWork','name':title.split(' | ')[0],'description':desc,'url':canon,'author':{'@type':'Person','@id':person_id,'name':profile['name'],'url':LIVE}}
     script=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
     theme=(PUBLIC/'theme.js').read_text(encoding='utf-8')
     def digest(value): return base64.b64encode(hashlib.sha256(value.encode('utf-8')).digest()).decode('ascii')
@@ -83,7 +92,7 @@ def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfou
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{e(policy)}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">
 <link rel="canonical" href="{e(canon)}"><link rel="icon" href="{BASE}favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}"><meta property="og:image" content="{e(og)}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{'website' if detail else 'profile'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon)}"><meta property="og:image" content="{e(og)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{e(og)}">
 <script type="application/ld+json">{script}</script><script>{theme}</script><link rel="preload" href="{BASE}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}assets/fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}site.css"><script defer src="{BASE}site.js"></script></head>
 <body>{nav_header(detail)}<main id="main" tabindex="-1">{body}</main>{footer()}{command_palette()}</body></html>'''
 def hero():
@@ -245,7 +254,7 @@ def build():
     if OUT.exists():shutil.rmtree(OUT)
     shutil.copytree(PUBLIC,OUT)
     main=hero()+stats_strip()+about()+selected()+github()+datasets()+research()+education()+skills()+experience()+awards()+contact()
-    (OUT/'index.html').write_text(page('Md. Musfiqur Rahman | AI/ML Engineering, Research & Software Engineering','Academic and engineering portfolio of Md. Musfiqur Rahman, AIUB CSE undergraduate. Explore projects, research papers, datasets and technical skills.',main),encoding='utf-8')
+    (OUT/'index.html').write_text(page('Md. Musfiqur Rahman | AI/ML Engineering & Research | AIUB','Portfolio of Md. Musfiqur Rahman, a Computer Science and Engineering undergraduate at AIUB in Dhaka, Bangladesh. Explore AI/ML research, software engineering projects, published datasets and CV.',main),encoding='utf-8')
     for p in projects:
         path=OUT/'projects'/p['id']
         path.mkdir(parents=True)

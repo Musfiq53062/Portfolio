@@ -159,3 +159,38 @@ test('published dataset precedes conference research and the Dean recognition st
  const section=home.split('id="datasets"')[1].split('</section>')[0];
  assert.ok(section.includes('10.17632/yp5y4thtfm.1'));
 });
+
+test('homepage identifies one ProfilePage and stable Person, with distinct detail-page authors and canonical URLs',()=>{
+ const getSchema=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+ const s=getSchema(home), base='https://musfiq53062.github.io/Portfolio/';
+ assert.equal(s['@type'],'ProfilePage');
+ assert.equal(s['@id'],base+'#profilepage');
+ assert.equal(s.url,base);
+ const p=s.mainEntity;
+ assert.equal(p['@type'],'Person');
+ assert.equal(p['@id'],base+'#person');
+ assert.equal(p.name,content.profile.name);
+ assert.deepEqual(p.alternateName,['Musfiqur Rahman','Musfiq','Musfiq53062']);
+ assert.deepEqual(p.sameAs,[content.profile.github,content.profile.linkedin,content.profile.orcid,'https://cms-musfiq53062.vercel.app/']);
+ assert.match(p.affiliation.name,/AIUB/);
+ assert.equal(p.image,base+'assets/profile.webp');
+ assert.match(home,/<title>Md\. Musfiqur Rahman[^<]*AIUB<\/title>/);
+ assert.match(home,/<link rel="canonical" href="https:\/\/musfiq53062\.github\.io\/Portfolio\/">/);
+ for(const [kind,items] of [['projects',content.projects],['research',content.papers],['datasets',content.datasets]]){
+   for(const item of items){
+     const html=readFileSync(join(output,kind,item.id,'index.html'),'utf8');
+     const detail=getSchema(html), url=base+kind+'/'+item.id+'/';
+     assert.equal(detail['@type'],'CreativeWork');
+     assert.equal(detail.url,url);
+     assert.equal(detail.author['@id'],p['@id']);
+     assert.ok(html.includes('<link rel="canonical" href="'+url+'">'));
+   }
+ }
+ assert.match(readFileSync(join(output,'404.html'),'utf8'),/<meta name="robots" content="noindex">/);
+});
+
+test('Search Console verification file survives the build verbatim',()=>{
+ const file='google2ecfd725b187fad7.html';
+ assert.deepEqual(readFileSync(join(output,file)),readFileSync(join('public',file)));
+ assert.equal(readFileSync(join(output,file),'utf8'),'google-site-verification: google2ecfd725b187fad7.html');
+});

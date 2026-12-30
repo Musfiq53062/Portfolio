@@ -43,6 +43,6 @@ for group,folder in [('projects','projects'),('papers','research'),('datasets','
         print('OK',route)
 assert expected('documents/Md-Musfiqur-Rahman-CV.pdf',fetch('documents/Md-Musfiqur-Rahman-CV.pdf')).startswith(b'%PDF-')
 assert expected('sitemap.xml',fetch('sitemap.xml')).startswith(b'<?xml')
-for path in ('site.css','site.js','robots.txt','favicon.svg'):
+for path in ('site.css','site.js','robots.txt','favicon.svg','assets/profile.webp','google2ecfd725b187fad7.html'):
     expected(path,fetch(path))
 print(f"Production exact-build SHA-256 and HTTP verified: homepage, {sum(len(data[group]) for group in ('projects','papers','datasets'))} detail pages, dataset citations, CV PDF and sitemap.")

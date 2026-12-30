@@ -124,3 +124,35 @@ dialog figure{margin:12px 0 0}dialog figure img{max-height:72vh;margin:auto;obje
 .citation-block{max-width:100%;overflow-x:auto;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
 .citation-block pre{color:var(--ink);font-family:"JetBrains Mono",Consolas,monospace;font-size:.79rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 .paper h3 a,.dataset-panel h3 a{color:var(--ink)}
+/* Preserve the viewport's actual width on narrow devices: grid/flex items
+   may otherwise impose their min-content size (e.g. DOI, compound words,
+   and metadata). Wrap within the item rather than hiding page overflow. */
+.hero-content,.hero-visual,.panel,.card,.card-body,.paper>div,.metric,.timeline-item,.detail-main,.detail-aside{min-width:0}
+.panel,.card-body,.paper,.metric,.timeline-item,.detail-main,.detail-aside,.contact-panel{overflow-wrap:anywhere}
+.tag,.status{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.actions>*{max-width:100%}
+@media(max-width:900px){
+ .hero,.two-col,.github-columns,.detail-columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .project-grid,.skills-grid,.dataset-grid,.awards-grid,.detail-gallery,.paper{grid-template-columns:minmax(0,1fr)}
+ .info-row{grid-template-columns:minmax(0,90px) minmax(0,1fr)}
+ .navbar .brand{min-width:0;flex:1 1 auto}
+ .brand-name{min-width:0;white-space:normal;line-height:1.12}
+ .brand-mark,.nav-actions{flex-shrink:0}
+ .nav-actions{gap:6px}
+ .nav-links.open{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-badge{min-width:0;overflow-wrap:anywhere}
+ .card-links a{white-space:normal;overflow-wrap:anywhere}
+ .contact-panel .actions .button,.more-row .button{white-space:normal;text-align:center}
+ .project-tools,.filter-list,.search-field{min-width:0;max-width:100%}
+}
+@media(max-width:360px){
+ .hero h1{font-size:clamp(2.6rem,12vw,2.85rem);overflow-wrap:anywhere}
+ .metric{padding-inline:6px}
+ .metric span{overflow-wrap:anywhere}
+ .filter-button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+ .timeline-item{padding-left:24px}
+ .timeline-item .panel{padding-inline:16px}
+ .paper,.panel{padding-inline:16px}
+}

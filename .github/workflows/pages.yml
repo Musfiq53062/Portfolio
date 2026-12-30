@@ -46,7 +46,38 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-production:
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify production homepage, direct detail routes and CV
+        env:
+          PORTFOLIO_LIVE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python3 tests/verify_production.py
+      - name: Measure production Lighthouse scores
+        env:
+          PORTFOLIO_LIVE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          mkdir -p lighthouse-artifacts
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_PATH"
+          npx --yes lighthouse "$PORTFOLIO_LIVE_URL" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path=lighthouse-artifacts/portfolio
+          python3 -c 'import json; d=json.load(open("lighthouse-artifacts/portfolio.report.json")); print("Lighthouse actual scores:", {k: round(v["score"]*100) if v["score"] is not None else None for k,v in d["categories"].items()})'
+      - name: Upload Lighthouse measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-lighthouse
+          path: lighthouse-artifacts/
+          if-no-files-found: warn

@@ -16,6 +16,28 @@ class Handler(SimpleHTTPRequestHandler):
         rel=p[len('/Portfolio/'):].lstrip('/')
         return str(root/'dist'/rel)
     def log_message(self,*args): pass
+def assert_no_horizontal_overflow(page,label):
+    size=page.evaluate('''() => {
+      const width=window.innerWidth, root=document.documentElement;
+      return { width, scrollWidth:root.scrollWidth,
+        overflow:[...document.querySelectorAll('body *')].filter(e=>{
+          const r=e.getBoundingClientRect(), style=getComputedStyle(e);
+          return r.width>0 && style.display!=='none' && (r.right>width+0.5 || r.left<-.5);
+        }).slice(0,20).map(e=>{const r=e.getBoundingClientRect();return {
+          tag:e.tagName, id:e.id, className:String(e.className).slice(0,100),
+          left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),
+          scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,
+          text:(e.textContent||'').trim().slice(0,100)
+        }})
+      }
+    }''')
+    if size['scrollWidth']>size['width']:
+        import re
+        name=re.sub(r'[^a-zA-Z0-9._-]+','-',label)
+        (artifact_dir/(name+'-overflow.json')).write_text(json.dumps(size,ensure_ascii=False,indent=2))
+        page.screenshot(path=str(artifact_dir/(name+'-overflow.png')),full_page=True,type='png')
+        raise AssertionError(f'{label}: {json.dumps(size,ensure_ascii=False)}')
+
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler); Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/Portfolio/'
 with sync_playwright() as pw:
@@ -45,7 +67,7 @@ with sync_playwright() as pw:
     p.screenshot(path=str(artifact_dir/'desktop.png'),type='png')
     for width in [320,360,375,390,430,768,1024,1280,1440,1920]:
         p.set_viewport_size({'width':width,'height':900});p.reload(wait_until='networkidle')
-        assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),f'overflow {width}'
+        assert_no_horizontal_overflow(p,f'Homepage at {width}px')
         if width==390:
             p.locator('[data-menu-toggle]').click();assert p.locator('[data-menu]').is_visible()
             p.locator('[data-menu] a').first.click();assert not p.locator('[data-menu]').is_visible()
@@ -56,7 +78,7 @@ with sync_playwright() as pw:
         assert p.locator('h1').count()==1
         assert p.locator('h1').inner_text().strip()==record['title']
         for w in (390,1440):
-            p.set_viewport_size({'width':w,'height':1000});assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),record['id']+' overflow'
+            p.set_viewport_size({'width':w,'height':1000});assert_no_horizontal_overflow(p,record['id']+f' at {w}px')
         broken=[i for i in p.locator('img[src]').evaluate_all('(imgs)=>imgs.filter(i=>i.complete && i.naturalWidth===0).map(i=>i.src)')]
         assert not broken,broken
     for group,folder in [('papers','research'),('datasets','datasets')]:
@@ -65,7 +87,7 @@ with sync_playwright() as pw:
             assert p.locator('h1').inner_text().strip()==record['title']
             for w in (360,390,430,768,1024,1280,1440,1920):
                 p.set_viewport_size({'width':w,'height':1000})
-                assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),record['id']+' overflow'
+                assert_no_horizontal_overflow(p,record['id']+f' at {w}px')
             if group=='papers':
                 assert 'Accepted & presented' in p.locator('.detail-header .status').inner_text()
             else:

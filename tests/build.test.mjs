@@ -135,3 +135,16 @@ test('public dataset card links to the co-published DOI and BPDB archive only',(
  ]);
  assert.match(dataset.summary,/Full source attribution and reproduction details/);
 });
+
+test('GitHub showcase mirrors the six verified public pins and identifies ongoing work',()=>{
+ assert.deepEqual(content.githubShowcase.pinnedProjectIds,['regional-load-shedding','pawsight','lifeos','visionguard','predictiq','cognify']);
+ const section=home.split('id="github"')[1].split('</section>')[0];
+ assert.deepEqual([...section.matchAll(/data-pinned-project="([^"]+)"/g)].map(x=>x[1]),content.githubShowcase.pinnedProjectIds);
+ assert.equal((section.match(/Ongoing · planning/g)||[]).length,3);
+ assert.match(section,/data-stat="public_repos">16</);
+ assert.match(section,/Repository count verified on 2026-12-30/);
+ assert.match(section,/data-github-telemetry/);
+ assert.ok(existsSync('dist/assets/github-telemetry.svg'));
+ assert.match(home,/AI\/ML Engineering · Research · Software Engineering/);
+ assert.match(home,/img-src &#x27;self&#x27; data: https:\/\/raw\.githubusercontent\.com\/Musfiq53062\/Musfiq53062\/main\/assets\/telemetry\.svg;/);
+});

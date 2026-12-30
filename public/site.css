@@ -461,3 +461,27 @@ body:before{position:fixed;inset:0;height:auto;mask-image:none;background:radial
  :root:not([data-js]) .hero{padding-top:30px}
  :root:not([data-js]) #main:has(>.detail){padding-top:0}
 }
+
+/* Public GitHub showcase: current counts, contribution chart, and verified pins. */
+#github .github-columns{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+#github .github-columns .panel{min-width:0}
+#github .github-columns h3{margin-bottom:16px}
+#github .github-profile h3{margin:0;font-size:1.55rem;overflow-wrap:anywhere}
+#github .github-profile .eyebrow{display:flex;gap:7px;align-items:center;color:var(--muted)}
+#github .github-profile .button{justify-self:start;margin-top:6px}
+#github [data-github-status]{margin-top:12px}
+.github-telemetry{margin-top:20px;min-width:0}
+.github-telemetry-head,.github-pin-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.github-telemetry-head h3,.github-pin-heading h3{margin:0 0 6px}
+.github-telemetry figure{margin:18px 0 0}
+.github-chart-scroll{overflow-x:auto;border-radius:12px;background:#0b1120;scrollbar-width:thin}
+.github-chart-scroll img{display:block;width:100%;height:auto;min-width:690px;aspect-ratio:1100/400}
+.github-telemetry figcaption{margin-top:10px}
+.github-pin-heading{margin:32px 0 16px}
+.github-pin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.github-pin{display:flex;flex-direction:column;gap:9px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:var(--shadow)}
+.github-pin h4{font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere;margin:0}
+.github-pin p{font-size:.88rem;line-height:1.55;flex:1}
+.github-pin-bottom{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:.78rem;font-weight:650;color:var(--muted);margin-top:8px}
+@media(max-width:950px){#github .github-columns{grid-template-columns:1fr}.github-pin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.github-pin-grid{grid-template-columns:1fr}.github-pin{padding:17px}.github-chart-scroll img{min-width:690px}#github .github-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.github-telemetry-head,.github-pin-heading{align-items:flex-start}}

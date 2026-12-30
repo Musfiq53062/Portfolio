@@ -1,10 +1,10 @@
 {
   "profile": {
     "name": "Md. Musfiqur Rahman",
-    "headline": "CSE undergraduate · AI/ML research · software engineering",
+    "headline": "AI/ML Engineering · Research · Software Engineering",
     "location": "Dhaka, Bangladesh",
     "email": "rahmanmdmusfiqur3@gmail.com",
-    "intro": "I study Computer Science and Engineering at AIUB, with an academic focus in Computational Theory and a .NET minor. I investigate dependable machine learning and build practical software systems, pairing careful experimentation with usable, secure applications.",
+    "intro": "I study Computer Science and Engineering at AIUB, with a focus in Computational Theory and a .NET minor. My primary interest is AI/ML engineering: building data pipelines, training and evaluating models, and making predictions interpretable. Through research in computer vision, NLP and explainable AI, I develop reproducible experiments and communicate evidence. My software engineering projects complement this work with secure databases, REST APIs and practical user-facing systems.",
     "github": "https://github.com/Musfiq53062",
     "linkedin": "https://www.linkedin.com/in/md-musfiqur-rahman-060623248/",
     "orcid": "https://orcid.org/0009-0003-5287-8755",
@@ -39,6 +39,94 @@
     "Computational Theory"
   ],
   "projects": [
+    {
+      "id": "regional-load-shedding",
+      "title": "Regional Load-Shedding Severity Classification",
+      "category": "ml",
+      "status": "Research implementation · accepted & presented",
+      "year": 2026,
+      "summary": "Explainable ensemble machine learning categorizes regional electricity shortages using supply constraints, weather and temporal features.",
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "LightGBM",
+        "XGBoost",
+        "Random Forest",
+        "SHAP"
+      ],
+      "features": [
+        "Three severity levels across nine electricity regions",
+        "Supply-side, weather, temporal lag and rolling features",
+        "Comparative classification and probability-based voting",
+        "SHAP-based examination of model-associated regional drivers"
+      ],
+      "overview": "A research implementation accompanying the first-author conference paper on regional load-shedding severity in Bangladesh.",
+      "problem": "Demand, generation and resource constraints vary across regions, complicating analysis of electricity shortages.",
+      "objectives": "Classify no, low and high load shedding, compare predictive models and explain contributing features.",
+      "solution": "A structured regional dataset with engineered supply-side and temporal signals, multiple tree-based classifiers, voting and SHAP analysis.",
+      "architecture": "Daily public records → cleaning and region-day transformation → feature engineering → comparative models → voting ensemble → explanatory analysis.",
+      "implementation": "The saved notebook uses 2,420 cleaned days and nine regional series to produce 21,780 region-day samples, with region-specific severity thresholds and temporal features.",
+      "contribution": "First author and conference presenter; developed methodology and analysis with coauthors and supervisors.",
+      "evaluation": "Reported ensemble results: 92.24% accuracy, 0.7766 macro-F1, 0.9715 macro ROC-AUC and 0.8183 PR-AUC. These are saved, reported classification results, not independently rerun or prospective forecasting validation. Random region-day splitting and test-informed ensemble selection limit future/generalization claims.",
+      "future": "Use chronological or grouped-date evaluation and development-only model selection to test forecasting and generalization claims.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Load-Shedding-Severity-Classification"
+        },
+        {
+          "label": "AIUB research record",
+          "url": "https://vpc.aiub.edu/Files/student-research/Explainable_Machine_Learning_for_Regional_Load-Shedding_Severity_Classification_Using_Supply-Side_Co.html"
+        },
+        {
+          "label": "Published dataset",
+          "url": "https://doi.org/10.17632/yp5y4thtfm.1"
+        }
+      ]
+    },
+    {
+      "id": "pawsight",
+      "title": "PawSight — Few-Shot Canine Eye Disease Classification",
+      "category": "ml",
+      "status": "Team research prototype",
+      "year": 2026,
+      "summary": "A transfer-learning and prototype-based approach to classifying four canine eye conditions.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "ResNet-18",
+        "Prototype learning",
+        "Cosine similarity",
+        "Grad-CAM"
+      ],
+      "features": [
+        "Ground-truth annotation-based eye-region cropping",
+        "Pretrained ResNet-18 visual embeddings",
+        "Normalized class prototypes and cosine scoring",
+        "Evaluation across multiple labeled-support sizes",
+        "Grad-CAM exploratory model visualization"
+      ],
+      "overview": "PawSight examines the use of learned visual representations and class prototypes to classify conjunctivitis, entropion, eyelid lump and healthy cases.",
+      "problem": "Annotated veterinary imaging examples may be limited; disease classification requires careful evaluation of representations and sample support.",
+      "objectives": "Compare few-shot prototype classifiers using pretrained visual features and understand their performance across support sizes.",
+      "solution": "Use an image feature extractor and class prototypes with cosine similarity to classify labeled test imagery.",
+      "architecture": "Annotated crop → image normalization → fine-tuned ResNet-18 → L2-normalized 512-dimensional embeddings → class prototypes → cosine classification.",
+      "implementation": "Evaluated 20 support-sampling episodes at each shot setting and recorded accuracy, class-wise metrics and visual explanations.",
+      "contribution": "Team research prototype and poster presentation at AIUB IRPC 2026 Grand Finale; accepted poster at BUET NSysS 2026.",
+      "evaluation": "Repository reports 50-shot mean accuracy 91.69% ± 0.47 over 20 episodes. Saved notebook results, not a new run. Full supervised training precedes prototype sampling; repeated test groups and annotated crops limit independence and clinical interpretation. Not a clinical tool.",
+      "future": "Extend subject-level independent validation, rigorous limited-label training, and learned localization.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Pawsight"
+        },
+        {
+          "label": "Dataset source",
+          "url": "https://universe.roboflow.com/jonathan-chandra/dog-eye-problems-detection"
+        }
+      ]
+    },
     {
       "id": "lifeos",
       "title": "LifeOS — Private Workspace",
@@ -126,94 +214,6 @@
         {
           "label": "Public CV",
           "url": "https://cms-musfiq53062.vercel.app/cv"
-        }
-      ]
-    },
-    {
-      "id": "regional-load-shedding",
-      "title": "Regional Load-Shedding Severity Classification",
-      "category": "ml",
-      "status": "Research implementation · accepted & presented",
-      "year": 2026,
-      "summary": "Explainable ensemble machine learning categorizes regional electricity shortages using supply constraints, weather and temporal features.",
-      "stack": [
-        "Python",
-        "pandas",
-        "scikit-learn",
-        "LightGBM",
-        "XGBoost",
-        "Random Forest",
-        "SHAP"
-      ],
-      "features": [
-        "Three severity levels across nine electricity regions",
-        "Supply-side, weather, temporal lag and rolling features",
-        "Comparative classification and probability-based voting",
-        "SHAP-based examination of model-associated regional drivers"
-      ],
-      "overview": "A research implementation accompanying the first-author conference paper on regional load-shedding severity in Bangladesh.",
-      "problem": "Demand, generation and resource constraints vary across regions, complicating analysis of electricity shortages.",
-      "objectives": "Classify no, low and high load shedding, compare predictive models and explain contributing features.",
-      "solution": "A structured regional dataset with engineered supply-side and temporal signals, multiple tree-based classifiers, voting and SHAP analysis.",
-      "architecture": "Daily public records → cleaning and region-day transformation → feature engineering → comparative models → voting ensemble → explanatory analysis.",
-      "implementation": "The saved notebook uses 2,420 cleaned days and nine regional series to produce 21,780 region-day samples, with region-specific severity thresholds and temporal features.",
-      "contribution": "First author and conference presenter; developed methodology and analysis with coauthors and supervisors.",
-      "evaluation": "Reported ensemble results: 92.24% accuracy, 0.7766 macro-F1, 0.9715 macro ROC-AUC and 0.8183 PR-AUC. These are saved, reported classification results, not independently rerun or prospective forecasting validation. Random region-day splitting and test-informed ensemble selection limit future/generalization claims.",
-      "future": "Use chronological or grouped-date evaluation and development-only model selection to test forecasting and generalization claims.",
-      "links": [
-        {
-          "label": "View code",
-          "url": "https://github.com/Musfiq53062/Load-Shedding-Severity-Classification"
-        },
-        {
-          "label": "AIUB research record",
-          "url": "https://vpc.aiub.edu/Files/student-research/Explainable_Machine_Learning_for_Regional_Load-Shedding_Severity_Classification_Using_Supply-Side_Co.html"
-        },
-        {
-          "label": "Published dataset",
-          "url": "https://doi.org/10.17632/yp5y4thtfm.1"
-        }
-      ]
-    },
-    {
-      "id": "pawsight",
-      "title": "PawSight — Few-Shot Canine Eye Disease Classification",
-      "category": "ml",
-      "status": "Team research prototype",
-      "year": 2026,
-      "summary": "A transfer-learning and prototype-based approach to classifying four canine eye conditions.",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "ResNet-18",
-        "Prototype learning",
-        "Cosine similarity",
-        "Grad-CAM"
-      ],
-      "features": [
-        "Ground-truth annotation-based eye-region cropping",
-        "Pretrained ResNet-18 visual embeddings",
-        "Normalized class prototypes and cosine scoring",
-        "Evaluation across multiple labeled-support sizes",
-        "Grad-CAM exploratory model visualization"
-      ],
-      "overview": "PawSight examines the use of learned visual representations and class prototypes to classify conjunctivitis, entropion, eyelid lump and healthy cases.",
-      "problem": "Annotated veterinary imaging examples may be limited; disease classification requires careful evaluation of representations and sample support.",
-      "objectives": "Compare few-shot prototype classifiers using pretrained visual features and understand their performance across support sizes.",
-      "solution": "Use an image feature extractor and class prototypes with cosine similarity to classify labeled test imagery.",
-      "architecture": "Annotated crop → image normalization → fine-tuned ResNet-18 → L2-normalized 512-dimensional embeddings → class prototypes → cosine classification.",
-      "implementation": "Evaluated 20 support-sampling episodes at each shot setting and recorded accuracy, class-wise metrics and visual explanations.",
-      "contribution": "Team research prototype and poster presentation at AIUB IRPC 2026 Grand Finale; accepted poster at BUET NSysS 2026.",
-      "evaluation": "Repository reports 50-shot mean accuracy 91.69% ± 0.47 over 20 episodes. Saved notebook results, not a new run. Full supervised training precedes prototype sampling; repeated test groups and annotated crops limit independence and clinical interpretation. Not a clinical tool.",
-      "future": "Extend subject-level independent validation, rigorous limited-label training, and learned localization.",
-      "links": [
-        {
-          "label": "View code",
-          "url": "https://github.com/Musfiq53062/Pawsight"
-        },
-        {
-          "label": "Dataset source",
-          "url": "https://universe.roboflow.com/jonathan-chandra/dog-eye-problems-detection"
         }
       ]
     },
@@ -850,5 +850,20 @@
       "title": "Histology-Based Gene Expression Prediction",
       "summary": "Ongoing exploratory research direction in spatial biomedical machine learning."
     }
-  ]
+  ],
+  "githubShowcase": {
+    "pinnedProjectIds": [
+      "regional-load-shedding",
+      "pawsight",
+      "lifeos",
+      "visionguard",
+      "predictiq",
+      "cognify"
+    ],
+    "snapshot": {
+      "public_repos": 16,
+      "checked": "2026-12-30"
+    },
+    "telemetryUrl": "https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg"
+  }
 }

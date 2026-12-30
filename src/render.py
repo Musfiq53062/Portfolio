@@ -16,7 +16,7 @@ papers=data['papers']
 assets_path=PUBLIC/'assets'/'manifest.json'
 asset_manifest=json.loads(assets_path.read_text(encoding='utf-8')) if assets_path.exists() else {'profile':'profile.webp','projects':{}}
 categories={'software':'Software Engineering','ml':'AI / ML Research','coursework':'Coursework & Systems','planned':'In planning'}
-nav=[('about','About'),('projects','Work'),('research','Research'),('datasets','Datasets'),('education','Education'),('skills','Skills'),('awards','Achievements')]
+nav=[('about','About'),('projects','Work'),('github','GitHub'),('research','Research'),('datasets','Datasets'),('education','Education'),('skills','Skills'),('awards','Achievements')]
 e=lambda value: escape(str(value or ''),quote=True)
 def safe_url(url):
     try:
@@ -61,7 +61,7 @@ def nav_header(detail):
 def socials():
     return '<div class="socials">'+a(profile['github'],'GitHub')+a(profile['linkedin'],'LinkedIn')+a(profile['orcid'],'ORCID')+'</div>'
 def command_palette():
-    sections=nav+[('github','GitHub'),('experience','Experience'),('contact','Contact')]
+    sections=nav+[('experience','Experience'),('contact','Contact')]
     items=[(BASE+'#'+id,label,'Section',label) for id,label in sections]
     items += [(BASE+'projects/'+p['id']+'/',p['title'],'Project',' '.join([p['title'],p['summary'],p['category'],*p.get('stack',[])])) for p in projects]
     items += [(BASE+'research/'+p['id']+'/',p['title'],'Research',p['title']+' '+p['summary']+' '+p['venue']) for p in papers]
@@ -78,7 +78,7 @@ def page(title,desc,body,path='',image='assets/profile.webp',detail=False,notfou
     script=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
     theme=(PUBLIC/'theme.js').read_text(encoding='utf-8')
     def digest(value): return base64.b64encode(hashlib.sha256(value.encode('utf-8')).digest()).decode('ascii')
-    policy=f"default-src 'none'; script-src 'self' 'sha256-{digest(theme)}' 'sha256-{digest(script)}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    policy=f"default-src 'none'; script-src 'self' 'sha256-{digest(theme)}' 'sha256-{digest(script)}'; style-src 'self'; img-src 'self' data: https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     return f'''<!doctype html><html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{e(policy)}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{'noindex' if notfound else 'index,follow'}">
@@ -90,15 +90,15 @@ def hero():
     src=asset(asset_manifest.get('profile')) or asset('profile.webp')
     photo=f'<img src="{src}" width="420" height="420" alt="Professional portrait of Md. Musfiqur Rahman" fetchpriority="high">' if src else '<div class="portrait-fallback">MR</div>'
     return f'''<section id="top" class="container hero" aria-labelledby="hero-title">
-<div class="hero-content"><p class="availability"><span class="available-dot"></span> Open to research & engineering opportunities</p>
-<p class="hero-kicker">Hi there <span aria-hidden="true">👋</span> I’m</p><h1 id="hero-title">Md. Musfiqur <span>Rahman</span></h1><p class="hero-role"><span aria-hidden="true">&gt;</span> AI/ML Research · Software Engineering</p>
-<p class="hero-intro">CSE undergraduate at AIUB. I enjoy dependable machine learning research and building practical software systems.</p><div class="actions"><a class="button primary" href="#projects">Explore my work {icon_svg("arrowRight",16)}</a><a class="button" href="#research">View research <span aria-hidden="true">→</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV {icon_svg("download",16)}</a></div>{socials()}</div>
+<div class="hero-content"><p class="availability"><span class="available-dot"></span> Open to AI/ML, research & engineering internships</p>
+<p class="hero-kicker">Hi there <span aria-hidden="true">👋</span> I’m</p><h1 id="hero-title">Md. Musfiqur <span>Rahman</span></h1><p class="hero-role"><span aria-hidden="true">&gt;</span> AI/ML Engineering · Research · Software Engineering</p>
+<p class="hero-intro">CSE undergraduate at AIUB. I build machine learning pipelines, investigate dependable AI, and develop secure software systems.</p><div class="actions"><a class="button primary" href="#projects">Explore my work {icon_svg("arrowRight",16)}</a><a class="button" href="#research">View research <span aria-hidden="true">→</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV {icon_svg("download",16)}</a></div>{socials()}</div>
 <div class="hero-visual"><div class="portrait-wrap">{photo}</div></div><a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span></a></section>'''
 def stats_strip():
     return f'''<section class="container stats-strip" aria-label="Academic and research highlights"><div class="stat-tile"><span class="stat-icon">{icon_svg("graduation",19)}</span><strong>3.93<span> / 4.00</span></strong><span>B.Sc. CGPA</span></div><div class="stat-tile"><span class="stat-icon">{icon_svg("flask",19)}</span><strong>{len(papers):02}</strong><span>Papers accepted &amp; presented</span></div><div class="stat-tile"><span class="stat-icon">{icon_svg("database",19)}</span><strong>{len(data['datasets']):02}</strong><span>Published dataset</span></div><div class="stat-tile"><span class="stat-icon">{icon_svg("trophy",19)}</span><strong>×3</strong><span>Dean’s List</span></div></section>'''
 def about():
-    return sec('about','01','About me','What I study, what I build and what I am curious about.',f'''<div class="two-col"><article class="panel"><h3>Research-minded. Engineering-focused.</h3><p>{e(profile['intro'])}</p><p>I am interested in research that connects clear questions, reproducible experimentation and practical outcomes. My recent work spans explainable classification, few-shot learning, Bangla language processing and secure web applications.</p><h3 class="sub-heading">Research interests</h3>{tags(data['researchInterests'])}</article>
-<article class="panel"><h3>At a glance</h3><div class="info-list"><div class="info-row"><strong>Education</strong><span>B.Sc. Computer Science & Engineering · AIUB</span></div><div class="info-row"><strong>CGPA</strong><span>3.93 / 4.00</span></div><div class="info-row"><strong>Focus</strong><span>Computational Theory</span></div><div class="info-row"><strong>Minor</strong><span>.NET</span></div><div class="info-row"><strong>Based in</strong><span>Dhaka, Bangladesh</span></div><div class="info-row"><strong>Looking for</strong><span>Research internships and software engineering opportunities</span></div></div></article></div>''')
+    return sec('about','01','About me','What I study, what I build and what I am curious about.',f'''<div class="two-col"><article class="panel"><h3>AI/ML engineering, research and software development</h3><p>{e(profile['intro'])}</p><p>I am interested in research that connects clear questions, reproducible experimentation and practical outcomes. My recent work spans explainable classification, few-shot learning, Bangla language processing and secure web applications.</p><h3 class="sub-heading">Research interests</h3>{tags(data['researchInterests'])}</article>
+<article class="panel"><h3>At a glance</h3><div class="info-list"><div class="info-row"><strong>Education</strong><span>B.Sc. Computer Science & Engineering · AIUB</span></div><div class="info-row"><strong>CGPA</strong><span>3.93 / 4.00</span></div><div class="info-row"><strong>Focus</strong><span>Computational Theory</span></div><div class="info-row"><strong>Minor</strong><span>.NET</span></div><div class="info-row"><strong>Based in</strong><span>Dhaka, Bangladesh</span></div><div class="info-row"><strong>Looking for</strong><span>AI/ML, research and software engineering internships</span></div></div></article></div>''')
 def card(p):
     items=project_assets(p['id']); gallery=len(items)
     if items:
@@ -128,7 +128,20 @@ def selected():
     html=tools+'<div class="project-grid">'+''.join(card(p) for p in projects)+'</div><div data-no-results hidden class="empty">No matching projects. Try another search or category.</div><div class="more-row"><button type="button" class="button" data-more hidden>Show more projects ↓</button> '+a(profile['github'],'More on GitHub','button')+'</div>'
     return sec('projects','02','Selected work','Personal tools, research implementations, team projects and development-stage ideas. Each project links to its technical details and available evidence.',html)
 def github():
-    return sec('github','03','Live on GitHub','The public profile is the source of the current repository and community counts.',f'''<div class="github-columns"><article class="panel" data-github-summary><div class="github-stats"><div class="metric"><strong data-stat="public_repos">—</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status role="status">GitHub public metrics load as you approach this section; live profile below.</p><button type="button" class="button small" data-github-retry hidden>Retry GitHub metrics</button></article><article class="panel github-profile"><h3>@Musfiq53062</h3><p>Explore the current contribution history and code repositories directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button')}</article></div>''')
+    showcase=data['githubShowcase']
+    by_id={p['id']:p for p in projects}
+    pin_cards=[]
+    for id in showcase['pinnedProjectIds']:
+        p=by_id[id]
+        repo=next(l['url'] for l in p['links'] if l['label']=='View code')
+        name=repo.rsplit('/',1)[-1]
+        badge='Ongoing · planning' if p['category']=='planned' else ('AI/ML research' if p['category']=='ml' else 'Implemented software')
+        pin_cards.append(f"""<article class="github-pin" data-pinned-project="{e(id)}"><div class="meta"><span class="status">{e(badge)}</span></div><h4>{a(repo,name)}</h4><p>{e(p['summary'])}</p><div class="github-pin-bottom"><a href="{BASE}projects/{e(id)}/">Project details →</a><span>{e(p['stack'][0])}</span></div></article>""")
+    snapshot=showcase['snapshot']
+    body=f"""<div class="github-columns"><article class="panel" data-github-summary><h3>Public repository activity</h3><div class="github-stats"><div class="metric"><strong data-stat="public_repos">{e(snapshot['public_repos'])}</strong><span>Public repositories</span></div><div class="metric"><strong data-stat="followers">—</strong><span>Followers</span></div><div class="metric"><strong data-stat="following">—</strong><span>Following</span></div></div><p class="subtle" data-github-status role="status">Repository count verified on {e(snapshot['checked'])}. Live public metrics load as you approach this section.</p><button type="button" class="button small" data-github-retry hidden>Retry GitHub metrics</button></article><article class="panel github-profile"><p class="eyebrow">{icon_svg('github',18)} GitHub profile</p><h3>@Musfiq53062</h3><p>AI/ML Engineering · Research · Software Engineering</p><p class="subtle">See the latest source code, contributions and pinned work directly on GitHub.</p>{a(profile['github'],'View GitHub profile','button primary')}</article></div>
+    <article class="panel github-telemetry"><div class="github-telemetry-head"><div><h3>Contribution telemetry</h3><p class="subtle">Public contribution history, activity and streaks, using the same automatically refreshed chart as my GitHub profile.</p></div>{a(profile['github'],'View full activity','button small')}</div><figure><div class="github-chart-scroll" tabindex="0" role="region" aria-label="Contribution chart, scroll horizontally on small screens"><img data-github-telemetry data-live-src="{e(showcase['telemetryUrl'])}" src="{BASE}assets/github-telemetry.svg" alt="Public contribution heatmap and activity totals; reporting period is shown in the chart. See GitHub profile for full details." width="1100" height="400" loading="lazy" decoding="async"></div><figcaption class="subtle" data-github-chart-status>Saved public chart. The latest verified chart is fetched when available; its reporting dates appear above.</figcaption></figure></article>
+    <div class="github-pin-heading"><div><h3>Pinned repositories</h3><p class="subtle">Three completed projects and three ongoing AI engineering concepts, in the same order as my GitHub profile.</p></div>{a(profile['github'],'All repositories','button small')}</div><div class="github-pin-grid">{''.join(pin_cards)}</div>"""
+    return sec('github','03','Live on GitHub','Explore my public contribution history and the projects I feature on GitHub.',body)
 def paper_card(p):
     venue_short='IEEE i-COSTE 2026' if 'i-COSTE' in p['venue'] else 'ICCIT 2026' if 'ICCIT' in p['venue'] else p['venue']
     url=BASE+'research/'+p['id']+'/'
@@ -152,7 +165,7 @@ def experience():
 def awards():
     return sec('awards','09','Awards & recognition','Academic milestones, research posters and certifications.', '<div class="awards-grid">'+''.join(f'<article class="panel"><h3>{e(x["title"])}</h3>{paras(x["summary"])}{links(x.get("links"))}</article>' for x in data['awards'])+'</div>')
 def contact():
-    return sec('contact','10','Let’s connect','Available for research collaboration, internships and entry-level opportunities.',f'''<div class="contact-panel"><p class="eyebrow">Get in touch</p><h3>Have a research question or project in mind?</h3><p>I welcome discussions about trustworthy AI, applied machine learning and practical software engineering.</p><div class="actions"><a class="button primary" href="mailto:{e(profile['email'])}">Email me <span aria-hidden="true">↗</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV ↓</a></div><p class="contact-email"><a href="mailto:{e(profile['email'])}">{e(profile['email'])}</a></p>{socials()}</div>''')
+    return sec('contact','10','Let’s connect','Available for AI/ML, research and software engineering internships and entry-level opportunities.',f'''<div class="contact-panel"><p class="eyebrow">Get in touch</p><h3>Have a research question or project in mind?</h3><p>I welcome discussions about trustworthy AI, applied machine learning and practical software engineering.</p><div class="actions"><a class="button primary" href="mailto:{e(profile['email'])}">Email me <span aria-hidden="true">↗</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV ↓</a></div><p class="contact-email"><a href="mailto:{e(profile['email'])}">{e(profile['email'])}</a></p>{socials()}</div>''')
 def detail(p):
     items=project_assets(p['id'])
     if items:
@@ -193,6 +206,14 @@ def dataset_detail(d):
         cite=f'<article class="panel"><h2>Citation and attribution</h2><p>{e("; ".join(citation["authors"]))} ({citation["year"]}). {e(citation["title"])}. {e(citation["publisher"])}, Version {citation["version"]}.</p><p><a href="https://doi.org/{e(citation["doi"])}">DOI: {e(citation["doi"])}</a></p><div class="citation-block"><pre><code>{e(bib)}</code></pre></div><p><a class="button" href="{BASE}datasets/{e(d["id"])}/citation.bib" download>Download BibTeX ↓</a></p></article>'
     return f'''<article class="detail container"><a class="back-link" href="{BASE}#datasets">← Back to datasets</a><header class="detail-header"><p class="eyebrow">Dataset record</p><h1 class="detail-title">{e(d["title"])}</h1><div class="meta"><span class="status">{e(d["status"])}</span></div><p class="detail-lead">{e(d["summary"])}</p>{links(d.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Dataset overview and provenance</h2>{paras(d["summary"])}<h2 class="sub-heading">Dataset dimensions</h2><p>{e(d["stats"])}</p></article>{cite}</div><aside class="detail-aside"><article class="panel"><h2>Dataset record</h2><p>{e(d["status"])}</p><p>License: {e(d.get("license","Not established"))}</p>{links(d.get("links"))}</article>{related_project(d)}</aside></div></article>'''
 def validate_content():
+    showcase=data['githubShowcase']
+    pinned=showcase['pinnedProjectIds']
+    assert len(pinned)==6 and len(set(pinned))==6,'Invalid pin list'
+    for id in pinned:
+        project=next((p for p in projects if p['id']==id),None)
+        assert project and any(l.get('label')=='View code' and l.get('url','').startswith('https://github.com/Musfiq53062/') for l in project['links']),'Missing pin source'
+    assert showcase['telemetryUrl']=='https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg'
+    assert isinstance(showcase['snapshot']['public_repos'],int) and showcase['snapshot']['public_repos']>=0
     for key in ("github","linkedin","orcid"):
         assert safe_url(profile[key]), f"Invalid profile URL: {key}"
     assert re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",profile["email"]), "Invalid contact email"
@@ -223,7 +244,7 @@ def build():
     if OUT.exists():shutil.rmtree(OUT)
     shutil.copytree(PUBLIC,OUT)
     main=hero()+stats_strip()+about()+selected()+github()+research()+datasets()+education()+skills()+experience()+awards()+contact()
-    (OUT/'index.html').write_text(page('Md. Musfiqur Rahman | AI/ML Research & Software Engineering','Academic and engineering portfolio of Md. Musfiqur Rahman, AIUB CSE undergraduate. Explore projects, research papers, datasets and technical skills.',main),encoding='utf-8')
+    (OUT/'index.html').write_text(page('Md. Musfiqur Rahman | AI/ML Engineering, Research & Software Engineering','Academic and engineering portfolio of Md. Musfiqur Rahman, AIUB CSE undergraduate. Explore projects, research papers, datasets and technical skills.',main),encoding='utf-8')
     for p in projects:
         path=OUT/'projects'/p['id']
         path.mkdir(parents=True)

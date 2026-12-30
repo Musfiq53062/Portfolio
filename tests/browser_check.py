@@ -51,6 +51,9 @@ with sync_playwright() as pw:
         metric_requests.append(r.request.url)
         r.fulfill(status=200,content_type='application/json',body='{"public_repos":12,"followers":4,"following":5}')
     context.route('https://api.github.com/users/Musfiq53062',mock_metrics)
+    chart_uri='https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg'
+    chart_body=(root/'public/assets/github-telemetry.svg').read_text()
+    context.route(chart_uri,lambda r:r.fulfill(status=200,content_type='image/svg+xml',body=chart_body))
     p=context.new_page();p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto(url,wait_until='networkidle')
     assert p.locator('h1').inner_text().replace('\n',' ')=='Md. Musfiqur Rahman'
@@ -81,6 +84,10 @@ with sync_playwright() as pw:
 
     p.locator('#github').scroll_into_view_if_needed()
     expect(p.locator('[data-stat=public_repos]')).to_have_text('12',timeout=20000)
+    expect(p.locator('[data-github-chart-status]')).to_contain_text('Latest chart',timeout=20000)
+    assert p.locator('[data-pinned-project]').count()==6
+    assert p.locator('[data-pinned-project]').evaluate_all('(xs)=>xs.map(x=>x.dataset.pinnedProject)')==['regional-load-shedding','pawsight','lifeos','visionguard','predictiq','cognify']
+    assert p.locator('[data-github-telemetry]').evaluate('(i)=>i.complete && i.naturalWidth>0')
     p.goto(url+'#projects',wait_until='networkidle')
     assert p.locator('[data-project]:visible').count()==6
     p.locator('[data-filter="ml"]').click();assert p.locator('[data-project][data-category="ml"]:visible').count()==4
@@ -91,7 +98,8 @@ with sync_playwright() as pw:
     p.reload(wait_until='networkidle');assert p.locator('html').get_attribute('data-theme')=='dark'
     p.locator('[data-theme-toggle]').click()
     p.goto(url+'#projects',wait_until='networkidle')
-    p.locator('[data-project]:visible').first.locator('h3 a').click();assert '/projects/lifeos/' in p.url
+    assert p.locator('[data-project]:visible').first.locator('h3 a').get_attribute('href').endswith('/regional-load-shedding/')
+    p.locator('[data-project]:visible h3 a[href$="/lifeos/"]').click();assert '/projects/lifeos/' in p.url
     p.reload(wait_until='networkidle');assert 'LifeOS' in p.locator('h1').inner_text()
     p.locator('[data-gallery-item]').first.click();assert p.locator('#gallery-dialog').is_visible()
     p.keyboard.press('Escape');assert not p.locator('#gallery-dialog').is_visible()
@@ -134,12 +142,20 @@ with sync_playwright() as pw:
     assert not errors,errors
     # Verify the failure fallback independently.
     context.unroute('https://api.github.com/users/Musfiq53062')
+    context.unroute(chart_uri)
+    context.route(chart_uri,lambda r:r.abort())
     context.route('https://api.github.com/users/Musfiq53062',lambda r:r.fulfill(status=403,content_type='application/json',body='{}'))
     p.goto(url,wait_until='networkidle');p.locator('#github').scroll_into_view_if_needed();expect(p.locator("[data-github-status]")).to_contain_text("unavailable",timeout=20000)
     assert p.locator('[data-github-retry]').is_visible()
+    expect(p.locator('[data-github-chart-status]')).to_contain_text('Live chart unavailable',timeout=20000)
+    assert p.locator('[data-stat=public_repos]').inner_text()=='16'
+    assert p.locator('[data-github-telemetry]').evaluate('(i)=>i.complete && i.naturalWidth>0')
+    context.unroute(chart_uri)
+    context.route(chart_uri,lambda r:r.fulfill(status=200,content_type='image/svg+xml',body=chart_body))
     context.unroute('https://api.github.com/users/Musfiq53062')
     context.route('https://api.github.com/users/Musfiq53062',mock_metrics)
     p.locator('[data-github-retry]').click();expect(p.locator("[data-stat=public_repos]")).to_have_text("12",timeout=20000)
+    expect(p.locator('[data-github-chart-status]')).to_contain_text('Latest chart',timeout=20000)
     plain=b.new_context(java_script_enabled=False,viewport={'width':940,'height':900})
     nojs=plain.new_page();nojs.goto(url);assert nojs.locator('[data-menu]').is_visible();assert nojs.locator('[data-project]:visible').count()==16
     nojs.locator('[data-menu] a[href=\"#research\"]').click();assert nojs.url.endswith('#research')

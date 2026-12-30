@@ -125,9 +125,21 @@
     const status=q('[data-github-status]', stats);
     const retry=q('[data-github-retry]',stats);
     let requested=false, observer;
+    const chart=q('[data-github-telemetry]');
+    const chartStatus=q('[data-github-chart-status]');
+    let chartRequested=false;
+    function refreshChart(){
+      if(!chart||chartRequested)return;
+      chartRequested=true;
+      const candidate=new Image();
+      candidate.referrerPolicy='no-referrer';
+      candidate.onload=()=>{chart.src=chart.dataset.liveSrc;if(chartStatus)chartStatus.textContent='Latest chart from my GitHub profile · automatically refreshed every six hours; reporting dates appear in the chart.';};
+      candidate.onerror=()=>{if(chartStatus)chartStatus.textContent='Live chart unavailable; showing the last verified saved chart.';chartRequested=false;};
+      candidate.src=chart.dataset.liveSrc;
+    }
     async function requestMetrics(){
       if(requested)return;
-      requested=true;observer?.disconnect();if(retry)retry.hidden=true;
+      requested=true;observer?.disconnect();if(retry)retry.hidden=true;refreshChart();
       if(status)status.textContent='Loading GitHub public metrics…';
       const controller=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),8000);
@@ -139,7 +151,7 @@
         for(const key of keys){const field=q(`[data-stat="${key}"]`,stats);if(field)field.textContent=String(d[key]);}
         if(status)status.textContent='Source: GitHub public API · fetched just now';
       }catch{
-        if(status)status.textContent='GitHub metrics currently unavailable. Visit the live profile for current numbers.';
+        if(status)status.textContent='GitHub metrics currently unavailable. Showing the last verified figures where available; visit the profile for current numbers.';
         requested=false;if(retry)retry.hidden=false;
       }finally{clearTimeout(timeout);}
     }

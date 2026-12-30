@@ -167,6 +167,34 @@
         "alt": "Negative-slope line comparison from compiled C++ DDA and midpoint output with computed pixel counts",
         "caption": "Actual plotted C++ rasterizer output for a negative-slope segment, including differing half-pixel decisions. Not a screenshot."
       }
+    ],
+    "nature-scene": [
+      {
+        "src": "nature-scene-day.webp",
+        "alt": "Original native OpenGL landscape in daytime",
+        "caption": "Actual original desktop executable render: clear weather at noon.",
+        "originalWidth": 1280,
+        "thumbnails": [
+          {
+            "src": "nature-scene-day-480.webp",
+            "width": 480
+          },
+          {
+            "src": "nature-scene-day-768.webp",
+            "width": 768
+          }
+        ]
+      },
+      {
+        "src": "nature-scene-night.webp",
+        "alt": "Original native OpenGL landscape at night",
+        "caption": "Actual original desktop executable render at night."
+      },
+      {
+        "src": "nature-scene-snow.webp",
+        "alt": "Original native OpenGL landscape with snowfall",
+        "caption": "Actual original desktop executable render: snow weather."
+      }
     ]
   }
 }

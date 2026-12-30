@@ -489,37 +489,49 @@
       "links": []
     },
     {
-      "id": "bangla-long-context-qa",
-      "title": "Bangla Long-Context Question Answering",
-      "category": "ml",
-      "status": "Team coursework and research",
+      "id": "nature-scene",
+      "title": "3D Nature Scene — Dynamic Weather & Day–Night Cycle",
+      "category": "software",
+      "status": "Implemented group coursework · original-source WebAssembly demo",
       "year": 2026,
-      "summary": "A controlled investigation of answer extraction as evidence moves through long Bangla contexts.",
+      "summary": "Interactive C++/OpenGL environment with native terrain, forest, water, six weather presets and dynamic lighting. The browser port is compiled directly from the original source.",
       "stack": [
-        "Python",
-        "BanglaBERT",
-        "XLM-R",
-        "Transformers",
-        "Extractive QA",
-        "Exact Match",
-        "F1"
+        "C++17",
+        "OpenGL 3.3 Core",
+        "GLSL",
+        "GLFW",
+        "GLEW",
+        "GLM",
+        "CMake",
+        "Emscripten",
+        "WebAssembly",
+        "WebGL 2"
       ],
       "features": [
-        "Controlled evidence-position variants",
-        "Prefix truncation and sliding-window approaches",
-        "Extractive question answering",
-        "Exact Match and token-level F1 evaluation"
+        "Original terrain and forest geometry, water shaders, lighting and particle effects",
+        "Six weather presets, camera controls, day–night cycle and optional aircraft, birds, grass, aurora and balloons",
+        "CMake native build and original-source WebAssembly browser port",
+        "18 genuine native desktop captures for browsers without WebGL 2; no substitute scene"
       ],
-      "overview": "Team research extends structured Bangla QA evaluation by changing evidence position while keeping the relevant passage and distractors controlled.",
-      "problem": "Long-context language models can lose evidence or exhibit position-dependent performance.",
-      "objectives": "Measure sensitivity to evidence placement and distinguish truncation effects from remaining aggregation sensitivity.",
-      "solution": "Compare extractive models with different context-handling strategies using controlled positions.",
-      "architecture": "Bangla QA samples → controlled contexts → model input processing → answer extraction → EM/F1 evaluation.",
-      "implementation": "Evaluated five evidence positions and compared prefix truncation with sliding-window aggregation using BanglaBERT and XLM-R.",
-      "contribution": "Team academic research and controlled evaluation.",
-      "evaluation": "Research/coursework outcome; no publication or deployed LLM claim.",
-      "future": "Extend robust evaluation and independently verify position-related findings.",
-      "links": []
+      "overview": "AIUB Computer Graphics Group 05 coursework, May 2026. The live browser viewer is generated from the original C++ source, preserving the actual scene layout and native functionality with WebGL-compatible build adjustments.",
+      "problem": "Real-time computer graphics requires geometry construction, lighting, environmental effects and user-controlled scene rendering to operate together.",
+      "objectives": "Demonstrate shader programming, procedural geometry, transformation matrices, particle effects and interactive camera control.",
+      "solution": "Compile a temporary browser-compatible translation directly from the existing C++ file through Emscripten. Preserve original scene geometry, shaders and native build instead of independently modeling a different landscape.",
+      "architecture": "Native C++/GLFW/GLEW/GLM uses GLSL shaders and VAOs/VBOs; a generated OpenGL ES/WebGL 2 compatibility build runs in WebAssembly. A separate native-capture gallery is used only when WebGL 2 is unavailable.",
+      "implementation": "The native project files remain unchanged by the browser port. Emscripten adapts the event loop and desktop shader headers; the viewer exposes original native state controls. GitHub Actions builds the native executable, generates capture assets, tests the WebAssembly viewer and deploys GitHub Pages.",
+      "contribution": "Contributing team member of AIUB Computer Graphics Group 05. The repository is maintained as an authorized group project; no sole authorship claim.",
+      "evaluation": "Native C++ build, six weather-mode WebAssembly render checks, 18 desktop capture combinations, deployment and production WASM asset verification passed. Rendering driver differences may affect exact pixels; no meteorological accuracy or performance benchmark is claimed.",
+      "future": "Improve browser responsiveness and portability without altering the original scene or source.",
+      "links": [
+        {
+          "label": "View source",
+          "url": "https://github.com/Musfiq53062/3D-Nature-Scene"
+        },
+        {
+          "label": "Live browser demo",
+          "url": "https://musfiq53062.github.io/3D-Nature-Scene/"
+        }
+      ]
     },
     {
       "id": "opengl-rasterization",
@@ -968,20 +980,7 @@
       "summary": "Certificate listed in applicant's professional portfolio; March 2025."
     }
   ],
-  "ongoing": [
-    {
-      "title": "Adaptive Multi-View Industrial Inspection",
-      "summary": "Ongoing research into resource-aware visual inspection and dependable evaluation; confirmatory results pending."
-    },
-    {
-      "title": "Evidence-Guided Medical Visual Question Answering",
-      "summary": "Ongoing research direction on model reliability in medical vision-language question answering; no clinical or final experimental results claimed."
-    },
-    {
-      "title": "Histology-Based Gene Expression Prediction",
-      "summary": "Ongoing exploratory research direction in spatial biomedical machine learning."
-    }
-  ],
+  "ongoing": [],
   "githubShowcase": {
     "pinnedProjectIds": [
       "regional-load-shedding",
@@ -992,7 +991,7 @@
       "cognify"
     ],
     "snapshot": {
-      "public_repos": 18,
+      "public_repos": 19,
       "checked": "2026-12-30"
     },
     "telemetryUrl": "https://raw.githubusercontent.com/Musfiq53062/Musfiq53062/main/assets/telemetry.svg"

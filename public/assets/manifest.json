@@ -137,6 +137,29 @@
         ],
         "originalWidth": 1100
       }
+    ],
+    "car-rental": [
+      {
+        "src": "car-rental-catalogue.webp",
+        "alt": "Java Swing vehicle catalogue showing synthetic rental cars and example prices",
+        "caption": "Actual rendered Java Swing catalogue, using synthetic example vehicles and prices.",
+        "thumbnails": [
+          {
+            "src": "car-rental-catalogue-480.webp",
+            "width": 480
+          },
+          {
+            "src": "car-rental-catalogue-768.webp",
+            "width": 768
+          }
+        ],
+        "originalWidth": 1040
+      },
+      {
+        "src": "car-rental-details.webp",
+        "alt": "Java Swing vehicle details and simulated booking form",
+        "caption": "Actual Java Swing vehicle details and mock checkout, not real customer information."
+      }
     ]
   }
 }

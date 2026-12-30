@@ -218,6 +218,51 @@
       ]
     },
     {
+      "id": "car-rental",
+      "title": "Car Rental Management System",
+      "category": "software",
+      "status": "Implemented desktop application · live browser companion",
+      "year": 2026,
+      "summary": "An independently rebuilt Java Swing car rental application with secure local account storage, date-based availability, reservation management and a separate interactive web simulation.",
+      "stack": [
+        "Java 21",
+        "Swing",
+        "OOP",
+        "PBKDF2",
+        "Local file persistence",
+        "JavaScript",
+        "HTML/CSS",
+        "GitHub Actions"
+      ],
+      "features": [
+        "Validated registration and sign-in with salted PBKDF2-HMAC-SHA256 password hashes",
+        "Six-vehicle catalogue, rental date validation and precise BDT quotes",
+        "Per-vehicle booking overlap prevention, personal reservation history and cancellation",
+        "Local file persistence with validated reload and single-instance locking",
+        "Separate browser simulation of catalogue, quote, booking and cancellation; no real customer or payment data",
+        "Automated Java regression tests and browser-flow checks"
+      ],
+      "overview": "A standalone desktop portfolio edition with an interactive companion website for demonstrating the reservation workflow without installing Java.",
+      "problem": "Rental-booking workflows need consistent pricing and availability rules, especially when date ranges overlap.",
+      "objectives": "Demonstrate object-oriented application architecture, input validation, account-scoped data and reliable reservation behavior.",
+      "solution": "The Java application separates Swing presentation, authentication, rental rules and file-backed persistence. The browser companion mirrors the catalogue and reservation rules without requiring a Java backend.",
+      "architecture": "Swing UI → domain models and services → validated local snapshot storage. A separate static HTML/CSS/JavaScript application stores synthetic demo reservations in the visitor’s browser.",
+      "implementation": "Java 21 implementation with LocalDate, BigDecimal, salted password hashing, ownership checks, booking conflicts, cancellation and local persistence. Browser version supports search, category filtering, booking and reset.",
+      "contribution": "Independently rebuilt portfolio edition developed from the car rental coursework concept.",
+      "evaluation": "33 Java regression checks and 20 web-domain regression checks passed in the project release; browser checks covered desktop/mobile, booking, cancellation, persistence and overlap handling. The browser companion is live on GitHub Pages.",
+      "future": "A production rental service would require a server database, multi-user availability controls, payment integration and a separate security review.",
+      "links": [
+        {
+          "label": "View code",
+          "url": "https://github.com/Musfiq53062/Car-Rental-management"
+        },
+        {
+          "label": "Live browser demo",
+          "url": "https://musfiq53062.github.io/Car-Rental-management/"
+        }
+      ]
+    },
+    {
       "id": "pharmacy",
       "title": "Pharmacy Management System",
       "category": "software",

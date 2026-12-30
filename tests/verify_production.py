@@ -45,4 +45,4 @@ assert expected('documents/Md-Musfiqur-Rahman-CV.pdf',fetch('documents/Md-Musfiq
 assert expected('sitemap.xml',fetch('sitemap.xml')).startswith(b'<?xml')
 for path in ('site.css','site.js','robots.txt','favicon.svg'):
     expected(path,fetch(path))
-print('Production exact-build SHA-256 and HTTP verified: homepage, 20 detail pages, 1 dataset citation, CV PDF and sitemap.')
+print(f"Production exact-build SHA-256 and HTTP verified: homepage, {sum(len(data[group]) for group in ('projects','papers','datasets'))} detail pages, dataset citations, CV PDF and sitemap.")

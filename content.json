@@ -988,7 +988,12 @@
     },
     {
       "title": "AIUB IRPC 2026 Grand Finale — Top 30",
-      "summary": "PawSight team selected among 30 of 156 submissions."
+      "summary": "PawSight team selected among 30 of 156 submissions.",
+      "certificate": {
+        "src": "certificates/aiub-irpc-2026.jpg",
+        "alt": "AIUB Interdisciplinary Research Poster Competition 2026 Certificate of Participation",
+        "caption": "AIUB Research and Development Club · 26 November 2026 · Certificate of Participation · Full certificate"
+      }
     },
     {
       "title": "BUET NSysS 2026 — Poster accepted",

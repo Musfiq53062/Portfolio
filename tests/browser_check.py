@@ -111,8 +111,9 @@ with sync_playwright() as pw:
                         ('.hero a[href="#projects"]','#projects h2'),('.nav-links a[href="#awards"]','#awards h2')]:
         p.locator(link).click()
         expect(p.locator(target)).to_be_in_viewport(ratio=0.95)
-    tiles=p.locator('.cert-tile')
-    expect(tiles).to_have_count(6)
+    tiles=p.locator('#awards-grid [data-gallery-item]')
+    expect(tiles).to_have_count(10)
+    expect(p.locator('#awards-grid .credential-card')).to_have_count(12)
     tiles.first.click()
     expect(p.locator('#gallery-dialog')).to_be_visible()
     p.keyboard.press('ArrowRight')
@@ -131,7 +132,7 @@ with sync_playwright() as pw:
             column_count='el=>getComputedStyle(el).gridTemplateColumns.split(" ").length'
             assert grid.evaluate(column_count)==columns,(width,grid_id)
             if width in (390,1440):
-                for n in (columns-1,columns):
+                for n in ((3,4) if grid_id=='awards' and width>=1200 else (columns-1,columns)):
                     p.locator(f'#{grid_id} [data-cols="{n}"]').click()
                     assert grid.evaluate(column_count)==n,(width,grid_id,n)
                 assert_no_horizontal_overflow(p,f'{grid_id} after column changes')

@@ -49,6 +49,10 @@ def certificate_preview(record):
     src=certificate_url(cert)
     if not src:return ''
     return f'<figure class="certificate-preview"><a href="{src}" target="_blank" rel="noopener noreferrer" aria-label="Open larger: {e(cert["alt"])}"><img src="{src}" alt="{e(cert["alt"])}" loading="lazy" decoding="async"><span>View certificate ↗</span></a><figcaption>{e(cert["caption"])}</figcaption></figure>'
+def certificate_id(cert):
+    return 'credential-'+Path(cert['src']).stem
+def certificate_reference(cert):
+    return f'<a class="cert-link" href="#{certificate_id(cert)}">{e(cert.get("label","Certificate"))}</a>' if certificate_url(cert) else ''
 def certificate_link(cert, tile=False):
     src=certificate_url(cert)
     if not src:return ''
@@ -81,7 +85,7 @@ def sec(id,title,desc,content,grid=False):
     first,last=title.rsplit(" ",1) if " " in title else ("",title)
     switch=''
     if grid:
-        buttons=''.join(f'<button type="button" data-cols="{n}" aria-label="{n} per row" aria-controls="{id}-grid">{n}</button>' for n in (1,2,3))
+        buttons=''.join(f'<button type="button" data-cols="{n}" aria-label="{n} per row" aria-controls="{id}-grid">{n}</button>' for n in ((1,2,3,4) if id=='awards' else (1,2,3)))
         switch=f'<div class="grid-switch" role="group" aria-label="{e(title)} per row" hidden>{buttons}</div>'
     subtitle=f'<p>{e(desc)}</p>' if desc else ''
     return f'''<section class="section" id="{id}"><div class="container"><header class="section-head">
@@ -201,7 +205,7 @@ def paper_card(p):
     url=BASE+'research/'+p['id']+'/'
     return f'''<article class="paper"><div class="paper-venue"><span class="paper-venue-icon">{icon_svg("flask",16)}</span>{e(venue_short)}</div>
     <div class="meta"><span class="status">{e(p['role'])}</span></div><h3><a href="{url}">{e(p['title'])}</a></h3>
-    <div class="card-links"><a href="{url}">Research details →</a>{certificate_link(p.get('certificate',{}))}</div>
+    <div class="card-links"><a href="{url}">Research details →</a>{certificate_reference(p.get('certificate',{}))}</div>
     {links(p.get('links'))}</article>'''
 def research():
     owned=sum(d['status'].lower().startswith('published') for d in data['datasets'])
@@ -214,7 +218,7 @@ def datasets():
 def education():
     cards=[]
     for x in data['education']:
-        evidence=''.join(certificate_link(c) for c in x.get('certificates',[]))
+        evidence=''.join(certificate_reference(c) for c in x.get('certificates',[]))
         cards.append(f'''<article class="panel"><div class="record-meta"><span>{e(x['period'])}</span><strong>{e(x['result'])}</strong></div>
         <h3>{e(x['title'])}</h3><p>{e(x['degree'])}</p><p class="subtle">{e(x.get('details'))}</p>
         <div class="card-links">{evidence}</div></article>''')
@@ -229,12 +233,32 @@ def awards():
     docs=[p['certificate'] for p in papers if p.get('certificate')]
     docs.extend(c for x in data['education'] for c in x.get('certificates',[]))
     docs.extend(x['certificate'] for x in data['awards'] if x.get('certificate'))
-    tiles=''.join(certificate_link(c,tile=True) for c in docs if c.get('highlight'))
-    awards=''.join(f'''<article class="panel"><h3>{e(x["title"])}</h3>{paras(x["summary"])}
-    {links(x.get("links"))}{certificate_link(x.get("certificate",{}))}</article>''' for x in data['awards'])
-    body=f'''<div id="awards-grid" class="certificate-grid">{tiles}</div>
-    <details class="more-records"><summary>All awards and participation records</summary><div class="record-grid">{awards}</div></details>'''
-    return sec('awards','Certificates & honors','',body,grid=True)+gallery_viewer('Certificate viewer')
+    by_src={Path(c['src']).stem:c for c in docs}
+    award_by_src={Path(x['certificate']['src']).stem:x for x in data['awards'] if x.get('certificate')}
+    # One card per unique credential, merging the Dean's recognition and its available scan.
+    order=['aiub-deans-list-2025','icoste-2026-presentation','iccit-2026-paper-1610',
+           'iccit-2026-paper-2253','aiub-irpc-2026','aiub-sustainable-futures-2026',
+           'buet-nsyss','adsc-responsible-ai-2026','hackerrank-sql',
+           'hsc-certificate-2021','ssc-certificate-2019','ssc-transcript-2019']
+    records={'buet-nsyss':next(x for x in data['awards'] if x['title'].startswith('BUET NSysS')),
+             'hackerrank-sql':next(x for x in data['awards'] if x['title'].startswith('HackerRank'))}
+    # Catch future certificate additions instead of silently dropping them.
+    order.extend(key for key in by_src if key not in order)
+    assert len(by_src)==len(docs), 'Duplicate certificate source'
+    cards=[]
+    for key in order:
+        if key in by_src:
+            c=by_src[key]
+            additional=links(award_by_src.get(key,{}).get('links'),'cert-support')
+            cards.append(f'<article class="credential-card" id="{certificate_id(c)}">{certificate_link(c,tile=True)}{additional}</article>')
+        else:
+            record=records[key]
+            info=record['highlight']
+            cards.append(f"""<article class="credential-card" id="credential-{key}"><div class="cert-tile cert-record">
+            <div class="cert-image"><span class="record-symbol">{icon_svg('trophy',30)}<span>Recognition record</span></span></div>
+            <div class="cert-info"><span class="cert-meta"><b>{e(info['issuer'])}</b><span>{e(info['year'])}</span></span>
+            <strong>{e(info['title'])}</strong><span>{e(info['subtitle'])}</span></div></div>{links(record.get('links'),'cert-support')}</article>""")
+    return sec('awards','Certificates & honors','',f'<div id="awards-grid" class="certificate-grid">{"".join(cards)}</div>',grid=True)+gallery_viewer('Certificate viewer')
 def contact():
     return sec('contact','Let’s connect','Available for AI/ML, research and software engineering internships and entry-level opportunities.',f'''<div class="contact-panel"><h3>Have a research question or project in mind?</h3><p>I welcome discussions about trustworthy AI, applied machine learning and practical software engineering.</p><div class="actions"><a class="button primary" href="mailto:{e(profile['email'])}">Email me <span aria-hidden="true">↗</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV ↓</a></div><p class="contact-email"><a href="mailto:{e(profile['email'])}">{e(profile['email'])}</a></p>{socials()}</div>''')
 def detail(p):

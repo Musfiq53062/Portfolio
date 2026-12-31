@@ -195,24 +195,25 @@ test('Search Console verification file survives the build verbatim',()=>{
  assert.equal(readFileSync(join(output,file),'utf8'),'google-site-verification: google2ecfd725b187fad7.html');
 });
 
-test('six certificate tiles use local thumbnails and retain all ten full document links',()=>{
- const section=home.split('id="awards-grid"')[1].split('</div>')[0];
+test('one ordered credential grid contains all ten scans and two recognition records without duplicates',()=>{
+ const section=home.split('id="awards-grid"')[1].split('</section>')[0];
  const docs=[...content.papers.map(p=>p.certificate),...content.education.flatMap(x=>x.certificates),
              ...content.awards.map(x=>x.certificate)].filter(Boolean);
- const highlights=docs.filter(c=>c.highlight);
  assert.equal(docs.length,10);
- assert.equal(highlights.length,6);
- assert.equal((section.match(/class="cert-tile"/g)||[]).length,6);
+ const order=['aiub-deans-list-2025','icoste-2026-presentation','iccit-2026-paper-1610','iccit-2026-paper-2253',
+              'aiub-irpc-2026','aiub-sustainable-futures-2026','buet-nsyss','adsc-responsible-ai-2026',
+              'hackerrank-sql','hsc-certificate-2021','ssc-certificate-2019','ssc-transcript-2019'];
+ assert.deepEqual([...section.matchAll(/id="credential-([^"]+)"/g)].map(m=>m[1]),order);
+ assert.equal((section.match(/data-gallery-item/g)||[]).length,10);
  assert.equal((home.match(/id="gallery-dialog"/g)||[]).length,1);
+ assert.doesNotMatch(section,/All awards and participation records/);
  assert.doesNotMatch(home,/<img[^>]+src="[^"]*certificates\/[^"]+\.jpg/);
  for(const c of docs){
    const file='/Portfolio/assets/'+c.src;
    const href=file+(c.revision?'?v='+c.revision:'');
-   assert.ok(home.includes('href="'+href+'"'),href);
-   if(c.highlight){
-     assert.ok(section.includes('href="'+href+'"'));
-     assert.ok(section.includes('src="'+file.replace(/\.jpg$/,'-thumb.webp')+'"'));
-   }
+   assert.equal(home.split('href="'+href+'"').length-1,1,href);
+   assert.ok(section.includes('href="'+href+'"'));
+   assert.ok(section.includes('src="'+file.replace(/\.jpg$/,'-thumb.webp')+'"'));
  }
 });
 
@@ -226,6 +227,6 @@ test('initial project grid has six illustrated cards and keeps every project sea
    assert.match(cards[i],/<img /);
  }
  for(const id of ['projects','awards']){
-   assert.equal((home.match(new RegExp('aria-controls="'+id+'-grid"','g'))||[]).length,3);
+   assert.equal((home.match(new RegExp('aria-controls="'+id+'-grid"','g'))||[]).length,id==='awards'?4:3);
  }
 });

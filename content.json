@@ -912,10 +912,10 @@
       "certificates": [
         {
           "highlight": {
-            "title": "Dean’s List Honors",
+            "title": "Five-time Dean’s List Award",
             "issuer": "AIUB",
             "year": "2025",
-            "subtitle": "Fall 2024–25 · GPA 3.96"
+            "subtitle": "Academic excellence · Fall 2024–25 certificate"
           },
           "label": "Dean’s List",
           "src": "certificates/aiub-deans-list-2025.jpg",
@@ -936,7 +936,13 @@
           "src": "certificates/hsc-certificate-2021.jpg",
           "alt": "Higher Secondary Certificate 2021, Dhaka Education Board",
           "caption": "Higher Secondary Certificate · Dhaka Board · 2021 · Public copy — sensitive personal information redacted",
-          "revision": "privacy-grey-20261231"
+          "revision": "privacy-grey-20261231",
+          "highlight": {
+            "title": "HSC certificate",
+            "issuer": "Dhaka Board",
+            "year": "2021",
+            "subtitle": "GPA 5.00/5.00 · Redacted public copy"
+          }
         }
       ]
     },
@@ -952,14 +958,26 @@
           "src": "certificates/ssc-certificate-2019.jpg",
           "alt": "Secondary School Certificate 2019, Barisal Education Board",
           "caption": "Secondary School Certificate · Barisal Board · 2019 · Public copy — sensitive personal information redacted",
-          "revision": "privacy-grey-20261231"
+          "revision": "privacy-grey-20261231",
+          "highlight": {
+            "title": "SSC certificate",
+            "issuer": "Barisal Board",
+            "year": "2019",
+            "subtitle": "GPA 5.00/5.00 · Redacted public copy"
+          }
         },
         {
           "label": "Transcript",
           "src": "certificates/ssc-transcript-2019.jpg",
           "alt": "Secondary School Certificate academic transcript 2019, Barisal Education Board",
           "caption": "SSC Academic Transcript · Barisal Board · 2019 · Public copy — sensitive personal information redacted",
-          "revision": "privacy-grey-20261231"
+          "revision": "privacy-grey-20261231",
+          "highlight": {
+            "title": "SSC academic transcript",
+            "issuer": "Barisal Board",
+            "year": "2019",
+            "subtitle": "GPA 5.00/5.00 · Redacted public copy"
+          }
         }
       ]
     }
@@ -1101,11 +1119,23 @@
     },
     {
       "title": "BUET NSysS 2026 — Poster accepted",
-      "summary": "PawSight few-shot canine eye disease classification prototype."
+      "summary": "PawSight few-shot canine eye disease classification prototype.",
+      "highlight": {
+        "title": "BUET NSysS — Poster accepted",
+        "issuer": "BUET NSysS",
+        "year": "2026",
+        "subtitle": "PawSight · Poster acceptance record"
+      }
     },
     {
       "title": "HackerRank SQL (Basic)",
-      "summary": "Certificate listed in applicant's professional portfolio; March 2025."
+      "summary": "Certificate listed in applicant's professional portfolio; March 2025.",
+      "highlight": {
+        "title": "SQL (Basic)",
+        "issuer": "HackerRank",
+        "year": "2025",
+        "subtitle": "Certification · March 2025"
+      }
     },
     {
       "title": "Certificate of Participation — Vision to Action: Responsible AI, Climate Tech, and Empowering the Next Generation",
@@ -1113,7 +1143,13 @@
       "certificate": {
         "src": "certificates/adsc-responsible-ai-2026.jpg",
         "alt": "Certificate of Participation for the Vision to Action seminar",
-        "caption": "AIUB Data Science Club · 20 December 2026 · Participation · Full certificate"
+        "caption": "AIUB Data Science Club · 20 December 2026 · Participation · Full certificate",
+        "highlight": {
+          "title": "Vision to Action",
+          "issuer": "AIUB ADSC",
+          "year": "2026",
+          "subtitle": "Responsible AI & climate tech · Seminar participation"
+        }
       }
     },
     {

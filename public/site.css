@@ -559,3 +559,28 @@ body:has(#gallery-dialog[open]){overflow:hidden}
  .grid-switch{display:none}
  .certificate-grid,.project-grid{grid-template-columns:1fr}
 }
+
+/* Unified credential gallery: 3/4 columns on desktop, 1/2 on phones. */
+.credential-card{min-width:0;display:flex;flex-direction:column;scroll-margin-top:90px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--surface-shadow);overflow:hidden;--tone:var(--blue)}
+.credential-card:nth-child(3n+2){--tone:var(--green)}
+.credential-card:nth-child(3n){--tone:#8855de}
+.credential-card .cert-tile{flex:1;border:0;border-radius:0;box-shadow:none;--tone:inherit;min-width:0}
+.credential-card .cert-tile:hover,.credential-card .cert-tile:focus-visible{transform:none}
+.credential-card:has(a.cert-tile:hover),.credential-card:focus-within{border-color:var(--tone)}
+.credential-card .cert-meta b{color:var(--tone)}
+.credential-card .cert-image img{max-width:85%;object-fit:contain}
+.credential-card .cert-info{overflow-wrap:anywhere}
+.credential-card .cert-record:hover{transform:none}
+.record-symbol{display:grid;justify-items:center;gap:8px;color:var(--muted);font-size:.74rem;font-weight:600;text-align:center;padding:8px}
+.record-symbol svg{color:var(--tone)}
+.cert-support{padding:0 17px 13px;font-size:.8rem;font-weight:600}
+.grid-switch [data-cols="4"]::before{box-shadow:6px 0 currentColor,12px 0 currentColor,18px 0 currentColor;margin-right:18px}
+@media(min-width:1200px){
+ #awards-grid[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #awards-grid[data-columns="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ #awards-grid[data-columns="4"] .cert-image{height:118px}
+ #awards-grid[data-columns="4"] .cert-image img{height:96px}
+ #awards-grid[data-columns="4"] .cert-info{padding:12px;font-size:.82rem}
+ #awards-grid[data-columns="4"] .cert-info strong{font-size:1rem}
+}
+@media(max-width:600px){.credential-card{border-radius:13px;scroll-margin-top:70px}.cert-support{padding:0 10px 10px;font-size:.75rem}.record-symbol{gap:4px;font-size:.67rem}}

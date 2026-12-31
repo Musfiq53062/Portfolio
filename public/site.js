@@ -107,25 +107,30 @@
     more?.addEventListener('click',()=>{const before=cards.filter(c=>!c.hidden).length;limit+=6;applyFilters();const revealed=cards.filter(c=>!c.hidden)[before];if(revealed)q('h3 a',revealed)?.focus({preventScroll:true});});
     applyFilters();
   }
-  // One layout choice per grid, with CSS defaults when scripting is unavailable.
+  // Independent responsive layout controls: certificates support 3 or 4 columns on wide screens.
   const wideGrid = matchMedia('(min-width:960px)');
+  const extraWide = matchMedia('(min-width:1200px)');
   all('.grid-switch').forEach(group => {
     const buttons = all('[data-cols]', group);
     const grid = document.getElementById(buttons[0].getAttribute('aria-controls'));
-    function layout(roomy) {
-      const max = wideGrid.matches ? 3 : 2;
-      grid.classList.toggle('roomy', roomy);
+    const certificates = grid.id === 'awards-grid';
+    function maximum() { return certificates && extraWide.matches ? 4 : wideGrid.matches ? 3 : 2; }
+    function defaultColumns() { return certificates && extraWide.matches ? 3 : maximum(); }
+    function layout(n) {
+      const max = maximum();
+      n = Math.max(max - 1, Math.min(max, n));
+      grid.classList.toggle('roomy', n < max && !(certificates && extraWide.matches));
+      if (certificates) grid.dataset.columns = String(n);
       buttons.forEach(button => {
-        const n = Number(button.dataset.cols);
-        button.hidden = n > max || n < max - 1;
-        button.setAttribute('aria-pressed', String(n === max - Number(roomy)));
+        const cols = Number(button.dataset.cols);
+        button.hidden = cols > max || cols < max - 1;
+        button.setAttribute('aria-pressed', String(cols === n));
       });
     }
-    buttons.forEach(button => button.addEventListener('click', () => {
-      layout(Number(button.dataset.cols) < (wideGrid.matches ? 3 : 2));
-    }));
-    wideGrid.addEventListener('change', () => layout(false));
-    layout(false);
+    buttons.forEach(button => button.addEventListener('click', () => layout(Number(button.dataset.cols))));
+    wideGrid.addEventListener('change', () => layout(defaultColumns()));
+    extraWide.addEventListener('change', () => layout(defaultColumns()));
+    layout(defaultColumns());
     group.hidden = false;
   });
 

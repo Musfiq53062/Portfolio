@@ -41,6 +41,11 @@
   "projects": [
     {
       "id": "regional-load-shedding",
+      "featured": {
+        "title": "Load-shedding severity",
+        "category": "Machine learning",
+        "summary": "Nine regions · Reported macro-F1 of 0.7766 on a random split"
+      },
       "title": "Regional Load-Shedding Severity Classification",
       "category": "ml",
       "status": "Research implementation · accepted & presented",
@@ -87,6 +92,11 @@
     },
     {
       "id": "pawsight",
+      "featured": {
+        "title": "PawSight",
+        "category": "Computer vision",
+        "summary": "Team prototype · ResNet-18 for four canine eye conditions"
+      },
       "title": "PawSight — Few-Shot Canine Eye Disease Classification",
       "category": "ml",
       "status": "Team research prototype",
@@ -129,6 +139,11 @@
     },
     {
       "id": "lifeos",
+      "featured": {
+        "title": "LifeOS",
+        "category": "Web application",
+        "summary": "Private research workspace with encrypted backups and Supabase access controls"
+      },
       "title": "LifeOS — Private Workspace",
       "category": "software",
       "status": "Implemented; public product overview",
@@ -173,6 +188,11 @@
     },
     {
       "id": "portfolio-cms",
+      "featured": {
+        "title": "Portfolio CMS",
+        "category": "Web application",
+        "summary": "Publishes portfolio records and generates role-specific résumés"
+      },
       "title": "Portfolio CMS and Résumé Builder",
       "category": "software",
       "status": "Implemented; public site",
@@ -219,6 +239,11 @@
     },
     {
       "id": "car-rental",
+      "featured": {
+        "title": "Car rental system",
+        "category": "Java Swing",
+        "summary": "Checks booking conflicts and calculates rental fees with a browser simulator"
+      },
       "title": "Car Rental Management System",
       "category": "software",
       "status": "Implemented desktop application · live browser companion",
@@ -535,6 +560,11 @@
     },
     {
       "id": "opengl-rasterization",
+      "featured": {
+        "title": "Rasterization lab",
+        "category": "Computer graphics",
+        "summary": "Compares DDA and midpoint line drawing across 28,561 endpoint pairs per algorithm"
+      },
       "title": "OpenGL Rasterization Lab",
       "category": "coursework",
       "status": "Implemented desktop renderer and browser companion",
@@ -773,6 +803,12 @@
       "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied.",
       "relatedProject": "regional-load-shedding",
       "certificate": {
+        "highlight": {
+          "title": "Regional load shedding",
+          "issuer": "IEEE i-COSTE",
+          "year": "2026",
+          "subtitle": "First author · Paper 5090"
+        },
         "src": "certificates/icoste-2026-presentation.jpg",
         "alt": "IEEE i-COSTE 2026 Certificate of Presentation, paper 5090",
         "caption": "IEEE i-COSTE 2026 · Paper 5090 · Certificate of Presentation · Full certificate"
@@ -794,6 +830,12 @@
       "id": "multi-class-cyber-attack-detection",
       "citationNote": "Certificate of Presentation confirms Paper ID 1610 was presented at ICCIT 2026. Proceedings citation, publication status and DOI remain unverified. No DOI or BibTeX is supplied.",
       "certificate": {
+        "highlight": {
+          "title": "Cyberattack detection",
+          "issuer": "IEEE ICCIT",
+          "year": "2026",
+          "subtitle": "Second author · Paper 1610"
+        },
         "src": "certificates/iccit-2026-paper-1610.jpg",
         "alt": "Certificate of Presentation, ICCIT 2026 paper 1610",
         "caption": "IEEE ICCIT 2026 · Paper 1610 · Certificate of Presentation · Full certificate"
@@ -815,6 +857,12 @@
       "id": "binary-national-load-shedding",
       "citationNote": "Certificate of Presentation confirms Paper ID 2253 was presented at ICCIT 2026. Proceedings citation, publication status and DOI remain unverified. No DOI or BibTeX is supplied.",
       "certificate": {
+        "highlight": {
+          "title": "National load shedding",
+          "issuer": "IEEE ICCIT",
+          "year": "2026",
+          "subtitle": "Third author · Paper 2253"
+        },
         "src": "certificates/iccit-2026-paper-2253.jpg",
         "alt": "Certificate of Presentation, ICCIT 2026 paper 2253",
         "caption": "IEEE ICCIT 2026 · Paper 2253 · Certificate of Presentation · Full certificate"
@@ -863,6 +911,13 @@
       "details": "Undergraduate; coursework completed, degree not yet awarded. Academic focus: Computational Theory. Minor: .NET.",
       "certificates": [
         {
+          "highlight": {
+            "title": "Dean’s List Honors",
+            "issuer": "AIUB",
+            "year": "2025",
+            "subtitle": "Fall 2024–25 · GPA 3.96"
+          },
+          "label": "Dean’s List",
           "src": "certificates/aiub-deans-list-2025.jpg",
           "alt": "AIUB Dean's List Honors certificate for Fall 2024–25",
           "caption": "AIUB Dean's List Honors · Fall 2024–25 · GPA 3.96 · Issued 26 June 2025"
@@ -877,6 +932,7 @@
       "details": "Dhaka, Bangladesh",
       "certificates": [
         {
+          "label": "HSC certificate",
           "src": "certificates/hsc-certificate-2021.jpg",
           "alt": "Higher Secondary Certificate 2021, Dhaka Education Board",
           "caption": "Higher Secondary Certificate · Dhaka Board · 2021 · Public copy — sensitive personal information redacted",
@@ -892,12 +948,14 @@
       "details": "Patuakhali, Bangladesh",
       "certificates": [
         {
+          "label": "SSC certificate",
           "src": "certificates/ssc-certificate-2019.jpg",
           "alt": "Secondary School Certificate 2019, Barisal Education Board",
           "caption": "Secondary School Certificate · Barisal Board · 2019 · Public copy — sensitive personal information redacted",
           "revision": "privacy-grey-20261231"
         },
         {
+          "label": "Transcript",
           "src": "certificates/ssc-transcript-2019.jpg",
           "alt": "Secondary School Certificate academic transcript 2019, Barisal Education Board",
           "caption": "SSC Academic Transcript · Barisal Board · 2019 · Public copy — sensitive personal information redacted",
@@ -1024,6 +1082,12 @@
       "title": "AIUB IRPC 2026 Grand Finale — Top 30",
       "summary": "PawSight team selected among 30 of 156 submissions.",
       "certificate": {
+        "highlight": {
+          "title": "PawSight poster finalist",
+          "issuer": "AIUB IRPC",
+          "year": "2026",
+          "subtitle": "Top 30 of 156"
+        },
         "src": "certificates/aiub-irpc-2026.jpg",
         "alt": "AIUB Interdisciplinary Research Poster Competition 2026 Certificate of Participation",
         "caption": "AIUB Research and Development Club · 26 November 2026 · Certificate of Participation · Full certificate"
@@ -1056,6 +1120,12 @@
       "title": "Certificate of Appreciation — AIUB Sustainable Futures 2026 (“Be The Change”)",
       "summary": "Poster competition participation · recognized for creating and presenting a poster communicating sustainability ideas · American International University-Bangladesh (AIUB), AIUB-IQAC · 2026.",
       "certificate": {
+        "highlight": {
+          "title": "Sustainable Futures",
+          "issuer": "AIUB",
+          "year": "2026",
+          "subtitle": "Poster presentation"
+        },
         "src": "certificates/aiub-sustainable-futures-2026.jpg",
         "alt": "Certificate of Appreciation for the Sustainable Futures 2026 poster competition participation",
         "caption": "AIUB Sustainable Futures 2026 · Poster competition participation · Full certificate"

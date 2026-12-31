@@ -41,6 +41,11 @@ for group,folder in [('projects','projects'),('papers','research'),('datasets','
             bib=expected(route+'citation.bib',fetch(route+'citation.bib')).decode()
             assert record['citation']['doi'] in bib
         print('OK',route)
+for record in [*data['papers'],*data['education'],*data['awards']]:
+    for cert in [record.get('certificate'),*record.get('certificates',[])]:
+        if cert and cert.get('highlight'):
+            path='assets/'+str(Path(cert['src']).with_suffix(''))+'-thumb.webp'
+            expected(path,fetch(path))
 assert expected('documents/Md-Musfiqur-Rahman-CV.pdf',fetch('documents/Md-Musfiqur-Rahman-CV.pdf')).startswith(b'%PDF-')
 assert expected('sitemap.xml',fetch('sitemap.xml')).startswith(b'<?xml')
 for path in ('site.css','site.js','robots.txt','favicon.svg','assets/profile.webp','google2ecfd725b187fad7.html'):

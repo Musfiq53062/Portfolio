@@ -107,18 +107,72 @@
     more?.addEventListener('click',()=>{const before=cards.filter(c=>!c.hidden).length;limit+=6;applyFilters();const revealed=cards.filter(c=>!c.hidden)[before];if(revealed)q('h3 a',revealed)?.focus({preventScroll:true});});
     applyFilters();
   }
-  const gallery=all('[data-gallery-item]');
-  const dialog=q('#gallery-dialog');
-  if (gallery.length && dialog && typeof dialog.showModal==='function') {
-    let at=0, last=null;
-    const img=q('img',dialog), caption=q('figcaption',dialog), previous=q('[data-gallery-prev]',dialog), next=q('[data-gallery-next]',dialog);
-    function show(i){at=(i+gallery.length)%gallery.length;const a=gallery[at];img.src=a.href; img.alt=a.dataset.alt; caption.textContent=a.dataset.caption||a.dataset.alt; previous.hidden=next.hidden=gallery.length<2;}
-    gallery.forEach((a,i)=>a.addEventListener('click',e=>{ e.preventDefault();last=a;show(i);dialog.showModal();q('[data-gallery-close]',dialog).focus();}));
-    previous.addEventListener('click',()=>show(at-1));next.addEventListener('click',()=>show(at+1));
-    q('[data-gallery-close]',dialog).addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('close',()=>last?.focus());
-    dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1);});
-    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  // One layout choice per grid, with CSS defaults when scripting is unavailable.
+  const wideGrid = matchMedia('(min-width:960px)');
+  all('.grid-switch').forEach(group => {
+    const buttons = all('[data-cols]', group);
+    const grid = document.getElementById(buttons[0].getAttribute('aria-controls'));
+    function layout(roomy) {
+      const max = wideGrid.matches ? 3 : 2;
+      grid.classList.toggle('roomy', roomy);
+      buttons.forEach(button => {
+        const n = Number(button.dataset.cols);
+        button.hidden = n > max || n < max - 1;
+        button.setAttribute('aria-pressed', String(n === max - Number(roomy)));
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      layout(Number(button.dataset.cols) < (wideGrid.matches ? 3 : 2));
+    }));
+    wideGrid.addEventListener('change', () => layout(false));
+    layout(false);
+    group.hidden = false;
+  });
+
+  const dialog = q('#gallery-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const frame = q('.gallery-frame', dialog), img = q('img', frame);
+    const caption = q('figcaption', dialog), original = q('[data-gallery-original]', dialog);
+    const previous = q('[data-gallery-prev]', dialog), next = q('[data-gallery-next]', dialog);
+    const position = q('[data-gallery-position]', dialog), zoom = q('[data-gallery-zoom]', dialog);
+    let gallery = [], at = 0, last;
+    function magnify(active) {
+      zoom.setAttribute('aria-pressed', String(active));
+      zoom.textContent = active ? 'Fit' : 'Zoom';
+      frame.classList.toggle('magnified', active);
+      frame.scrollTo(0, 0);
+    }
+    function show(i) {
+      magnify(false);
+      at = (i + gallery.length) % gallery.length;
+      const link = gallery[at];
+      original.href = img.src = link.href;
+      img.alt = link.dataset.alt;
+      caption.textContent = link.dataset.caption || img.alt;
+      previous.hidden = next.hidden = position.hidden = gallery.length < 2;
+      position.textContent = (at + 1) + ' / ' + gallery.length;
+    }
+    all('[data-gallery-item]').forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      last = link;
+      const group = link.closest('.certificate-grid, .detail-gallery, .record-grid, .paper-grid');
+      gallery = group ? all('[data-gallery-item]', group) : [link];
+      show(gallery.indexOf(link));
+      dialog.showModal();
+      q('[data-gallery-close]', dialog).focus();
+    }));
+    zoom.addEventListener('click', () => magnify(!frame.classList.contains('magnified')));
+    previous.addEventListener('click', () => show(at - 1));
+    next.addEventListener('click', () => show(at + 1));
+    q('[data-gallery-close]', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => last?.focus({preventScroll:true}));
+    dialog.addEventListener('keydown', event => {
+      if (event.target === frame && frame.classList.contains('magnified')) return;
+      if (event.key === 'ArrowRight') show(at + 1);
+      if (event.key === 'ArrowLeft') show(at - 1);
+    });
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   }
   const stats=q('[data-github-summary]');
   if(stats){

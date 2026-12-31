@@ -21,7 +21,7 @@ test('every homepage fragment exists and all local resources point to deploy out
  for(const id of fragments)assert.ok(home.includes('id="'+id+'"'),id);
  for(const page of ['index.html','404.html',...content.projects.map(x=>'projects/'+x.id+'/index.html'),...content.papers.map(x=>'research/'+x.id+'/index.html'),...content.datasets.map(x=>'datasets/'+x.id+'/index.html')]){
     const html=readFileSync(join(output,page),'utf8');
-    for(const m of html.matchAll(/(?:href|src)="\/Portfolio\/([^"#]+)"/g)){
+    for(const m of html.matchAll(/(?:href|src)="\/Portfolio\/([^"?#]+)(?:\?[^"#]*)?"/g)){
         const p=m[1].endsWith('/')?join(output,m[1],'index.html'):join(output,m[1]);
         assert.ok(existsSync(p),page+' -> '+p);
     }

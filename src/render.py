@@ -44,6 +44,7 @@ def certificate_preview(record):
     cert=record.get('certificate',{})
     src=asset(cert.get('src'))
     if not src:return ''
+    if cert.get('revision'):src += '?v='+e(cert['revision'])
     return f'<figure class="certificate-preview"><a href="{src}" target="_blank" rel="noopener noreferrer" aria-label="Open larger: {e(cert["alt"])}"><img src="{src}" alt="{e(cert["alt"])}" loading="lazy" decoding="async"><span>View certificate ↗</span></a><figcaption>{e(cert["caption"])}</figcaption></figure>'
 def project_assets(slug):
     raw=asset_manifest.get('projects',{}).get(slug,[])

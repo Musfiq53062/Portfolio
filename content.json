@@ -771,7 +771,12 @@
       ],
       "id": "regional-load-shedding-severity",
       "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied.",
-      "relatedProject": "regional-load-shedding"
+      "relatedProject": "regional-load-shedding",
+      "certificate": {
+        "src": "certificates/icoste-2026-presentation.jpg",
+        "alt": "IEEE i-COSTE 2026 Certificate of Presentation, paper 5090",
+        "caption": "IEEE i-COSTE 2026 · Paper 5090 · Certificate of Presentation · Full certificate"
+      }
     },
     {
       "title": "Compact and Explainable Multi-Class Cyber-Attack Detection: A Comparative Evaluation of Ensemble and Deep Learning Models",
@@ -874,7 +879,8 @@
         {
           "src": "certificates/hsc-certificate-2021.jpg",
           "alt": "Higher Secondary Certificate 2021, Dhaka Education Board",
-          "caption": "Higher Secondary Certificate · Dhaka Board · 2021 · Public copy — sensitive personal information redacted"
+          "caption": "Higher Secondary Certificate · Dhaka Board · 2021 · Public copy — sensitive personal information redacted",
+          "revision": "privacy-grey-20261231"
         }
       ]
     },
@@ -888,12 +894,14 @@
         {
           "src": "certificates/ssc-certificate-2019.jpg",
           "alt": "Secondary School Certificate 2019, Barisal Education Board",
-          "caption": "Secondary School Certificate · Barisal Board · 2019 · Public copy — sensitive personal information redacted"
+          "caption": "Secondary School Certificate · Barisal Board · 2019 · Public copy — sensitive personal information redacted",
+          "revision": "privacy-grey-20261231"
         },
         {
           "src": "certificates/ssc-transcript-2019.jpg",
           "alt": "Secondary School Certificate academic transcript 2019, Barisal Education Board",
-          "caption": "SSC Academic Transcript · Barisal Board · 2019 · Public copy — sensitive personal information redacted"
+          "caption": "SSC Academic Transcript · Barisal Board · 2019 · Public copy — sensitive personal information redacted",
+          "revision": "privacy-grey-20261231"
         }
       ]
     }

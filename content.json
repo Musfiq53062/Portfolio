@@ -789,7 +789,12 @@
       ],
       "id": "multi-class-cyber-attack-detection",
       "citationNote": "Certificate of Presentation confirms Paper ID 1610 was presented at ICCIT 2026. Proceedings citation, publication status and DOI remain unverified. No DOI or BibTeX is supplied.",
-      "authors": "Authors (certificate order): Ahmed Asfaq, Rahman Md. Musfiqur, Afsar Khan Adib, Islam Md. Samiul, Hasan MD Mahadi."
+      "authors": "Authors (certificate order): Ahmed Asfaq, Rahman Md. Musfiqur, Afsar Khan Adib, Islam Md. Samiul, Hasan MD Mahadi.",
+      "certificate": {
+        "src": "certificates/iccit-2026-paper-1610.jpg",
+        "alt": "Certificate of Presentation, ICCIT 2026 paper 1610",
+        "caption": "IEEE ICCIT 2026 · Paper 1610 · Certificate of Presentation (public preview; signatures and QR redacted)"
+      }
     },
     {
       "title": "Binary Detection of National Load-Shedding Events in Bangladesh Using Subnational Electricity Demand-Supply Indicators",
@@ -806,7 +811,12 @@
       ],
       "id": "binary-national-load-shedding",
       "citationNote": "Certificate of Presentation confirms Paper ID 2253 was presented at ICCIT 2026. Proceedings citation, publication status and DOI remain unverified. No DOI or BibTeX is supplied.",
-      "authors": "Authors (certificate order): Ahmed Asfaq, Afsar Khan Adib, Rahman Md. Musfiqur, Ahnaf Raiyan, Islam Md. Samiul."
+      "authors": "Authors (certificate order): Ahmed Asfaq, Afsar Khan Adib, Rahman Md. Musfiqur, Ahnaf Raiyan, Islam Md. Samiul.",
+      "certificate": {
+        "src": "certificates/iccit-2026-paper-2253.jpg",
+        "alt": "Certificate of Presentation, ICCIT 2026 paper 2253",
+        "caption": "IEEE ICCIT 2026 · Paper 2253 · Certificate of Presentation (public preview; signatures and QR redacted)"
+      }
     }
   ],
   "datasets": [
@@ -993,11 +1003,21 @@
     },
     {
       "title": "Certificate of Participation — Vision to Action: Responsible AI, Climate Tech, and Empowering the Next Generation",
-      "summary": "Seminar attendance · 20 December 2026 · AIUB Data Science Club (ADSC), Office of Student Affairs, AIUB."
+      "summary": "Seminar attendance · 20 December 2026 · AIUB Data Science Club (ADSC), Office of Student Affairs, AIUB.",
+      "certificate": {
+        "src": "certificates/adsc-responsible-ai-2026.jpg",
+        "alt": "Certificate of Participation for the Vision to Action seminar",
+        "caption": "AIUB Data Science Club · 20 December 2026 · Participation (public preview; signatures redacted)"
+      }
     },
     {
       "title": "Certificate of Appreciation — AIUB Sustainable Futures 2026 (“Be The Change”)",
-      "summary": "Poster competition participation · recognized for creating and presenting a poster communicating sustainability ideas · American International University-Bangladesh (AIUB), AIUB-IQAC · 2026."
+      "summary": "Poster competition participation · recognized for creating and presenting a poster communicating sustainability ideas · American International University-Bangladesh (AIUB), AIUB-IQAC · 2026.",
+      "certificate": {
+        "src": "certificates/aiub-sustainable-futures-2026.jpg",
+        "alt": "Certificate of Appreciation for the Sustainable Futures 2026 poster competition participation",
+        "caption": "AIUB Sustainable Futures 2026 · Poster competition participation (public preview; student ID and signatures redacted)"
+      }
     }
   ],
   "ongoing": [],

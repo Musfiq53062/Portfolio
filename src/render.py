@@ -40,6 +40,11 @@ def asset(relative):
     if not relative or '..' in relative or relative.startswith('/'):return ''
     candidate = PUBLIC/'assets'/relative
     return BASE+'assets/'+e(relative) if candidate.is_file() else ''
+def certificate_preview(record):
+    cert=record.get('certificate',{})
+    src=asset(cert.get('src'))
+    if not src:return ''
+    return f'<figure class="certificate-preview"><a href="{src}" target="_blank" rel="noopener noreferrer" aria-label="Open larger: {e(cert["alt"])}"><img src="{src}" alt="{e(cert["alt"])}" loading="lazy" decoding="async"><span>View certificate ↗</span></a><figcaption>{e(cert["caption"])}</figcaption></figure>'
 def project_assets(slug):
     raw=asset_manifest.get('projects',{}).get(slug,[])
     return [x for x in raw if isinstance(x,dict) and asset(x.get('src')) and x.get('alt')]
@@ -155,7 +160,7 @@ def github():
 def paper_card(p):
     venue_short='IEEE i-COSTE 2026' if 'i-COSTE' in p['venue'] else 'ICCIT 2026' if 'ICCIT' in p['venue'] else p['venue']
     url=BASE+'research/'+p['id']+'/'
-    return f'''<article class="paper"><div class="paper-venue"><span class="paper-venue-icon">{icon_svg("flask",16)}</span><span>{e(venue_short)}</span></div><div><div class="meta"><span class="status">{e(p['status'])}</span><span>{e(p['role'])}</span></div><h3><a href="{url}">{e(p['title'])}</a></h3><p class="subtle">{e(p['venue'])}</p>{paras(p['summary'])}{paras(p.get('authors',''))}<div class="card-links"><a href="{url}">Research details →</a></div>{links(p.get('links'))}</div></article>'''
+    return f'''<article class="paper"><div class="paper-venue"><span class="paper-venue-icon">{icon_svg("flask",16)}</span><span>{e(venue_short)}</span></div><div><div class="meta"><span class="status">{e(p['status'])}</span><span>{e(p['role'])}</span></div><h3><a href="{url}">{e(p['title'])}</a></h3><p class="subtle">{e(p['venue'])}</p>{paras(p['summary'])}{paras(p.get('authors',''))}<div class="card-links"><a href="{url}">Research details →</a></div>{links(p.get('links'))}{certificate_preview(p)}</div></article>'''
 def research():
     owned=sum(d['status'].lower().startswith('published') for d in data['datasets'])
     metrics=f'<div class="research-summary"><div class="metric"><strong>{owned:02}</strong><span>Published research dataset</span></div><div class="metric"><strong>{len(papers):02}</strong><span>Accepted and presented</span></div><div class="metric"><strong>01</strong><span>First-author paper</span></div></div>'
@@ -173,7 +178,7 @@ def skills():
 def experience():
     return sec('experience','08','Experience','Teaching and peer mentoring complement my technical projects and academic research.','<div class="timeline">'+''.join(timeline_card(x['title'],x['period'],'Part-time tutoring',x['summary']) for x in data['experience'])+'</div>')
 def awards():
-    return sec('awards','09','Awards & recognition','Academic milestones, research posters and certifications.', '<div class="awards-grid">'+''.join(f'<article class="panel"><h3>{e(x["title"])}</h3>{paras(x["summary"])}{links(x.get("links"))}</article>' for x in data['awards'])+'</div>')
+    return sec('awards','09','Awards & recognition','Academic milestones, research posters and certifications.', '<div class="awards-grid">'+''.join(f'<article class="panel"><h3>{e(x["title"])}</h3>{paras(x["summary"])}{links(x.get("links"))}{certificate_preview(x)}</article>' for x in data['awards'])+'</div>')
 def contact():
     return sec('contact','10','Let’s connect','Available for AI/ML, research and software engineering internships and entry-level opportunities.',f'''<div class="contact-panel"><p class="eyebrow">Get in touch</p><h3>Have a research question or project in mind?</h3><p>I welcome discussions about trustworthy AI, applied machine learning and practical software engineering.</p><div class="actions"><a class="button primary" href="mailto:{e(profile['email'])}">Email me <span aria-hidden="true">↗</span></a><a class="button" href="{BASE}documents/Md-Musfiqur-Rahman-CV.pdf" download>Download CV ↓</a></div><p class="contact-email"><a href="mailto:{e(profile['email'])}">{e(profile['email'])}</a></p>{socials()}</div>''')
 def detail(p):
@@ -208,7 +213,7 @@ def related_project(record):
     return f'<article class="panel"><h2>Related project</h2><p><a href="{BASE}projects/{e(slug)}/">{e(p["title"])} →</a></p></article>' if p else ''
 def paper_detail(p):
     authors=f'<article class="panel"><h2>Author contribution and available author information</h2><p>{e(p["role"])}</p>{paras(p.get("authors"))}</article>'
-    return f'''<article class="detail container"><a class="back-link" href="{BASE}#research">← Back to research</a><header class="detail-header"><p class="eyebrow">{e(p["venue"])} / {e(p["year"])}</p><h1 class="detail-title">{e(p["title"])}</h1><div class="meta"><span class="status">{e(p["status"])}</span><span>{e(p["role"])}</span></div><p class="detail-lead">{e(p["summary"])}</p>{links(p.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Research overview</h2>{paras(p["summary"])}</article>{authors}<article class="panel"><h2>Citation status</h2><p>{e(p["citationNote"])}</p><p>Acceptance and presentation do not establish proceedings publication.</p></article></div><aside class="detail-aside"><article class="panel"><h2>Conference record</h2><p>{e(p["venue"])}</p><p>{e(p["status"])}</p>{links(p.get("links"))}</article>{related_project(p)}</aside></div></article>'''
+    return f'''<article class="detail container"><a class="back-link" href="{BASE}#research">← Back to research</a><header class="detail-header"><p class="eyebrow">{e(p["venue"])} / {e(p["year"])}</p><h1 class="detail-title">{e(p["title"])}</h1><div class="meta"><span class="status">{e(p["status"])}</span><span>{e(p["role"])}</span></div><p class="detail-lead">{e(p["summary"])}</p>{links(p.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Research overview</h2>{paras(p["summary"])}</article>{authors}{certificate_preview(p)}<article class="panel"><h2>Citation status</h2><p>{e(p["citationNote"])}</p><p>Acceptance and presentation do not establish proceedings publication.</p></article></div><aside class="detail-aside"><article class="panel"><h2>Conference record</h2><p>{e(p["venue"])}</p><p>{e(p["status"])}</p>{links(p.get("links"))}</article>{related_project(p)}</aside></div></article>'''
 def dataset_detail(d):
     citation=d.get('citation');cite=''
     if citation:

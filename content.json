@@ -1017,7 +1017,20 @@
       }
     }
   ],
-  "ongoing": [],
+  "ongoing": [
+    {
+      "title": "Reducing Defect Escapes in Multi-View Industrial Inspection Through Visibility Prediction and Selective Processing",
+      "status": "Implementation and experimental validation in progress."
+    },
+    {
+      "title": "Position-Sensitive Evidence Extraction for Long-Context Bangla Question Answering",
+      "status": "Manuscript under revision."
+    },
+    {
+      "title": "Gene Expression Prediction",
+      "status": "Research in progress."
+    }
+  ],
   "githubShowcase": {
     "pinnedProjectIds": [
       "regional-load-shedding",

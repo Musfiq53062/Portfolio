@@ -164,7 +164,7 @@ def paper_card(p):
 def research():
     owned=sum(d['status'].lower().startswith('published') for d in data['datasets'])
     metrics=f'<div class="research-summary"><div class="metric"><strong>{owned:02}</strong><span>Published research dataset</span></div><div class="metric"><strong>{len(papers):02}</strong><span>Accepted and presented</span></div><div class="metric"><strong>01</strong><span>First-author paper</span></div></div>'
-    active='<h3 class="sub-heading">Ongoing research</h3><div class="stack">'+''.join(f'<article class="panel"><div class="meta"><span class="status">Ongoing</span></div><h3>{e(p["title"])}</h3>{paras(p["summary"])}</article>' for p in data.get('ongoing',[]))+'</div>'
+    active='<h3 class="sub-heading">Ongoing Research</h3><div class="stack">'+''.join(f'<article class="panel"><h3>{e(p["title"])}</h3><p class="status">{e(p["status"])}</p></article>' for p in data.get('ongoing',[]))+'</div>'
     return sec('research','05','Research & papers','Individual conference records, available research evidence and ongoing investigations. Acceptance and presentation do not imply proceedings publication.',metrics+'<div class="paper-grid">'+''.join(paper_card(p) for p in papers)+'</div>'+active)
 def datasets():
     d=''.join(f'<article class="panel dataset-panel"><span class="status">{e(x["status"])}</span><h3><a href="{BASE}datasets/{e(x["id"])}/">{e(x["title"])}</a></h3>{paras(x.get("summary"))}<div class="dataset-stats"><span class="tag">{e(x.get("stats",""))}</span>{f"""<span class="tag">{e(x["license"])}</span>""" if x.get("license") else ""}</div><div class="card-links"><a href="{BASE}datasets/{e(x["id"])}/">Dataset details →</a></div>{links(x.get("links"))}</article>' for x in data['datasets'])

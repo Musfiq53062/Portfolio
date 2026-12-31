@@ -776,25 +776,37 @@
     },
     {
       "title": "Compact and Explainable Multi-Class Cyber-Attack Detection: A Comparative Evaluation of Ensemble and Deep Learning Models",
-      "status": "Accepted & presented · applicant-confirmed",
-      "venue": "ICCIT 2026",
+      "status": "Accepted & presented · presentation certificate on file",
+      "venue": "29th IEEE International Conference on Computer and Information Technology (ICCIT 2026) · Paper ID 1610 · 18–20 December 2026 · Long Beach Hotel, Cox’s Bazar · IEEE Bangladesh Section",
       "year": "2026",
       "role": "Second author",
       "summary": "A comparative study of ensemble and deep learning classifiers for multiclass cyber-attack detection with a focus on model performance and explainability. Proceedings citation and DOI not yet independently verified.",
-      "links": [],
+      "links": [
+        {
+          "label": "Official conference information",
+          "url": "https://iccit.org.bd/2026/about-iccit/"
+        }
+      ],
       "id": "multi-class-cyber-attack-detection",
-      "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied."
+      "citationNote": "Certificate of Presentation confirms Paper ID 1610 was presented at ICCIT 2026. Proceedings citation, publication status and DOI remain unverified. No DOI or BibTeX is supplied.",
+      "authors": "Authors (certificate order): Ahmed Asfaq, Rahman Md. Musfiqur, Afsar Khan Adib, Islam Md. Samiul, Hasan MD Mahadi."
     },
     {
-      "title": "Binary Detection of National Load-Shedding Events in Bangladesh Using Divisional Electricity Demand–Supply Indicators",
-      "status": "Accepted & presented · applicant-confirmed",
-      "venue": "ICCIT 2026",
+      "title": "Binary Detection of National Load-Shedding Events in Bangladesh Using Subnational Electricity Demand-Supply Indicators",
+      "status": "Accepted & presented · presentation certificate on file",
+      "venue": "29th IEEE International Conference on Computer and Information Technology (ICCIT 2026) · Paper ID 2253 · 18–20 December 2026 · Long Beach Hotel, Cox’s Bazar · IEEE Bangladesh Section",
       "year": "2026",
       "role": "Third author",
-      "summary": "Comparative classification of national load-shedding events from divisional electricity demand and supply indicators using feature engineering and interpretable model analysis. Proceedings citation and DOI not yet independently verified.",
-      "links": [],
+      "summary": "Comparative classification of national load-shedding events from subnational electricity demand and supply indicators using feature engineering and interpretable model analysis. Proceedings citation and DOI not yet independently verified.",
+      "links": [
+        {
+          "label": "Official conference information",
+          "url": "https://iccit.org.bd/2026/about-iccit/"
+        }
+      ],
       "id": "binary-national-load-shedding",
-      "citationNote": "Conference paper accepted and presented; full proceedings citation and publication status not independently verified. No DOI or BibTeX is supplied."
+      "citationNote": "Certificate of Presentation confirms Paper ID 2253 was presented at ICCIT 2026. Proceedings citation, publication status and DOI remain unverified. No DOI or BibTeX is supplied.",
+      "authors": "Authors (certificate order): Ahmed Asfaq, Afsar Khan Adib, Rahman Md. Musfiqur, Ahnaf Raiyan, Islam Md. Samiul."
     }
   ],
   "datasets": [
@@ -982,6 +994,10 @@
     {
       "title": "Certificate of Participation — Vision to Action: Responsible AI, Climate Tech, and Empowering the Next Generation",
       "summary": "Seminar attendance · 20 December 2026 · AIUB Data Science Club (ADSC), Office of Student Affairs, AIUB."
+    },
+    {
+      "title": "Certificate of Appreciation — AIUB Sustainable Futures 2026 (“Be The Change”)",
+      "summary": "Poster competition participation · recognized for creating and presenting a poster communicating sustainability ideas · American International University-Bangladesh (AIUB), AIUB-IQAC · 2026."
     }
   ],
   "ongoing": [],

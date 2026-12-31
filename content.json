@@ -855,21 +855,47 @@
       "degree": "B.Sc. in Computer Science and Engineering",
       "period": "2023–2027",
       "result": "CGPA 3.93/4.00",
-      "details": "Undergraduate; coursework completed, degree not yet awarded. Academic focus: Computational Theory. Minor: .NET."
+      "details": "Undergraduate; coursework completed, degree not yet awarded. Academic focus: Computational Theory. Minor: .NET.",
+      "certificates": [
+        {
+          "src": "certificates/aiub-deans-list-2025.jpg",
+          "alt": "AIUB Dean's List Honors certificate for Fall 2024–25",
+          "caption": "AIUB Dean's List Honors · Fall 2024–25 · GPA 3.96 · Issued 26 June 2025"
+        }
+      ]
     },
     {
       "title": "Dhaka Residential Model College",
       "degree": "Higher Secondary Certificate (Science)",
       "period": "2021",
       "result": "GPA 5.00/5.00",
-      "details": "Dhaka, Bangladesh"
+      "details": "Dhaka, Bangladesh",
+      "certificates": [
+        {
+          "src": "certificates/hsc-certificate-2021.jpg",
+          "alt": "Higher Secondary Certificate 2021, Dhaka Education Board",
+          "caption": "Higher Secondary Certificate · Dhaka Board · 2021 · Public copy — sensitive personal information redacted"
+        }
+      ]
     },
     {
       "title": "Patuakhali Government Jubilee High School",
       "degree": "Secondary School Certificate (Science)",
       "period": "2019",
       "result": "GPA 5.00/5.00",
-      "details": "Patuakhali, Bangladesh"
+      "details": "Patuakhali, Bangladesh",
+      "certificates": [
+        {
+          "src": "certificates/ssc-certificate-2019.jpg",
+          "alt": "Secondary School Certificate 2019, Barisal Education Board",
+          "caption": "Secondary School Certificate · Barisal Board · 2019 · Public copy — sensitive personal information redacted"
+        },
+        {
+          "src": "certificates/ssc-transcript-2019.jpg",
+          "alt": "Secondary School Certificate academic transcript 2019, Barisal Education Board",
+          "caption": "SSC Academic Transcript · Barisal Board · 2019 · Public copy — sensitive personal information redacted"
+        }
+      ]
     }
   ],
   "skills": [
@@ -993,7 +1019,13 @@
         "src": "certificates/aiub-irpc-2026.jpg",
         "alt": "AIUB Interdisciplinary Research Poster Competition 2026 Certificate of Participation",
         "caption": "AIUB Research and Development Club · 26 November 2026 · Certificate of Participation · Full certificate"
-      }
+      },
+      "links": [
+        {
+          "label": "Official AIUB event recap",
+          "url": "https://www.aiub.edu/aiub-research-and-development-club-interdisciplinary-research-poster-competition-2026-"
+        }
+      ]
     },
     {
       "title": "BUET NSysS 2026 — Poster accepted",

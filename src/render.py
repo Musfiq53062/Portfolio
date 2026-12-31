@@ -169,10 +169,10 @@ def research():
 def datasets():
     d=''.join(f'<article class="panel dataset-panel"><span class="status">{e(x["status"])}</span><h3><a href="{BASE}datasets/{e(x["id"])}/">{e(x["title"])}</a></h3>{paras(x.get("summary"))}<div class="dataset-stats"><span class="tag">{e(x.get("stats",""))}</span>{f"""<span class="tag">{e(x["license"])}</span>""" if x.get("license") else ""}</div><div class="card-links"><a href="{BASE}datasets/{e(x["id"])}/">Dataset details →</a></div>{links(x.get("links"))}</article>' for x in data['datasets'])
     return sec('datasets','04','Datasets','Dataset development, data quality and transparent attribution.',f'<div class="dataset-grid">{d}</div>')
-def timeline_card(title,period,subtitle,body):
-    return f'<div class="timeline-item"><article class="panel"><div class="timeline-head"><div><h3>{e(title)}</h3><p class="subtle">{e(subtitle)}</p></div><span class="period">{e(period)}</span></div>{paras(body)}</article></div>'
+def timeline_card(title,period,subtitle,body,evidence=""):
+    return f'<div class="timeline-item"><article class="panel"><div class="timeline-head"><div><h3>{e(title)}</h3><p class="subtle">{e(subtitle)}</p></div><span class="period">{e(period)}</span></div>{paras(body)}{evidence}</article></div>'
 def education():
-    return sec('education','06','Education','Academic qualifications and focus areas. The B.Sc. is still in progress.', '<div class="timeline">'+''.join(timeline_card(x['title'],x['period'],x['degree']+' · '+x['result'],x.get('details')) for x in data['education'])+'</div>')
+    return sec('education','06','Education','Academic qualifications and focus areas. The B.Sc. is still in progress.', '<div class="timeline">'+''.join(timeline_card(x['title'],x['period'],x['degree']+' · '+x['result'],x.get('details'),''.join(certificate_preview({'certificate': c}) for c in x.get('certificates',[]))) for x in data['education'])+'</div>')
 def skills():
     return sec('skills','07','Technical skills','Languages, frameworks and tools grounded in implemented work or identified coursework.', '<div class="skills-grid">'+''.join(f'<article class="panel skill-panel"><h3>{e(x["title"])}</h3>{tags(x["items"])}</article>' for x in data['skills'])+'</div>')
 def experience():

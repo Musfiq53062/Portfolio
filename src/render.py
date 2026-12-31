@@ -212,7 +212,7 @@ def related_project(record):
     p=next((p for p in projects if p['id']==slug),None)
     return f'<article class="panel"><h2>Related project</h2><p><a href="{BASE}projects/{e(slug)}/">{e(p["title"])} →</a></p></article>' if p else ''
 def paper_detail(p):
-    authors=f'<article class="panel"><h2>Author contribution and available author information</h2><p>{e(p["role"])}</p>{paras(p.get("authors"))}</article>'
+    authors=f'<article class="panel"><h2>Authorship</h2><p>{e(p["role"])}</p>{paras(p.get("authors"))}</article>'
     return f'''<article class="detail container"><a class="back-link" href="{BASE}#research">← Back to research</a><header class="detail-header"><p class="eyebrow">{e(p["venue"])} / {e(p["year"])}</p><h1 class="detail-title">{e(p["title"])}</h1><div class="meta"><span class="status">{e(p["status"])}</span><span>{e(p["role"])}</span></div><p class="detail-lead">{e(p["summary"])}</p>{links(p.get("links"),"actions")}</header><div class="detail-columns"><div class="detail-main"><article class="panel"><h2>Research overview</h2>{paras(p["summary"])}</article>{authors}{certificate_preview(p)}<article class="panel"><h2>Citation status</h2><p>{e(p["citationNote"])}</p><p>Acceptance and presentation do not establish proceedings publication.</p></article></div><aside class="detail-aside"><article class="panel"><h2>Conference record</h2><p>{e(p["venue"])}</p><p>{e(p["status"])}</p>{links(p.get("links"))}</article>{related_project(p)}</aside></div></article>'''
 def dataset_detail(d):
     citation=d.get('citation');cite=''

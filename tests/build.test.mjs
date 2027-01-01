@@ -230,3 +230,10 @@ test('initial project grid has six illustrated cards and keeps every project sea
    assert.equal((home.match(new RegExp('aria-controls="'+id+'-grid"','g'))||[]).length,id==='awards'?4:3);
  }
 });
+
+
+test('experience retains only private home tutoring',()=>{
+ assert.deepEqual(content.experience.map(x=>x.title),['Private Home Tutor (Part-Time)']);
+ assert.match(home,/Private Home Tutor/);
+ assert.doesNotMatch(home,/University Course Tutor|Peer Mentor|peer tutoring/i);
+});

@@ -30,7 +30,6 @@ The two GitHub accounts were inspected; empty, unrelated or private repositories
 | Smart Door Lock | README, course report and Multisim simulation. Physical PIN and motion proof tested; physical attempt counter not fully verified. |
 | Web technology labs | PHP/MySQL library and student management files, AJAX endpoints and validation. Coursework. |
 | Data communication laboratory | MATLAB lab report and plotted outputs. Coursework, not physical ADC firmware. |
-| VisionGuard, PredictIQ, Cognify | Repository descriptions/README and planning-state evidence; no implemented application, MLOps or agent claims. |
 
 ## Research and dates
 

@@ -52,7 +52,7 @@ Lighthouse is a lab snapshot of the homepage, not a field Core Web Vitals guaran
 1. Optimize and remeasure homepage performance (target 95, actual baseline 71). Preserve accessibility, SEO and tested interactions; report the real subsequent metrics.
 2. Acquire genuine, privacy-reviewed screenshots for the remaining implemented coursework/engineering projects when compatible safe demo environments are available. Preserve explicit unavailable states until then; do not mislabel stock or concept images as real interfaces.
 3. Verify final ICCIT proceedings records and settle the national load-shedding exact published title against the final manuscript. The portfolio currently uses the applicant's latest supplied title. Do not invent DOI, published status or revised author ordering.
-4. Consider richer verified content for remaining coursework where additional source evidence is available. Three planning projects must remain clearly marked as planned until implementation exists.
+4. Consider richer verified content for remaining coursework where additional source evidence is available.
 
 **Baseline verdict:** Production portfolio is live, navigable and verified. No blocking content/privacy finding. The requested performance target and exhaustive authentic image coverage have not yet been met, so the overall quality target is not presented as achieved.
 

@@ -16,8 +16,5 @@ Authority: centralized `content.json`; generated routes are directly addressable
 | Smart Door Lock Using Bitwise Authentication | Team digital logic prototype | 2 | [View](https://musfiq53062.github.io/Portfolio/projects/smart-door-lock/) |
 | Library and Student Management Laboratories | Completed web technology labs | 0 | [View](https://musfiq53062.github.io/Portfolio/projects/webtech-labs/) |
 | Digital Communication and Signal Processing Laboratories | Completed laboratory experiments | 1 | [View](https://musfiq53062.github.io/Portfolio/projects/data-communication-lab/) |
-| VisionGuard-AI | Planning only | 0 | [View](https://musfiq53062.github.io/Portfolio/projects/visionguard/) |
-| PredictIQ | Planning only | 0 | [View](https://musfiq53062.github.io/Portfolio/projects/predictiq/) |
-| Cognify-AI | Planning only | 0 | [View](https://musfiq53062.github.io/Portfolio/projects/cognify/) |
 
-3 planning-only entries are not presented as implemented products. The 13 other entries have project, research or coursework evidence. Empty repositories with no meaningful verified implementation are not represented as completed projects.
+The 16 public entries have project, research or coursework evidence. Empty repositories with no meaningful verified implementation are not represented as completed projects.

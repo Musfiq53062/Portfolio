@@ -136,11 +136,12 @@ test('public dataset card links to the co-published DOI and BPDB archive only',(
  assert.match(dataset.summary,/Full source attribution and reproduction details/);
 });
 
-test('GitHub showcase mirrors the six verified public pins and identifies ongoing work',()=>{
- assert.deepEqual(content.githubShowcase.pinnedProjectIds,['regional-load-shedding','pawsight','lifeos','visionguard','predictiq','cognify']);
+test('GitHub showcase contains six verified research or software repositories',()=>{
+ assert.deepEqual(content.githubShowcase.pinnedProjectIds,['regional-load-shedding','pawsight','lifeos','car-rental','pharmacy','portfolio-cms']);
  const section=home.split('id="github"')[1].split('</section>')[0];
  assert.deepEqual([...section.matchAll(/data-pinned-project="([^"]+)"/g)].map(x=>x[1]),content.githubShowcase.pinnedProjectIds);
- assert.equal((section.match(/Ongoing · planning/g)||[]).length,3);
+ assert.equal((section.match(/Ongoing · planning/g)||[]).length,0);
+ assert.equal(content.projects.filter(x=>x.category==='planned').length,0);
  assert.ok(section.includes('data-stat="public_repos">'+content.githubShowcase.snapshot.public_repos+'<'));
  assert.ok(section.includes('Repository count verified on '+content.githubShowcase.snapshot.checked));
  assert.match(section,/data-github-telemetry/);

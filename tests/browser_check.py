@@ -88,7 +88,7 @@ with sync_playwright() as pw:
     expect(p.locator('[data-stat=public_repos]')).to_have_text('12',timeout=20000)
     expect(p.locator('[data-github-chart-status]')).to_contain_text('Latest chart',timeout=20000)
     assert p.locator('[data-pinned-project]').count()==6
-    assert p.locator('[data-pinned-project]').evaluate_all('(xs)=>xs.map(x=>x.dataset.pinnedProject)')==['regional-load-shedding','pawsight','lifeos','visionguard','predictiq','cognify']
+    assert p.locator('[data-pinned-project]').evaluate_all('(xs)=>xs.map(x=>x.dataset.pinnedProject)')==['regional-load-shedding','pawsight','lifeos','car-rental','pharmacy','portfolio-cms']
     assert p.locator('[data-github-telemetry]').evaluate('(i)=>i.complete && i.naturalWidth>0')
     p.goto(url+'#projects',wait_until='networkidle')
     assert p.locator('[data-project]:visible').count()==6

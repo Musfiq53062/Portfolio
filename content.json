@@ -709,72 +709,6 @@
           "url": "https://github.com/Musfiq53062/DATA-COM-LAB-REPORTS"
         }
       ]
-    },
-    {
-      "id": "visionguard",
-      "title": "VisionGuard-AI",
-      "category": "planned",
-      "status": "Planning only",
-      "year": 2026,
-      "summary": "A planned visual-intelligence and edge-AI project; implementation not yet established.",
-      "stack": [
-        "Python (planned)",
-        "PyTorch (planned)",
-        "FastAPI (planned)"
-      ],
-      "features": [],
-      "overview": "Repository contains project intent and initial planning materials. Not represented as a working edge-AI product.",
-      "future": "Build and validate a minimal visual AI workflow before claiming capabilities.",
-      "links": [
-        {
-          "label": "View code",
-          "url": "https://github.com/Musfiq53062/VisionGuard-AI"
-        }
-      ]
-    },
-    {
-      "id": "predictiq",
-      "title": "PredictIQ",
-      "category": "planned",
-      "status": "Planning only",
-      "year": 2026,
-      "summary": "A planned predictive analytics and ML operations project; implementation not yet established.",
-      "stack": [
-        "Java (planned)",
-        "Spring Boot (planned)",
-        "Python (planned)"
-      ],
-      "features": [],
-      "overview": "Repository describes a project direction. No implemented MLOps pipeline or model monitoring is claimed.",
-      "future": "Implement and test the first reproducible predictive workflow.",
-      "links": [
-        {
-          "label": "View code",
-          "url": "https://github.com/Musfiq53062/PredictIQ"
-        }
-      ]
-    },
-    {
-      "id": "cognify",
-      "title": "Cognify-AI",
-      "category": "planned",
-      "status": "Planning only",
-      "year": 2026,
-      "summary": "A planned knowledge and multi-agent research project; implementation not yet established.",
-      "stack": [
-        "C# (planned)",
-        ".NET (planned)",
-        "Python (planned)"
-      ],
-      "features": [],
-      "overview": "Repository is in project planning. No deployed multi-agent system or autonomous behavior is claimed.",
-      "future": "Build a controlled, evidence-grounded prototype with measurable evaluation.",
-      "links": [
-        {
-          "label": "View code",
-          "url": "https://github.com/Musfiq53062/Cognify-AI"
-        }
-      ]
     }
   ],
   "papers": [
@@ -1182,9 +1116,9 @@
       "regional-load-shedding",
       "pawsight",
       "lifeos",
-      "visionguard",
-      "predictiq",
-      "cognify"
+      "car-rental",
+      "pharmacy",
+      "portfolio-cms"
     ],
     "snapshot": {
       "public_repos": 19,
